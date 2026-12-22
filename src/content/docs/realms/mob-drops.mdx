@@ -1,0 +1,217 @@
+---
+title: Mob Bestiary & Drop Tables
+description: Complete searchable bestiary of all 517+ creatures across AdventurePack, Vanilla Minecraft, and 10 external mob mods — with exact drop chances, Precision Flensing skinning tiers, Mob Drop Arts, and Profession uses.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import StatPill from '../../../components/StatPill.astro';
+import mobsData from '../../../data/mobs.json';
+
+export const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+
+export const biologicalIngredients = [
+  {
+    icon: `${base}icons/professions/wild_game_haunch.png`,
+    name: 'Wild Game Haunch',
+    sources: 'Overworld & RPG Beasts, Wildlife Mammals, Mythic Mounts',
+    professions: 'Cooking (B1 Frontier Venison Roast, Trophy Feasts)',
+  },
+  {
+    icon: `${base}icons/professions/exotic_reptile_flank.png`,
+    name: 'Exotic Reptile Flank',
+    sources: 'Drakes, Serpents, Alligators, Pythons, Naga, Lizards',
+    professions: 'Cooking (B2 Spiced Drake Skewer, Trophy Feasts)',
+  },
+  {
+    icon: `${base}icons/professions/abyssal_seafood_fillet.png`,
+    name: 'Abyssal Seafood Fillet',
+    sources: 'Leviathans, Sharks, Rays, Fish, Guardians, Sewers Tentacles',
+    professions: 'Cooking (B3 Abyssal Kraken Platter, Grand Banquets)',
+  },
+  {
+    icon: `${base}icons/professions/infernal_marbled_steak.png`,
+    name: 'Infernal Marbled Steak',
+    sources: 'Nether Fiends, Hoglins, Piglin Beasts, Hellhounds, Nightmares',
+    professions: 'Cooking (B4 Infernal Warlord Steak, +1 Tier Trophy Feast)',
+  },
+  {
+    icon: `${base}icons/professions/void_marbled_tenderloin.png`,
+    name: 'Void-Marbled Tenderloin',
+    sources: 'End, Void & Wyrd Horrors, Ender Dragon, Warden, Void Shadow',
+    professions: 'Cooking (B5 Celestial Wyrd Feast), Alchemy (Wyrd Wards)',
+  },
+  {
+    icon: `${base}icons/professions/monster_venom_gland.png`,
+    name: 'Monster Venom Gland',
+    sources: 'Spiders, Scorpions, Slimes, Toads, Jellyfish, Fungal Swarmers',
+    professions: 'Alchemy (Wards & Tonics), Leatherworking (Agile Kit), Smithing',
+  },
+  {
+    icon: `${base}icons/professions/spectral_ectoplasm.png`,
+    name: 'Spectral Ectoplasm',
+    sources: 'Undead, Wraiths, Phantoms, Graveyard & Mine Cells Horrors',
+    professions: 'Inscribing (B1–B5 Runic Buff Scrolls), Alchemy (Wards)',
+  },
+  {
+    icon: `${base}icons/professions/arcane_automaton_core.png`,
+    name: 'Arcane Automaton Core',
+    sources: 'Golems, Colossi, Sentries, Wyrd Automata, Blazes, Shulkers',
+    professions: 'Engineering (Clockwork Stimulants & Gears), Blacksmithing',
+  },
+];
+
+<BannerHeader
+  banner="images/banner_03_dungeons_bosses.png"
+  title="Mob Bestiary & Drop Tables"
+  subtitle="Every Creature Across AdventurePack, Vanilla & 10 External Mods — Exact Drops, Skinning Yields & Artisan Uses"
+  stats={[
+    { label: 'Total Mobs', value: String(mobsData.totalMobs) },
+    { label: 'Source Mods', value: String(mobsData.sourceModCount) },
+    { label: 'Skinnable Mobs', value: String(mobsData.skinnableCount) },
+    { label: 'Orphan Drops', value: String(mobsData.orphanDropCount) },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Biological Cuts" value="8 Unified Ingredients" tone="gold" />
+  <StatPill label="Trophy Infusions" value="150 Zero-Orphan Recipes" tone="amethyst" />
+  <StatPill label="Spellbook Arts" value="24 Mob Drop Spells" tone="frost" />
+  <StatPill label="Skinning Tiers" value="T1–T5 Precision Flensing" tone="emerald" />
+</div>
+
+AdventurePack v2.0.2 unifies loot across **all {mobsData.totalMobs} combat & wildlife creatures** spanning AdventurePack's custom ecosystems, Vanilla Minecraft, and all **10 curated external mob mods**. Through `UnifiedMobLootRegistry`, `RpgLootManager`, `CorpseManager`, and `MobTrophyProfessionHelper`, **zero mob drops are orphaned**—every biological cut, monster trophy, elemental essence, hide, and native mod drop feeds directly into [Professions & the Supply Web](/Adventure-Pack/professions/overview-and-supply-web/), [Spellbook Mob Arts](/Adventure-Pack/magic/spells-and-gems/), or the **Hall of Triumph**.
+
+---
+
+## Source Mod Summary ({mobsData.sourceModCount} Sources · {mobsData.totalMobs} Mobs)
+
+<table>
+  <thead>
+    <tr>
+      <th>Source Mod</th>
+      <th>Indexed Mobs</th>
+      <th>Skinnable</th>
+      <th>Ecosystem &amp; Drop Highlights</th>
+    </tr>
+  </thead>
+  <tbody>
+    {mobsData.sourceSummary.map((row) => (
+      <tr>
+        <td><strong>{row.sourceMod}</strong></td>
+        <td>{row.totalMobs}</td>
+        <td>{row.skinnableMobs}</td>
+        <td>{row.highlights}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+---
+
+## Global Combat Loot &amp; Precision Flensing Rates
+
+In addition to each creature's dedicated drops below, combat encounters outside peaceful Homestead sanctuaries roll from AdventurePack's compensated global RPG loot systems (scaled by **RPG Luck / Looting**, **1.8× Spawn-Density Compensation**, and **+10% Celestial Events**):
+
+| Loot System | Standard Mob | Elite / Variant | World / Map / Realm Boss | Notes &amp; Progression Use |
+| :--- | :---: | :---: | :---: | :--- |
+| **Elemental Essences** (6 Elements) | **100%** (1–3+) | **100%** (2–4+) | **100%** (5–8+) | Matched to mob affinity; feeds Alchemy, Cooking, Engineering &amp; Inscribing. |
+| **Procedural RPG Gear** (T1–T5 Affixes) | **34%** (54% Wyrd) | **34%–54%** | **100%** (2–3+ rolls) | Quality scales by Mob Level up to **Ancient** &amp; **Mythic**; +10% during Starfall/Blood Eclipse. |
+| **Thematic Unique Items** (172+ Pool) | **0.63%** | **1.08%** | **1.80%** | Hard cap **2.50%** with Looting/Luck; Biome Dungeon Bosses roll **45%–60%** exclusive Uniques. |
+| **Mob Anatomy Reliquaries** (Mob Armor) | **0.324%** | **0.54%** | **0.81%** | Starts the 4-stage Cross-Profession Refinement Chain into Mythic Mob Armor. |
+| **Runes (A–Z) &amp; Socket Punch** | 68% Runes (Wyrd) | **6%–12%** Socket Punch | **100%** (1–4 Runes + 1 Punch) | Powers [Spellforge &amp; Runes](/Adventure-Pack/magic/spellforge-and-runes/) and [Runewords](/Adventure-Pack/gear/affixes-sockets-runewords/). |
+| **Affix Orbs &amp; Orb of Infinity** | **8%–16%** Orbs | **14%–28%** (1–2 Orbs) | **85%–100%** (2–3 Orbs) | **Lv. 75+ Bosses** also roll **35%** for an **Orb of Infinity** per contributor. |
+| **Precision Flensing (Skinning)** | **Clean (60–89%)**: 1× Hide | **Masterwork (≥90%)**: **2× Hide** | **Per-Contributor** (30s Lock) | Primary T1–T5 Hide/Pelt/Chitin/Scale/Voidhide + **Primal Sinew** (45%/90%, **100% Masterwork**) + 2%/6% Blueprint Scroll. |
+
+<Aside type="tip" title="Shared Boss &amp; Elite Loot Protection">
+  Bosses, Titans, Champions, and Dungeon Elites roll **instanced per-contributor loot** via `BossContributionTracker` — every qualifying party member receives their own Essence, Trophy, Coins, Gear, and Boss Corpse skinning opportunity!
+</Aside>
+
+---
+
+## The 8 Unified Biological Mob Drop Ingredients
+
+Every beast, reptile, aquatic predator, infernal fiend, void horror, insectoid, undead, and construct across all 12 sources drops thematic biological reagents that anchor AdventurePack's **10m → 60m** buff crafting economy:
+
+<table>
+  <thead>
+    <tr>
+      <th>Icon</th>
+      <th>Ingredient</th>
+      <th>Primary Mob Sources</th>
+      <th>Crafted Outputs &amp; Professions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {biologicalIngredients.map((item) => (
+      <tr>
+        <td style="text-align:center; width:3.25rem;">
+          <img src={item.icon} alt={item.name} width="28" height="28" style="image-rendering:pixelated; vertical-align:middle;" loading="lazy" />
+        </td>
+        <td><strong>{item.name}</strong></td>
+        <td>{item.sources}</td>
+        <td>{item.professions}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+---
+
+## Interactive Mob Bestiary &amp; Drop Database ({mobsData.totalMobs} Mobs)
+
+Search by **mob name**, **entity ID**, **drop item**, **Spellbook Mob Art**, or **profession** (e.g., `Cooking`, `Alchemy`, `Skinning`, `Hall of Triumph`, `Spellbook Mob Arts`). Filter by **Source Mod**, **Dimension / Realm**, **Tier**, **Skinnable**, or **Archetype**, and click any row to expand exact drop chances, skinning yields, and profession uses!
+
+<CodexDatabase
+  id="mob-bestiary-db"
+  items={mobsData.mobs}
+  pageSize={50}
+  placeholder="Search all 517 mobs by name, drop item, Mob Art, or profession..."
+  columns={[
+    { key: 'displayName', label: 'Creature', type: 'text' },
+    { key: 'sourceMod', label: 'Source Mod', type: 'badge' },
+    { key: 'dimension', label: 'Dimension', type: 'badge' },
+    { key: 'tierLabel', label: 'Tier', type: 'badge' },
+    { key: 'archetype', label: 'Archetype', type: 'badge' },
+    { key: 'skinnable', label: 'Skinnable', type: 'badge' },
+    { key: 'dropsSummary', label: 'Key Drops', type: 'text' },
+  ]}
+  filters={[
+    { key: 'sourceMod', label: 'Source Mod' },
+    { key: 'dimension', label: 'Dimension / Realm' },
+    { key: 'tierLabel', label: 'Tier', options: ['T1', 'T2', 'T3', 'T4', 'T5'] },
+    { key: 'skinnable', label: 'Skinnable', options: ['Yes', 'No'] },
+    { key: 'archetype', label: 'Archetype' },
+  ]}
+  searchKeys={[
+    'displayName',
+    'entityId',
+    'sourceMod',
+    'dimension',
+    'archetype',
+    'dropsSummary',
+    'dropsDetail',
+    'skinningSummary',
+    'professionSummary',
+  ]}
+  detailKeys={[
+    { key: 'entityId', label: 'Entity ID' },
+    { key: 'dropsDetail', label: 'Exact Drops & Drop Chances' },
+    { key: 'skinningSummary', label: 'Skinning Yield & Tier' },
+    { key: 'professionSummary', label: 'Used In Professions' },
+  ]}
+/>
+
+---
+
+## Related Guides
+
+<CardGrid>
+  <Card title="Professions & 10m–60m Buff Curve" icon="puzzle">
+    See how every mob drop, hide, and 150 Trophy Infusions craft into 10m–60m feasts, elixirs, kits, scrolls, and stimulants in [Professions & Supply Web](/Adventure-Pack/professions/overview-and-supply-web/).
+  </Card>
+  <Card title="Precision Flensing (Skinning)" icon="star">
+    Master the 220×136 hide-tracing minigame to double primary hide yields and guarantee Primal Sinew in [Gathering Minigames](/Adventure-Pack/professions/minigames/).
+  </Card>
+</CardGrid>

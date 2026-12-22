@@ -33,8 +33,8 @@ PACKAGE_LOCK_PATH = WIKI_DIR / "package-lock.json"
 GITIGNORE_PATH = WIKI_DIR / ".gitignore"
 
 EXPECTED_BASE = "/Adventure-Pack"
-EXPECTED_CONTENT_PAGES = 28
-EXPECTED_TOTAL_HTML = 29  # 28 content pages + 404.html
+EXPECTED_CONTENT_PAGES = 29
+EXPECTED_TOTAL_HTML = 30  # 29 content pages + 404.html
 
 # All 26 required manifest counts that must be backed by CodexDatabase instances
 REQUIRED_MANIFEST_DATASETS: dict[str, tuple[int, str]] = {
@@ -272,7 +272,7 @@ def main() -> int:
 
     if len(html_files) != EXPECTED_TOTAL_HTML:
         errors.append(
-            f"[PAGES] Expected {EXPECTED_TOTAL_HTML} HTML files (28 content + 404.html), found {len(html_files)}"
+            f"[PAGES] Expected {EXPECTED_TOTAL_HTML} HTML files ({EXPECTED_CONTENT_PAGES} content + 404.html), found {len(html_files)}"
         )
 
     if "404.html" not in rel_html_set:
@@ -731,6 +731,26 @@ def main() -> int:
             used_instance_ids.add(chosen["id"])
             matched_manifest_datasets[m_key] = f"{chosen['id']} ({chosen['count']})"
 
+    # Verify Mob Bestiary dataset (mobs >= 450 & mob-bestiary-db exact match on realms/mob-drops/index.html)
+    mobs_manifest_count = m_counts.get("mobs", 0)
+    if not isinstance(mobs_manifest_count, int) or mobs_manifest_count < 450:
+        errors.append(
+            f"[MANIFEST] manifest.json counts.mobs={mobs_manifest_count}, expected >= 450"
+        )
+    else:
+        mob_tables = [
+            inst
+            for inst in by_page.get("realms/mob-drops/index.html", [])
+            if inst["id"] == "mob-bestiary-db" and inst["count"] == mobs_manifest_count
+        ]
+        if not mob_tables:
+            page_summary = [(i["id"], i["count"]) for i in by_page.get("realms/mob-drops/index.html", [])]
+            errors.append(
+                f"[CODEX-MANIFEST-MISMATCH] Dataset mobs (expected mob-bestiary-db with {mobs_manifest_count} rows on realms/mob-drops/index.html) not matched! Page tables: {page_summary}"
+            )
+        else:
+            matched_manifest_datasets["mobs"] = f"mob-bestiary-db ({mobs_manifest_count})"
+
     # -------------------------------------------------------------------------
     # 4. VERIFY PAGEFIND SEARCH INDEX
     # -------------------------------------------------------------------------
@@ -878,7 +898,7 @@ def main() -> int:
     print(f"CodexDatabase Tables   : {len(codex_instances)} (unique IDs: {len(codex_id_map)})")
     print(f"Codex Icons Verified   : {codex_icon_refs_checked} refs (missing: {codex_icon_missing})")
     print(f"Codex Cell Defects     : {codex_cell_defects}")
-    print(f"Manifest Datasets      : {len(matched_manifest_datasets)} / {len(REQUIRED_MANIFEST_DATASETS)} exact matches")
+    print(f"Manifest Datasets      : {len(matched_manifest_datasets)} / {len(REQUIRED_MANIFEST_DATASETS) + 1} exact matches")
     print(f"Pagefind Index         : pagefind.js={'OK' if pf_js.is_file() else 'MISSING'}, page_count={pf_page_count}, fragments={len(pf_fragments)}, indices={len(pf_indices)}")
     print(f"Git-Trackable Size     : {total_mb:.2f} MB across {len(tracked_files)} files (oversized >10MB: {len(oversized)})")
     print("Largest Tracked Files  :")

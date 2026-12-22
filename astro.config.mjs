@@ -105,6 +105,7 @@ export default defineConfig({
             { label: 'Jumping Puzzles & Trials', link: '/dungeons/jumping-puzzles/' },
             { label: 'World & Seasons', link: '/realms/world-and-seasons/' },
             { label: 'The Wyrd', link: '/realms/the-wyrd/' },
+            { label: 'Mob Bestiary & Drops', link: '/realms/mob-drops/' },
           ],
         },
         {

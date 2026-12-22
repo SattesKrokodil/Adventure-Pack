@@ -158,6 +158,31 @@ No artisan stands alone: raw ores, hides, rare fish, salvaged essences, and bota
   searchKeys={['fromName', 'toName', 'materialLabel']}
 />
 
+## Universal 10m → 60m Buff Duration Curve (Brackets I–V)
+
+All timed profession consumables across **Cooking**, **Alchemy**, **Leatherworking**, **Blacksmithing**, **Inscribing**, and **Engineering** follow AdventurePack's unified **`BuffDurationScale`** progression curve — scaling cleanly from **10 minutes** in early-game Bracket I to a full **60 minutes** in endgame Bracket V (further extended by Cross-Profession Synergies and Leatherworking/Artisan level bonuses!):
+
+| Bracket | Progression Stage | Base Duration | Cooking Feasts | Alchemy Elixirs | Leatherworking Kits | Blacksmithing Whetstones | Inscribing Buff Scrolls | Engineering Stimulants |
+| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **B1** | Early Overworld (Lv. 1–19) | **10m** | Frontier Venison Roast, Deep Stew, Sea Chowder, Trail Rations | Gatherer's Fortune Tonic | Sturdy Armor Kit | — | Scroll of Arcane Focus | — |
+| **B2** | Mid-Early (Lv. 20–39) | **20m** | Spiced Drake Skewer, Exotic Seafood | Nether Ward Elixir | Agile Armor Kit | Masterwork Whetstone | — | Clockwork Overdrive Tonic |
+| **B3** | Mid-Game (Lv. 40–59) | **30m** | Abyssal Kraken Platter, Gourmet Fish | Void Ward Elixir | Dragonscale Lining | — | Scroll of Battle Warding | — |
+| **B4** | Late-Game (Lv. 60–79) | **45m** | Infernal Warlord Steak, Deep-Sea Cuisine | Wyrd Ward Elixir | — | Sovereign Whetstone | — | Aether Chronometer Serum |
+| **B5** | Endgame Wyrd (Lv. 80–100) | **60m** | Celestial Wyrd Feast, Boss Slayer Banquet, Royal Banquet | Phoenix Rebirth Elixir | Wyrdhide Lining | Sovereign Whetstone (T5) | Scroll of Astral Mastery | — |
+
+## 150 Mob Trophy Infusions &amp; Zero-Orphan Mob Economy
+
+Every single one of AdventurePack's **150 Mob Trophies** (147 RPG ecosystem trophies + 3 Realm Boss relics: *Colossus Core*, *Void Core*, and *Heart of the Abyss*) is explicitly wired into one of **4 Artisan Infusion Stations** via `MobTrophyProfessionHelper` (plus **63 dedicated mob-drop, essence, and external-mod recipes** in `ProfessionRecipeRegistry`):
+
+- **Cooking Station (27 Trophies)**: Pair meat, fin, claw, pincer, coral, or fungal trophies with any biological meat cut to cook **T1–T5 Tiered Feasts** (*Frontier Venison Roast* → *Celestial Wyrd Feast*; high-tier Infernal/Void cuts elevate lower-tier trophy feasts by +1 bracket!).
+- **Alchemy Station (29 Trophies)**: Pair venom sacs, fangs, blood, stingers, wisps, or titan hearts with a Glass Bottle, Magic Essence, Venom Gland, or Ectoplasm to distill **T1–T5 Dimensional Wards, Fortune Tonics &amp; Phoenix Rebirth Elixirs**.
+- **Inscribing Station (40 Trophies)**: Pair wings, membranes, feathers, scales, pelts, crowns, eyes, or relics with Arcane Vellum Binding or Paper to inscribe **T1–T5 Runic Buff Scrolls** and **Orbs of Reforging**.
+- **Smithing Station — Blacksmithing &amp; Engineering (54 Trophies)**: Pair horns, tusks, shells, carapaces, plating, monoliths, or dynamo cores with Infused/Iron/Gold Ingots to forge **Masterwork / Sovereign Whetstones** or **Precision Clockwork Gears &amp; Clockwork Stimulants**.
+
+<Aside type="tip" title="Look Up Every Mob's Exact Drops &amp; Profession Uses">
+  Want to know exactly which creatures drop *Wild Game Haunch*, *Exotic Reptile Flank*, *Spectral Ectoplasm*, *Arcane Automaton Core*, or any of the 150 Mob Trophies? Browse all **517 indexed creatures** in the interactive [Mob Bestiary &amp; Drop Tables](/Adventure-Pack/realms/mob-drops/)!
+</Aside>
+
 ## 10 Crafting Stations & 3 Living Homestead Stations
 
 ### 10 Core Crafting Stations
