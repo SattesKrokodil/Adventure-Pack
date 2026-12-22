@@ -28,6 +28,13 @@ export const formatShell = (raw) =>
     .map((w) => (w ? w[0] + w.slice(1).toLowerCase() : ''))
     .join(' ');
 
+export const sealByRealm = {
+  overworld: 'Overworld Trial Seal (Inscribing Lv. 6 — Single-Use)',
+  nether: 'Nether Trial Seal (Inscribing Lv. 24 — Single-Use)',
+  end: 'End Trial Seal (Inscribing Lv. 44 — Single-Use)',
+  wyrd: 'Wyrd Trial Seal (Inscribing Lv. 64 — Single-Use)',
+};
+
 export const trialRows = trialsData.trials.map((t) => ({
   number: t.number,
   courseLabel: `#${String(t.number).padStart(2, '0')} — ${t.displayName}`,
@@ -43,7 +50,7 @@ export const trialRows = trialsData.trials.map((t) => ({
   rewardChestLabel: `Tier ${t.rewardChestTier} Reward Chest`,
   primaryMechanicSummary: t.primaryMechanicSummary,
   biomeKeywords: (t.biomeKeywords || []).join(', '),
-  enterCommand: `/trial enter ${t.number}`,
+  requiredSeal: sealByRealm[t.realmTier] || 'Universal Trial Seal (Inscribing Lv. 75 — Single-Use)',
 }));
 
 <BannerHeader
@@ -61,11 +68,28 @@ export const trialRows = trialsData.trials.map((t) => ({
 <div class="ap-stat-row">
   <StatPill label="Dimension" value="adventurepack_realm:trial_gauntlet" tone="amethyst" />
   <StatPill label="Mode" value="Strict Adventure Mode" tone="gold" />
-  <StatPill label="Entry" value="Trial Wayfinder or /trial enter <1..20>" tone="frost" />
+  <StatPill label="Entry" value="One-Time Trial Seals (Inscribing)" tone="frost" />
   <StatPill label="First Clear" value="Guaranteed Blueprint Scroll" tone="emerald" />
 </div>
 
-Hidden inside the dedicated **`adventurepack_realm:trial_gauntlet`** dimension lie **20 Mob-Free Jump Puzzle Trials** scaling from serene Overworld stepping stones up to lethal Wyrd and End void gauntlets. Enter any unlocked trial by activating a **Trial Wayfinder** in matching world biomes or by running `/trial enter <1..20>`.
+Hidden inside the dedicated **`adventurepack_realm:trial_gauntlet`** dimension lie **20 Mob-Free Jump Puzzle Trials** scaling from serene Overworld stepping stones up to lethal Wyrd and End void gauntlets. Access is woven directly into the **Inscribing & Exploration** profession loop: chart biomes to attune trials, inscribe a **one-time-use Trial Seal Token** at the **Inscribing Station**, and break the seal to enter!
+
+## How to Enter: One-Time Trial Seal Tokens (Inscribing)
+
+Jump Puzzle Trials cannot be entered via chat commands in Survival—every entry consumes **1 Realm-Tier Trial Seal** crafted at the **Inscribing Station** (combining `Cartographer's Rubbing` from Exploration, `Arcane Vellum Binding` from Inscribing/Leatherworking, and a realm catalyst):
+
+| Trial Seal Token | Inscribing Lv. | Ingredients | Trials Unlocked |
+| :--- | :---: | :--- | :--- |
+| **Overworld Trial Seal** (`overworld_trial_token`) | **Lv. 6** | Cartographer's Rubbing + Arcane Vellum Binding + Amethyst Shard | **#01 – #10** *(Safe Checkpoints)* |
+| **Nether Trial Seal** (`nether_trial_token`) | **Lv. 24** | Cartographer's Rubbing + Arcane Vellum Binding + Blaze Powder | **#11 – #14** *(Safe Checkpoints)* |
+| **End Trial Seal** (`end_trial_token`) | **Lv. 44** | Cartographer's Rubbing + Arcane Vellum Binding + Chorus Fruit | **#15 – #17** *(☠ Lethal Void)* |
+| **Wyrd Trial Seal** (`wyrd_trial_token`) | **Lv. 64** | Cartographer's Rubbing + Arcane Vellum Binding + Echo Shard | **#18 – #20** *(☠ Lethal Void)* |
+| **Universal Trial Seal** (`trial_wayfinder`) | **Lv. 75** | Cartographer's Rubbing + Arcane Vellum Binding + Magic Essence T4 | **#01 – #20** *(Any Unlocked Trial)* |
+
+- **Sneak + Right-Click**: Cycles through your attuned/unlocked Trials within that seal's realm tier (**does not consume** the token).
+- **Right-Click**: Breaks **1 seal** (only consumed if teleport succeeds) and transports you into the matching biome Trial or your attuned Trial.
+- **Exiting**: Right-click the **Return Waygate** on either the Start Pad or the Goal Sanctuary to return safely to your origin coordinates.
+- **Starter Seal**: Trader Jorek in Karsheim's Gilded Bazaar also stocks single-use **Overworld Trial Seals** for `45s`.
 
 ## Rules of the Trial Gauntlet
 
@@ -109,7 +133,7 @@ Completing a Trial Shrine at the final platform distributes both one-time progre
 
 ## Complete Jumping Puzzles & Trials Codex (20 Courses)
 
-Filter by **Realm Tier**, **Spell Policy**, or **Void Rule**, search by biome or puzzle mechanic, and click any row to inspect course geometry, host biome keywords, rewards, and direct `/trial enter` command.
+Filter by **Realm Tier**, **Spell Policy**, or **Void Rule**, search by biome or puzzle mechanic, and click any row to inspect course geometry, host biome keywords, rewards, and the required single-use **Trial Seal**.
 
 <CodexDatabase
   id="trials-codex-db"
@@ -145,8 +169,8 @@ Filter by **Realm Tier**, **Spell Policy**, or **Void Rule**, search by biome or
     { key: 'primaryMechanicSummary', label: 'Primary Course Mechanic' },
     { key: 'courseGeometry', label: 'Platforms & Checkpoints' },
     { key: 'shellStyleLabel', label: 'Architectural Shell Style' },
-    { key: 'biomeKeywords', label: 'Wayfinder Biome Keywords' },
+    { key: 'biomeKeywords', label: 'Attunement Biome Keywords' },
     { key: 'rewardChestLabel', label: 'Reward Chest Tier' },
-    { key: 'enterCommand', label: 'Direct Entry Command' },
+    { key: 'requiredSeal', label: 'Required One-Time Seal' },
   ]}
 />

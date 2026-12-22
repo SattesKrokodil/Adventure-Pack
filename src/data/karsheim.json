@@ -1726,13 +1726,13 @@
       "isBulkBuilder": false
     },
     {
-      "offerId": "jorek_trial_wayfinder",
+      "offerId": "jorek_overworld_trial_token",
       "merchantNpcId": "quartermaster_corvus",
       "merchantName": "Trader Jorek",
-      "itemId": "adventurepack_realm:trial_wayfinder",
-      "itemName": "Trial Wayfinder Compass",
+      "itemId": "adventurepack_realm:overworld_trial_token",
+      "itemName": "Overworld Trial Seal",
       "count": 1,
-      "priceSilver": 50,
+      "priceSilver": 45,
       "requiredCombatLevel": 10,
       "category": "Curios",
       "recipeId": null,
