@@ -1,0 +1,121 @@
+---
+title: Gathering Minigames
+description: Master all 4 interactive Gathering Minigames in AdventurePack v2.0.2 — Mining Weakspots (5 archetypes), Herbalism Timing Bar, Dimensional Fishing Reel & 7 Crates, and Precision Flensing (Skinning) & Mob Corpses.
+---
+
+import { Aside, Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+
+<BannerHeader
+  banner="images/banner_05_professions_crafting.png"
+  title="Gathering Minigames"
+  subtitle="Active Skill-Based Extraction for Mining, Herbalism, Fishing & Precision Flensing"
+  stats={[
+    { label: 'Active Minigames', value: '4' },
+    { label: 'Mining Archetypes', value: '5' },
+    { label: 'Fishing Crates', value: '7 Tiers' },
+    { label: 'Flensing Grades', value: '4 Qualities' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Mining" value="3D Face Weakspots" tone="gold" />
+  <StatPill label="Herbalism" value="Tier 1–5 Timing Bar" tone="emerald" />
+  <StatPill label="Fishing" value="Dimensional Pools" tone="frost" />
+  <StatPill label="Skinning" value="220×136 Hide Canvas" tone="crimson" />
+</div>
+
+Gathering in AdventurePack v2.0.2 rewards active focus rather than mindless holding down of left-click. Each of the four physical harvesting trades features its own responsive **Gathering Minigame** that multiplies material yield, awards bonus Profession XP, and unlocks rare [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/) and geodes.
+
+<Tabs>
+  <TabItem label="1. Mining Weakspots">
+    ## Mining Weakspots (5 Ore Archetypes)
+
+    Striking rich mineral veins and subterranean ore clusters reveals glowing **3D Weakspot Rings** directly on the block faces. Aiming your pickaxe strike inside the weakspot shatters the vein faster, stacks bonus ore yield, and rolls gem geodes and Mining Blueprint Scrolls.
+
+    Each ore tier belongs to one of **5 Mining Archetypes**:
+
+    | Archetype | Required Hits | Weakspot Behavior | Tactical Tip |
+    | :--- | :---: | :--- | :--- |
+    | **Brittle** | **2 Hits** | Stationary crystalline crack on the active face | Fast double-tap rhythm; ideal for early Coal, Copper, and Iron veins. |
+    | **Ductile** | **3 Hits** | Smoothly glides across the ore face between strikes | Track the moving node across the face rather than pre-aiming the center. |
+    | **Crystalline** | **4 Hits** | Precision ring that shrinks rapidly after appearing | Strike quickly while the ring is crisp — hitting right as it tightens maximizes bonus gem procs. |
+    | **Unstable** | **3 Hits** | Rhythmic pulsing glow with an active sweet-spot window | Wait for the peak flash before swinging; hitting during a dormant lull reduces the combo bonus. |
+    | **Compact** | **5 Hits** | High-density 3D face-jumping weakspots across adjacent faces | Expose at least two or three sides of endgame Wyrd/Netherite veins before cracking them so you can cleanly follow face jumps! |
+
+    <Aside type="tip" title="Mining Milestones Stack With Weakspots">
+      Your Mining milestones (**Prospector** at Lv. 10, **Master Miner** at Lv. 50, **Earthshaker** at Lv. 75, and **Titan of the Deep** at Lv. 100) multiply every successful weakspot shatter — granting up to **+50% Double Ore Yield** and **15% Gem Geode drops**.
+    </Aside>
+  </TabItem>
+
+  <TabItem label="2. Herbalism Timing Bar">
+    ## Herbalism Timing Bar (Natural Flora Only)
+
+    Harvesting **wild, naturally generated flora** triggers the **Herbalism Timing Bar** HUD overlay — a sweeping needle gliding across a highlighted botanical sweet spot. Releasing the harvest inside the golden zone yields bonus petals, wild herbal seeds, rare essences, and Herbalism XP.
+
+    - **Tier 1 – Tier 5 Scaling**: Higher-tier exotic blooms (such as Sun-Drop Orchids, Everfrost Blooms, Witch's Blooms, and Celestial Flora) increase needle sweep velocity and tighten the golden sweet-spot width while dramatically boosting essence yield and [Alchemy Greenhouse Planter](/Adventure-Pack/professions/overview-and-supply-web/) seed drops.
+    - **Natural Flora Only**: To keep exploration rewarding and prevent AFK macro farming, the Herbalism Timing Bar triggers **exclusively on naturally generated world flora** — player-placed flowers do not spawn bonus minigame procs.
+
+    | Flora Tier | Bar Sweep Speed | Sweet-Spot Width | Primary Rewards |
+    | :---: | :--- | :--- | :--- |
+    | **Tier 1** | Gentle | Wide | Wild Herbal Seeds, Meadow Fibers, Pine Resin |
+    | **Tier 2** | Steady | Medium-Wide | Vibrant Pollen, Algae Spores, Four-Leaf Clover |
+    | **Tier 3** | Brisk | Medium | Amber Resin, Desert Mirage Petal, Mystic Herbal Bloom |
+    | **Tier 4** | Swift | Narrow | Sylvan Dew, Jungle Nectar, Everfrost Bloom, Primal Bloom |
+    | **Tier 5** | Rapid | Razor-Tight | Witch's Bloom, Mana Vine, Celestial Flora Seed, Blueprint Scrolls |
+  </TabItem>
+
+  <TabItem label="3. Dimensional Fishing Reel">
+    ## Dimensional Fishing Reel & 7 Fishing Crates
+
+    Casting your line across Overworld rivers, deep oceans, Nether lava pools, End void springs, and Wyrd estuaries opens the **Dimensional Fishing Reel** tension minigame. Keep the bobber tension marker locked onto the struggling catch bar until the reel progress fills completely.
+
+    ### Biome & Dimension Loot Pools
+
+    - **Overworld & Ocean Pools**: Culinary fish (such as Firefin Snapper for familiar feeding), pearl oysters, and sunken drift chests.
+    - **Nether Pools**: Heat-tempered magma fish, cinder scales, and forge catalysts.
+    - **End & Wyrd Pools**: Astral eels, void-touched finlings, exotic alchemical reagents, and high-tier treasure crates.
+
+    ### The 7 Fishing Crates
+
+    Perfect reel-ins can haul up **7 progressive Fishing Crates** — from Wooden Drift Crates and Ironbound Sea Chests all the way to Gilded Sovereign, Abyssal, and Wyrd-Forged Relic Crates. Opening Fishing Crates awards Silver, gemstones, unique gear rolls, and a **12%–20% drop chance** for [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/)!
+  </TabItem>
+
+  <TabItem label="4. Precision Flensing (Skinning)">
+    ## Precision Flensing (Skinning) & Mob Corpses
+
+    Slaying beasts, drakes, and apex monsters leaves behind an interactive **Mob Corpse** ready to be skinned with a Skinning Knife.
+
+    ### Corpse Ownership & Decay Rules
+
+    - **Killer Protection Lock**: Normal mob corpses are locked exclusively to the killer for **15 seconds**, while Boss corpses are protected for **30 seconds**, preventing loot-sniping in party runs.
+    - **Corpse Decay**: Unskinned corpses naturally decay after their timer expires, keeping battlefields tidy.
+
+    ### The 220×136 Hide Canvas Minigame
+
+    Right-clicking a corpse with a Skinning Knife opens the **Precision Flensing** screen — a **`220×136` stretched hide canvas** marked with **2 to 3 curved seam lines**:
+
+    1. Click and trace cleanly along each seam line from start pin to end pin while keeping your blade inside the highlighted tolerance corridor.
+    2. **Corridor Width Scaling**: Upgrading your **Skinning Knife tier** and raising your **Skinning Profession level** noticeably widens the safe cutting corridor, making Masterwork cuts reliable even on tough endgame hides.
+    3. Your average accuracy across all 2–3 seams determines the final **Flensing Quality Grade**:
+
+    | Quality Grade | Seam Accuracy | Yield & Outcome |
+    | :--- | :---: | :--- |
+    | **Masterwork** | **≥ 90%** | Maximum pristine hides, bonus leatherworking trophies, maximum Skinning XP, and highest Blueprint Scroll chance |
+    | **Clean** | **60% – 89%** | Full standard hide yield and solid Skinning XP |
+    | **Ragged** | **25% – 59%** | Reduced torn hide yield and partial XP |
+    | **Ruined** | **&lt; 25%** | Hide shredded — scraps only and minimal XP |
+  </TabItem>
+</Tabs>
+
+## Cross-Link: Where Your Gathered Materials Go
+
+<CardGrid>
+  <Card title="33-Link Supply Web" icon="puzzle">
+    Every ore, herb, fish, and Masterwork hide plugs directly into AdventurePack's [33-Link Cross-Profession Supply Web](/Adventure-Pack/professions/overview-and-supply-web/).
+  </Card>
+  <Card title="Discoverable Blueprints" icon="open-book">
+    Mining weakspots, Herbalism blooms, Fishing Crates, and Masterwork Flensing each roll exclusive scrolls in the [60 Discoverable Blueprints Codex](/Adventure-Pack/professions/discoverable-blueprints/).
+  </Card>
+</CardGrid>

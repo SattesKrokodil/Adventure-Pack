@@ -1,0 +1,612 @@
+{
+  "wyrdBiomes": [
+    {
+      "index": 1,
+      "id": "wyrd_ferrum_flats",
+      "displayName": "Galvanized Steppes",
+      "biomeKey": "adventurepack_realm:wyrd_ferrum_flats",
+      "summary": "Common flat grey iron expanse",
+      "environmentalDynamic": "Frictionless Glide & Kinetic Skidding",
+      "temperature": 0.5,
+      "skyColor": "#2C3033",
+      "fogColor": "#4A525A",
+      "waterColor": "#5C6B73",
+      "monsters": [
+        "Runestone Skimmer"
+      ],
+      "creatures": [
+        "Compass Beetle",
+        "Needle Hopper"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "wyrd_verdigris_arbor",
+      "displayName": "Cupric Tanglewood",
+      "biomeKey": "adventurepack_realm:wyrd_verdigris_arbor",
+      "summary": "Rolling copper hills with metal trees",
+      "environmentalDynamic": "Static Canopy Leaping vs. Grounded Lightning",
+      "temperature": 0.7,
+      "skyColor": "#0F3832",
+      "fogColor": "#165B50",
+      "waterColor": "#1ABC9C",
+      "monsters": [
+        "Patina Mantis"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 3,
+      "id": "wyrd_quicksilver_basin",
+      "displayName": "Mercurial Basin",
+      "biomeKey": "adventurepack_realm:wyrd_quicksilver_basin",
+      "summary": "Liquid quicksilver pools & chrome shores",
+      "environmentalDynamic": "Surface Tension Skipping & Trampoline Buoyancy",
+      "temperature": 0.3,
+      "skyColor": "#1E272E",
+      "fogColor": "#34495E",
+      "waterColor": "#81ECEC",
+      "monsters": [
+        "Quicksilver Skiff-Glider",
+        "Amalgam Core"
+      ],
+      "creatures": [
+        "Mercury Strider"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "wyrd_corrosion_slaglands",
+      "displayName": "Corrosion Slaglands",
+      "biomeKey": "adventurepack_realm:wyrd_corrosion_slaglands",
+      "summary": "Rusted craters, crying obsidian, toxic mist",
+      "environmentalDynamic": "Brittle Slag & Corrosive Gas Pockets",
+      "temperature": 0.9,
+      "skyColor": "#0B040F",
+      "fogColor": "#1D0E29",
+      "waterColor": "#221326",
+      "monsters": [
+        "Rust Grub",
+        "Scrap Vulture",
+        "Slag Crab",
+        "Wyrm Blight Burrower"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 5,
+      "id": "wyrd_foundry_crags",
+      "displayName": "Foundry Ridges",
+      "biomeKey": "adventurepack_realm:wyrd_foundry_crags",
+      "summary": "Jagged molten mountain crags & vents",
+      "environmentalDynamic": "Geothermal Geysers & Tectonic Cooling Pulse",
+      "temperature": 1.0,
+      "skyColor": "#1B1412",
+      "fogColor": "#5E2512",
+      "waterColor": "#E67E22",
+      "monsters": [
+        "Magma Salamander"
+      ],
+      "creatures": [
+        "Furnace Strider"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "wyrd_needle_highgrounds",
+      "displayName": "Needle Highgrounds",
+      "biomeKey": "adventurepack_realm:wyrd_needle_highgrounds",
+      "summary": "Flying metal mesa islands & needle spires",
+      "environmentalDynamic": "Low Gravity & Aerial Slipstreams",
+      "temperature": 0.7,
+      "skyColor": "#F39C12",
+      "fogColor": "#F1C40F",
+      "waterColor": "#F5B041",
+      "monsters": [
+        "Needle Falcon",
+        "Clockwork Puffer Automaton",
+        "Aberration Mindweaver"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 7,
+      "id": "wyrd_adamantine_vaults",
+      "displayName": "Adamantine Vaults",
+      "biomeKey": "adventurepack_realm:wyrd_adamantine_vaults",
+      "summary": "Rare diamond matrix with sparkling particles",
+      "environmentalDynamic": "Prismatic Light Echoes",
+      "temperature": 0.7,
+      "skyColor": "#00CEC9",
+      "fogColor": "#55EFC4",
+      "waterColor": "#00FFFF",
+      "monsters": [
+        "Prism Crawler",
+        "Rift Seeker"
+      ],
+      "creatures": [
+        "Facet Beetle"
+      ]
+    },
+    {
+      "index": 8,
+      "id": "wyrd_magma_caldera",
+      "displayName": "Pyretic Caldera",
+      "biomeKey": "adventurepack_realm:wyrd_magma_caldera",
+      "summary": "Fiery magma mountains with massive volcanoes",
+      "environmentalDynamic": "Ash-Surfing on Slopes & Volcanic Tremor",
+      "temperature": 0.7,
+      "skyColor": "#352A32",
+      "fogColor": "#641E16",
+      "waterColor": "#C0392B",
+      "monsters": [
+        "Cinder Wurm",
+        "Caldera Igniter",
+        "Pumice Roller"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 9,
+      "id": "wyrd_antichamber",
+      "displayName": "The Antichamber",
+      "biomeKey": "adventurepack_realm:wyrd_antichamber",
+      "summary": "Pure polished quartz flat surface & deep caves",
+      "environmentalDynamic": "Dead Silence & Sonar Footsteps",
+      "temperature": 0.7,
+      "skyColor": "#F8F9F9",
+      "fogColor": "#E5E8E8",
+      "waterColor": "#EBF5FB",
+      "monsters": [
+        "Echo Stalker",
+        "Tuning Crawler",
+        "Aberration Mindweaver"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 10,
+      "id": "wyrd_deepsilver_abyss",
+      "displayName": "Deepsilver Abyss",
+      "biomeKey": "adventurepack_realm:wyrd_deepsilver_abyss",
+      "summary": "White water ocean & glowing hydrothermal vents",
+      "environmentalDynamic": "Abyssal Freezing vs. Hydrothermal Express Vents",
+      "temperature": 0.7,
+      "skyColor": "#BDC3C7",
+      "fogColor": "#BDC3C7",
+      "waterColor": "#F0F0F0",
+      "monsters": [
+        "Pressure Crab"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 11,
+      "id": "wyrd_ferrite_dunes",
+      "displayName": "Ferrite Dunes",
+      "biomeKey": "adventurepack_realm:wyrd_ferrite_dunes",
+      "summary": "Grey metal sand desert",
+      "environmentalDynamic": "Quicksand Sinking vs. Dune Momentum Surfing",
+      "temperature": 0.7,
+      "skyColor": "#555555",
+      "fogColor": "#7F8C8D",
+      "waterColor": "#95A5A6",
+      "monsters": [
+        "Dune Viper",
+        "Magnetic Antlion",
+        "Ferro Tumbleweed"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 12,
+      "id": "wyrd_redstone_rigs",
+      "displayName": "Redstone Rigs",
+      "biomeKey": "adventurepack_realm:wyrd_redstone_rigs",
+      "summary": "Spiky redstone pylons & abandoned city ruins",
+      "environmentalDynamic": "The 10-Second City Power Pulse & Pneumatic Lifts",
+      "temperature": 0.7,
+      "skyColor": "#4A245A",
+      "fogColor": "#78281F",
+      "waterColor": "#922B21",
+      "monsters": [
+        "Conduit Leech",
+        "Spire-Tower Sentry",
+        "Pneumatic Courier"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 13,
+      "id": "wyrd_calcified_boneyards",
+      "displayName": "Calcified Boneyards",
+      "biomeKey": "adventurepack_realm:wyrd_calcified_boneyards",
+      "summary": "Bone & metal, red water, giant skeletons",
+      "environmentalDynamic": "Leviathan Ribcage Sanctuaries",
+      "temperature": 0.7,
+      "skyColor": "#F8F9F9",
+      "fogColor": "#E5E7E9",
+      "waterColor": "#990000",
+      "monsters": [
+        "Ossuary Scuttler",
+        "Marrow Fiend",
+        "Ribcage Weaver",
+        "Wyrm Blight Burrower"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 14,
+      "id": "wyrd_obsidian_vaults",
+      "displayName": "Obsidian Vaults",
+      "biomeKey": "adventurepack_realm:wyrd_obsidian_vaults",
+      "summary": "Flat obsidian surface & underground vault rooms",
+      "environmentalDynamic": "Seismic Fault Cracking & Kinetic Breaching",
+      "temperature": 0.7,
+      "skyColor": "#17072B",
+      "fogColor": "#17072B",
+      "waterColor": "#1C0B2B",
+      "monsters": [
+        "Vault Sentry",
+        "Seismic Breaker",
+        "Ratchet Scarab",
+        "Rift Seeker"
+      ],
+      "creatures": []
+    },
+    {
+      "index": 15,
+      "id": "wyrd_gilded_spires",
+      "displayName": "Gilded Spirelands",
+      "biomeKey": "adventurepack_realm:wyrd_gilded_spires",
+      "summary": "Towering golden needle spires & radiant haze",
+      "environmentalDynamic": "Solar Mirror Beams & Shadow Cooling",
+      "temperature": 0.7,
+      "skyColor": "#D68B10",
+      "fogColor": "#D4AC0D",
+      "waterColor": "#F4D03F",
+      "monsters": [
+        "Mirage Stalker",
+        "Sundial Hawk",
+        "Aberration Mindweaver"
+      ],
+      "creatures": [
+        "Solar Scarab"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "OVERWORLD",
+      "displayName": "Safe Overworld",
+      "minMobLevel": 1,
+      "maxMobLevel": 1,
+      "requiredPlayerLevel": 1,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "RPG_OVERWORLD_KEY",
+      "displayName": "RPG Overworld",
+      "minMobLevel": 1,
+      "maxMobLevel": 20,
+      "requiredPlayerLevel": 1,
+      "distanceScaleBlocks": 2500.0,
+      "scalesWithDepth": true,
+      "baselineY": 64.0
+    },
+    {
+      "id": "BUILDING_DIMENSION_KEY",
+      "displayName": "Building Dimension",
+      "minMobLevel": 1,
+      "maxMobLevel": 1,
+      "requiredPlayerLevel": 1,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "LOST_CITY_KEY",
+      "displayName": "Karsheim — The Vanished City",
+      "minMobLevel": 1,
+      "maxMobLevel": 1,
+      "requiredPlayerLevel": 10,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "TRIAL_GAUNTLET_KEY",
+      "displayName": "Sanctum of the Twenty Trials",
+      "minMobLevel": 1,
+      "maxMobLevel": 1,
+      "requiredPlayerLevel": 1,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "adventurepack_cards:pocket_dimension",
+      "displayName": "Card Pocket Dimension",
+      "minMobLevel": 1,
+      "maxMobLevel": 1,
+      "requiredPlayerLevel": 1,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "NETHER",
+      "displayName": "Nether",
+      "minMobLevel": 20,
+      "maxMobLevel": 30,
+      "requiredPlayerLevel": 20,
+      "distanceScaleBlocks": 1200.0,
+      "scalesWithDepth": false,
+      "baselineY": 32.0
+    },
+    {
+      "id": "PTERICLEA_KEY",
+      "displayName": "Ptericlea — Sunken Sun-Necropolis",
+      "minMobLevel": 18,
+      "maxMobLevel": 32,
+      "requiredPlayerLevel": 12,
+      "distanceScaleBlocks": 120.0,
+      "scalesWithDepth": false,
+      "baselineY": 64.0
+    },
+    {
+      "id": "BIOME_DUNGEONS_OVERWORLD_KEY",
+      "displayName": "Overworld Biome Sanctums",
+      "minMobLevel": 12,
+      "maxMobLevel": 30,
+      "requiredPlayerLevel": 12,
+      "distanceScaleBlocks": 120.0,
+      "scalesWithDepth": false,
+      "baselineY": 64.0
+    },
+    {
+      "id": "BIOME_DUNGEONS_NETHER_KEY",
+      "displayName": "Nether Biome Sanctums",
+      "minMobLevel": 24,
+      "maxMobLevel": 45,
+      "requiredPlayerLevel": 22,
+      "distanceScaleBlocks": 120.0,
+      "scalesWithDepth": false,
+      "baselineY": 64.0
+    },
+    {
+      "id": "BIOME_DUNGEONS_END_KEY",
+      "displayName": "End Biome Sanctums",
+      "minMobLevel": 40,
+      "maxMobLevel": 65,
+      "requiredPlayerLevel": 38,
+      "distanceScaleBlocks": 120.0,
+      "scalesWithDepth": false,
+      "baselineY": 64.0
+    },
+    {
+      "id": "BIOME_DUNGEONS_WYRD_KEY",
+      "displayName": "Wyrd Biome Sanctums",
+      "minMobLevel": 60,
+      "maxMobLevel": 100,
+      "requiredPlayerLevel": 58,
+      "distanceScaleBlocks": 120.0,
+      "scalesWithDepth": false,
+      "baselineY": 64.0
+    },
+    {
+      "id": "minecells:prison",
+      "displayName": "Dead Cells Prison",
+      "minMobLevel": 22,
+      "maxMobLevel": 25,
+      "requiredPlayerLevel": 25,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "minecells:promenade",
+      "displayName": "Dead Cells Promenade",
+      "minMobLevel": 25,
+      "maxMobLevel": 28,
+      "requiredPlayerLevel": 25,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "minecells:ramparts",
+      "displayName": "Dead Cells Ramparts",
+      "minMobLevel": 28,
+      "maxMobLevel": 30,
+      "requiredPlayerLevel": 25,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "minecells:black_bridge",
+      "displayName": "Dead Cells Black Bridge",
+      "minMobLevel": 30,
+      "maxMobLevel": 32,
+      "requiredPlayerLevel": 25,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "minecells:insufferable_crypt",
+      "displayName": "Dead Cells Insufferable Crypt",
+      "minMobLevel": 32,
+      "maxMobLevel": 35,
+      "requiredPlayerLevel": 25,
+      "distanceScaleBlocks": 0.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "END",
+      "displayName": "The End",
+      "minMobLevel": 30,
+      "maxMobLevel": 40,
+      "requiredPlayerLevel": 30,
+      "distanceScaleBlocks": 2500.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "FRACTURE_REALM_KEY",
+      "displayName": "Fracture Realm",
+      "minMobLevel": 1,
+      "maxMobLevel": 100,
+      "requiredPlayerLevel": 1,
+      "distanceScaleBlocks": 2000.0,
+      "scalesWithDepth": true,
+      "baselineY": 64.0
+    },
+    {
+      "id": "graveyard:past",
+      "displayName": "Graveyard Past",
+      "minMobLevel": 35,
+      "maxMobLevel": 45,
+      "requiredPlayerLevel": 35,
+      "distanceScaleBlocks": 2000.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "DUNGEON_TUBE_KEY",
+      "displayName": "Mega-Dungeon",
+      "minMobLevel": 20,
+      "maxMobLevel": 100,
+      "requiredPlayerLevel": 1,
+      "distanceScaleBlocks": 2000.0,
+      "scalesWithDepth": false,
+      "baselineY": 0.0
+    },
+    {
+      "id": "ANCIENT_REALM_KEY",
+      "displayName": "Ancient Realm",
+      "minMobLevel": 40,
+      "maxMobLevel": 60,
+      "requiredPlayerLevel": 40,
+      "distanceScaleBlocks": 1500.0,
+      "scalesWithDepth": true,
+      "baselineY": 64.0
+    },
+    {
+      "id": "THE_WYRD_KEY",
+      "displayName": "The Wyrd",
+      "minMobLevel": 40,
+      "maxMobLevel": 100,
+      "requiredPlayerLevel": 40,
+      "distanceScaleBlocks": 2000.0,
+      "scalesWithDepth": true,
+      "baselineY": 64.0
+    }
+  ],
+  "seasons": [
+    {
+      "id": "spring",
+      "displayName": "Verdant Bloom",
+      "shortName": "Spring",
+      "accentColor": "#7CE87C",
+      "grassTint": "#76D466",
+      "foliageTint": "#8CE070",
+      "fogTint": "#C2E6C8",
+      "favoredElements": [
+        "Nature",
+        "Life",
+        "Water",
+        "Wind"
+      ],
+      "favoredElementsSummary": "Nature, Life, Water, Wind",
+      "signatureNightEvent": {
+        "id": "verdant_bloom_moon",
+        "displayName": "Verdant Bloom Moon",
+        "accentColor": "#8CE89A",
+        "rareLootBonus": 0.0
+      },
+      "durationDaysReal": 7,
+      "nightlyEventChance": 0.35,
+      "celestialEventDurationMinutes": 10
+    },
+    {
+      "id": "summer",
+      "displayName": "Solar Zenith",
+      "shortName": "Summer",
+      "accentColor": "#F0C04A",
+      "grassTint": "#92B648",
+      "foliageTint": "#76A63A",
+      "fogTint": "#E6D29C",
+      "favoredElements": [
+        "Fire",
+        "Plasma",
+        "Lightning",
+        "Holy"
+      ],
+      "favoredElementsSummary": "Fire, Plasma, Lightning, Holy",
+      "signatureNightEvent": {
+        "id": "starfall",
+        "displayName": "Summer Starfall",
+        "accentColor": "#E8C868",
+        "rareLootBonus": 0.1
+      },
+      "durationDaysReal": 7,
+      "nightlyEventChance": 0.35,
+      "celestialEventDurationMinutes": 10
+    },
+    {
+      "id": "autumn",
+      "displayName": "Crimson Harvest",
+      "shortName": "Autumn",
+      "accentColor": "#D96B27",
+      "grassTint": "#B8883C",
+      "foliageTint": "#C85A28",
+      "fogTint": "#D4A27E",
+      "favoredElements": [
+        "Void",
+        "Earth",
+        "Poison",
+        "Blood"
+      ],
+      "favoredElementsSummary": "Void, Earth, Poison, Blood",
+      "signatureNightEvent": {
+        "id": "blood_eclipse",
+        "displayName": "Blood Eclipse",
+        "accentColor": "#CC4444",
+        "rareLootBonus": 0.1
+      },
+      "durationDaysReal": 7,
+      "nightlyEventChance": 0.35,
+      "celestialEventDurationMinutes": 10
+    },
+    {
+      "id": "winter",
+      "displayName": "Glacial Solstice",
+      "shortName": "Winter",
+      "accentColor": "#7CC8E8",
+      "grassTint": "#8AAFB6",
+      "foliageTint": "#7EA4B2",
+      "fogTint": "#BCD4E4",
+      "favoredElements": [
+        "Frost",
+        "Ice",
+        "Arcane",
+        "Time"
+      ],
+      "favoredElementsSummary": "Frost, Ice, Arcane, Time",
+      "signatureNightEvent": {
+        "id": "glacial_aurora",
+        "displayName": "Glacial Aurora",
+        "accentColor": "#5AD8A8",
+        "rareLootBonus": 0.0
+      },
+      "durationDaysReal": 7,
+      "nightlyEventChance": 0.35,
+      "celestialEventDurationMinutes": 10
+    }
+  ]
+}

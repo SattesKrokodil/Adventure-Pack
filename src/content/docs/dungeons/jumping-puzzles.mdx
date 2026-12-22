@@ -1,0 +1,152 @@
+---
+title: Jumping Puzzles & Trials
+description: Complete guide to AdventurePack v2.0.2's 20 Mob-Free Jump Puzzle Trials in the Trial Gauntlet dimension — Spell Policies, Safe Checkpoint Rescue vs True Lethal Void, Rewards, and interactive Trial Database.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import trialsData from '../../../data/trials.json';
+
+export const realmLabels = {
+  overworld: 'Overworld',
+  nether: 'Nether',
+  end: 'The End',
+  wyrd: 'The Wyrd',
+};
+
+export const policyLabels = {
+  ALLOW_ALL_SPELLS: 'All Spells Allowed',
+  NO_MOVEMENT_SPELLS: 'No Movement Spells',
+  PURE_PARKOUR_NO_SPELLS: 'Pure Parkour (No Spells)',
+};
+
+export const formatShell = (raw) =>
+  String(raw || '')
+    .split('_')
+    .map((w) => (w ? w[0] + w.slice(1).toLowerCase() : ''))
+    .join(' ');
+
+export const trialRows = trialsData.trials.map((t) => ({
+  number: t.number,
+  courseLabel: `#${String(t.number).padStart(2, '0')} — ${t.displayName}`,
+  displayName: t.displayName,
+  biomeLabel: t.biomeLabel,
+  realmTierLabel: realmLabels[t.realmTier] || t.realmTier,
+  difficulty: t.difficulty,
+  spellPolicyLabel: policyLabels[t.spellPolicy] || t.spellPolicy,
+  voidRule: t.lethalVoid ? 'True Lethal Void' : 'Safe Checkpoint Rescue',
+  shellStyleLabel: formatShell(t.shellStyle),
+  courseGeometry: `${t.nodeCount} Platforms · ${t.checkpointCount} Checkpoint${t.checkpointCount === 1 ? '' : 's'}`,
+  rewardSilver: t.rewardSilver,
+  rewardChestLabel: `Tier ${t.rewardChestTier} Reward Chest`,
+  primaryMechanicSummary: t.primaryMechanicSummary,
+  biomeKeywords: (t.biomeKeywords || []).join(', '),
+  enterCommand: `/trial enter ${t.number}`,
+}));
+
+<BannerHeader
+  banner="images/banner_03_dungeons_bosses.png"
+  title="Jumping Puzzles & Trials"
+  subtitle="20 Handcrafted Mob-Free Parkour Gauntlets in the Trial Gauntlet Dimension"
+  stats={[
+    { label: 'Total Trials', value: '20' },
+    { label: 'Realm Tiers', value: '4' },
+    { label: 'Safe Rescue', value: '#01 – #14' },
+    { label: 'Lethal Void', value: '#15 – #20' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Dimension" value="adventurepack_realm:trial_gauntlet" tone="amethyst" />
+  <StatPill label="Mode" value="Strict Adventure Mode" tone="gold" />
+  <StatPill label="Entry" value="Trial Wayfinder or /trial enter <1..20>" tone="frost" />
+  <StatPill label="First Clear" value="Guaranteed Blueprint Scroll" tone="emerald" />
+</div>
+
+Hidden inside the dedicated **`adventurepack_realm:trial_gauntlet`** dimension lie **20 Mob-Free Jump Puzzle Trials** scaling from serene Overworld stepping stones up to lethal Wyrd and End void gauntlets. Enter any unlocked trial by activating a **Trial Wayfinder** in matching world biomes or by running `/trial enter <1..20>`.
+
+## Rules of the Trial Gauntlet
+
+Every course enforces strict fairness rules so clears come down to pure spatial mastery, rhythm, and puzzle reading:
+
+<CardGrid>
+  <Card title="Strict Adventure Mode" icon="warning">
+    Upon entering `adventurepack_realm:trial_gauntlet`, players are automatically placed in **strict Adventure Mode** — no block placing, no block breaking, and no mob spawns to interrupt your jumps.
+  </Card>
+  <Card title="Blocked Bypass Items" icon="close">
+    Cheese items are automatically blocked inside all 20 trials: **Ender Pearls**, **Chorus Fruit**, **Elytra**, **Firework Rockets**, **Mounts**, and **Instant Structure Cards** cannot be used until you finish or exit.
+  </Card>
+  <Card title="Safe Checkpoint Rescue (#01–#14)" icon="approve-check">
+    Courses **#01 through #14** feature forgiving **Safe Checkpoint Rescue**: falling below the course safely teleports you back to your last lit checkpoint beacon without dying or losing gear.
+  </Card>
+  <Card title="True Lethal Void (#15–#20)" icon="error">
+    Endgame courses **#15 through #20** enforce **True Lethal Void**: falling off the course drops you into the fatal abyss. Read mirage lanterns, timing rhythms, and pendulum windows carefully before leaping!
+  </Card>
+</CardGrid>
+
+## The 3 Spell Policies
+
+Each Trial declares one of three **Spell Policies**, allowing early gauntlets to blend platforming with Spellforge creativity while locking late-tier trials to pure precision movement:
+
+| Spell Policy | Course Count | Ruleset |
+| :--- | :---: | :--- |
+| **All Spells Allowed** (`ALLOW_ALL_SPELLS`) | **4 Courses** | Full access to your equipped [Spellforge & Runes](/Adventure-Pack/magic/spellforge-and-runes/) repertoire, including movement and utility casts. |
+| **No Movement Spells** (`NO_MOVEMENT_SPELLS`) | **10 Courses** | Utility and non-mobility magic remains permitted, but blink, dash, leap, levitation, and teleportation spells are silenced. |
+| **Pure Parkour — No Spells** (`PURE_PARKOUR_NO_SPELLS`) | **6 Courses** | All spellcasting is completely disabled; only vanilla-grade sprint jumps, ladder chains, ice slides, and timed leaps carry you to the finish shrine. |
+
+## First-Clear & Daily Repeat Rewards
+
+Completing a Trial Shrine at the final platform distributes both one-time progression rewards and repeatable daily payouts:
+
+- **First-Clear Rewards**: Full **Silver payout** (120s up to 2,200s), a **Tier 1–5 Reward Chest** matching the course's realm tier, and a **guaranteed Trial Blueprint Scroll** for your [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/) collection!
+- **Daily Repeat Rewards**: Every course can be re-run once per day for repeatable Silver and Reward Chest payouts, making mastered Trials a reliable daily income stream alongside Karsheim Bounties.
+
+<Aside type="caution" title="Prepare Before Lethal Void Trials (#15–#20)">
+  Courses `#15` through `#20` mark their names with a skull (`☠`) and disable safety nets. Stash expendable valuables in your [Backpack](/Adventure-Pack/companions/cards-backpacks-titles/) or Karsheim vault before challenging End and Wyrd Lethal Void gauntlets.
+</Aside>
+
+## Complete Jumping Puzzles & Trials Codex (20 Courses)
+
+Filter by **Realm Tier**, **Spell Policy**, or **Void Rule**, search by biome or puzzle mechanic, and click any row to inspect course geometry, host biome keywords, rewards, and direct `/trial enter` command.
+
+<CodexDatabase
+  id="trials-codex-db"
+  items={trialRows}
+  pageSize={20}
+  placeholder="Search trial name, biome, mechanic, or shell style..."
+  columns={[
+    { key: 'number', label: '#', type: 'number', width: '3.2rem' },
+    { key: 'displayName', label: 'Trial Course', type: 'text' },
+    { key: 'realmTierLabel', label: 'Realm', type: 'badge' },
+    { key: 'biomeLabel', label: 'Biome', type: 'text' },
+    { key: 'spellPolicyLabel', label: 'Spell Policy', type: 'badge' },
+    { key: 'voidRule', label: 'Fall Rule', type: 'badge' },
+    { key: 'rewardSilver', label: 'Silver', type: 'number' },
+    { key: 'rewardChestLabel', label: 'Chest', type: 'code' },
+  ]}
+  filters={[
+    { key: 'realmTierLabel', label: 'Realm Tier', options: ['Overworld', 'Nether', 'The End', 'The Wyrd'] },
+    { key: 'spellPolicyLabel', label: 'Spell Policy' },
+    { key: 'voidRule', label: 'Fall Rule', options: ['Safe Checkpoint Rescue', 'True Lethal Void'] },
+  ]}
+  searchKeys={[
+    'displayName',
+    'biomeLabel',
+    'realmTierLabel',
+    'spellPolicyLabel',
+    'voidRule',
+    'primaryMechanicSummary',
+    'shellStyleLabel',
+    'biomeKeywords',
+  ]}
+  detailKeys={[
+    { key: 'primaryMechanicSummary', label: 'Primary Course Mechanic' },
+    { key: 'courseGeometry', label: 'Platforms & Checkpoints' },
+    { key: 'shellStyleLabel', label: 'Architectural Shell Style' },
+    { key: 'biomeKeywords', label: 'Wayfinder Biome Keywords' },
+    { key: 'rewardChestLabel', label: 'Reward Chest Tier' },
+    { key: 'enterCommand', label: 'Direct Entry Command' },
+  ]}
+/>

@@ -1,8 +1,0 @@
-{
-  "client": {
-    "uiLocation": "TOP_LEFT"
-  },
-  "server": {
-    "maxBiomeDistance": 1000
-  }
-}

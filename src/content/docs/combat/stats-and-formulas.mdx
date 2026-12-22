@@ -1,0 +1,143 @@
+---
+title: Stats & Formulas
+description: Complete breakdown of AdventurePack v2.0.2's 6 primary RPG attributes, stat pipeline, asymptotic defense caps, the Relic Age (no vanilla enchanting), BrokenState durability, Smithing Hammers, and Salvage Station.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+
+<div class="ap-stat-row">
+  <StatPill label="Primary Attributes" value="6 Core Stats" tone="gold" />
+  <StatPill label="Global DR Cap" value="80% Max" tone="frost" />
+  <StatPill label="Hit Negation Cap" value="65% Unified" tone="amethyst" />
+  <StatPill label="Crit Multiplier Cap" value="3.5× Max" tone="crimson" />
+  <StatPill label="CDR Hard Cap" value="65% Max" tone="emerald" />
+</div>
+
+AdventurePack runs a unified, single-pass RPG combat pipeline (`CombatDefenseCapHelper` & `AdventureAttributes`). Every formula is designed to be **smooth, monotonic, and exploit-proof** — stacking armor or resistance never produces negative edge cases, and no combination of buffs can reach 100% immortality or infinite cooldown loops.
+
+---
+
+## The 6 Primary RPG Attributes
+
+Leveling your RPG Combat Level awards attribute points you invest inside the **Master Hub (`H`)** Character tab. Five primary attributes start at a baseline of **`10`**; **Luck** starts at **`0`** (every point is pure bonus).
+
+| Attribute | RGB Triad | Base | Core Role & Build Identity |
+| :--- | :---: | :---: | :--- |
+| **Strength (`STR`)** | 🔴 Red | `10` | Scales melee weapons (Greataxes, Warhammers, Battleaxes, Swords, Spears) and physical power |
+| **Vitality (`VIT`)** | 🔴 Red | `10` | Scales Max Health, tank/bruiser weapon stars, Shields, and survivability |
+| **Dexterity (`DEX`)** | 🟢 Green | `10` | Scales Daggers, Bows, Crossbows, Guns, Gauntlets, Quivers, agility, and precision |
+| **Luck (`LUK`)** | 🟢 Green | `0` | Scales crit-focused weapon stars (Daggers, Ranged, Quivers) and loot fortune |
+| **Intelligence (`INT`)** | 🔵 Blue | `10` | Scales Staves, Scythes, elemental Spell Power, and high-tier Spellforge output |
+| **Wisdom / Mind (`WIS` / `MIND`)** | 🔵 Blue | `10` | Scales Scepters, Tomes, Max Mana, Mana Regen, and asymptotic **Mana Efficiency** (up to `50%` cost reduction) |
+
+<Aside type="note" title="MIND vs. WIS Terminology">
+  In the Master Hub Character screen and tooltips, your mental focus stat is shown as **MIND** / **Wisdom (`WIS`)** (`adventurepack_core:wisdom`) — both refer to the same Blue-triad attribute powering Scepters, Tomes, mana regeneration, and Mana Efficiency.
+</Aside>
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/14_master_hub_character.webp',
+      caption: 'Master Hub Character Sheet — invest INT, STR, DEX, VIT, MIND, and LUCK and monitor live capped totals',
+      alt: 'AdventurePack Master Hub character attributes screen',
+    },
+    {
+      src: 'images/screenshots/15_weapon_skill_trees.webp',
+      caption: 'Skill tree nodes feed additive Increased and multiplicative More buckets into the stat pipeline',
+      alt: 'AdventurePack weapon skill tree bonuses',
+    },
+  ]}
+/>
+
+---
+
+## The Stat Pipeline
+
+Damage, spell output, and combat stats follow a clean ARPG multiplicative bucket model:
+
+```text
+Final Stat = (Base + Flat) × (1 + Σ Increased) × Π (1 + More) × Π (1 - Less)
+```
+
+1. **`Base + Flat`**: Weapon base damage (or spell base damage) plus flat bonuses from Item Quality, socketed gems, flat affixes, and offhand Quiver ranged power.
+2. **`1 + Σ Increased`**: All additive percentage modifiers (e.g. generic `+Spell Damage`, additive passive nodes) sum together into one pool.
+3. **`Π (1 + More)`**: Separate multiplicative buckets — including **Weapon Scaling Stars** (asymptotic up to `2.60×`), **Weapon Mastery** (capped at `2.5×`), **Support Gems**, **Charged Heavy (`1.65×`)**, **Riposte (`1.20×`)**, **Stagger (`1.25×`)**, and **Critical Strike** (`up to 3.5×`).
+4. **`Π (1 - Less)`**: Soft penalties such as wielding an underleveled weapon (`0.65×`), **Unique Base Stat trade-off (`0.82×`)**, or **Bulwark stance melee trade-off (`0.96×`)**.
+
+A thread-local **Single-Pass Pipeline Guard** ensures pre-calculated spells, Unique Passive AoEs, elemental reactions, and damage reflection hits are never double-scaled or double-critted.
+
+---
+
+## Canonical Asymptotic Formulas & Hard Caps
+
+Every defensive and offensive ceiling is enforced strictly on the server:
+
+| Mechanic | Canonical Formula | Hard Cap / Bounds | Notes |
+| :--- | :--- | :---: | :--- |
+| **Primary Stat Multiplier** | `1 + 1.20 × (main / (main + 100)) + 0.40 × (sec / (sec + 100))` | **`2.60×` max** | Driven by weapon RGB Scaling Stars |
+| **Armor Damage Reduction** | `effArmor = max(0, (Armor + 1.5 × Toughness) × (1 - pen))` · `K = 60 + 2.5 × lvl` · `DR = effArmor / (effArmor + K)` | **`80%` DR cap** (`Armor Pen ≤ 75%`) | Strictly monotonic; armor can never increase damage taken |
+| **Elemental / Magic Res** | `effRes = clamp(elemRes - clamp(magicPen, 0, 0.50), -0.25, 0.75)` | **`-25%` to `+75%`** (`Magic Pen ≤ 50%`) | Negative resistance amplifies incoming elemental damage up to `+25%` |
+| **Global Hard DR Cap** | `finalDmg ≥ rawPreMitigation × 0.20` | **`80%` total DR max** | Non-negated hits **always** deal at least **`20%`** of pre-mitigation damage |
+| **Unified Hit Negation** | `P = 1 - (1 - E) × (1 - B) × (1 - Ph)` rolled in **ONE single roll** | **`65%` combined max** (`Evasion ≤ 50%`, `Block ≤ 45%`, `Phase ≤ 35%`) | `E = min(0.50, 1 - e^(-1.5 × raw))`; `B = min(0.45, 1 - e^(-1.5 × raw))`; DoTs bypass negation |
+| **Critical Overflow** | `effCritMult = clamp(critDmg + 0.5 × max(0, critChance - 1.0), 1.0, 3.5)` | **`100%` Crit Chance · `3.5×` Crit DMG** | Excess Crit Chance above `100%` converts at **`0.5×`** into Crit Damage |
+| **Damage Reflection** | `effReflect = 0.40 × (raw / (raw + 0.40))` | **`40%` asymptotic cap** | Smooth C¹ curve; never triggers recursive reflection loops |
+| **Lifesteal** | `heal = min(maxHP × 0.08, actualDmg × min(rawLS, 0.60) × 0.35)` | **`≤ 8%` Max HP / hit · `5-tick` ICD** | Triggered from post-mitigation damage with a `0.25s` per-attacker cooldown |
+| **Cooldown Reduction** | `effCDR = clamp(rawCDR, 0.0, 0.65)` | **`65%` max** | Guarantees skills retain at least `35%` of their base cooldown |
+| **Wisdom Mana Efficiency** | `eff = min(0.50, 0.50 × WIS / (WIS + 150))` | **`≤ 50%` mana cost reduction** | Smoothly reduces spell & art mana cost as Wisdom scales |
+
+<Aside type="tip" title="How Unified Hit Negation Works">
+  Instead of rolling Evasion, Block Chance, and Void/Cloth Phase separately (which could stack into near-invulnerability), AdventurePack combines all three probabilities into **one unified roll capped at `65%`**. Even downstream Unique phase passives obey conditional probability so your true combined avoidance never exceeds `65%`. Note that **Fall damage** only checks `25%` of Evasion (capped at `15%`), and **DoTs / environmental ticks** (fire, wither, lava, drowning) bypass hit negation completely.
+</Aside>
+
+---
+
+## The Relic Age (No Vanilla Enchanting)
+
+<Aside type="caution" title="Vanilla Enchanting Is Permanently Disabled">
+  AdventurePack takes place in **The Relic Age**. **Enchanting Tables**, **Anvil enchantment combining**, **Enchanted Books**, **Villager enchantment trades**, and loot-table vanilla enchantments are intentionally disabled and sanitized across the entire pack. You will never grind librarian rerolls for Mending or Sharpness V again!
+</Aside>
+
+Instead of flat vanilla enchantments, your gear scales through **five deep, synergistic RPG crafting pillars**:
+
+1. **Affixes & Mythic Fusions** — Up to 311 Prefix & Suffix rolls (including 62 Mythic Bracket fusions) customizable with Affix Locking at the **Modify Station**.
+2. **Gem Sockets** — Crack Geodes and slot 141 Classic, Exotic, Legendary, and Rune socket effects with distinct weapon vs. armor stats.
+3. **Runewords** — Inscribe 69 ordered Fox Rune sequences (45 of which grant **`[G]` Metamorphosis** transformations!).
+4. **Item Quality & Scaling Stars** — Upgrade from **Pristine** to **Mythic** quality (`+1.0` to `+4.0` bonus damage and `+5%` to `+25%` crit chance) alongside RGB `★`–`★★★` weapon scaling.
+5. **Spellforge Support Gems** — Link 16 Path-of-Exile-style Support Gems directly to your crafted spells (Echo, Chain, Leech, Nova, and more).
+
+Explore every upgrade path in [Affixes, Sockets & Runewords](/Adventure-Pack/gear/affixes-sockets-runewords/) and [Spells & Support Gems](/Adventure-Pack/magic/spells-and-gems/).
+
+---
+
+## BrokenState, Field Repair & Salvage
+
+Because Mending does not exist in the Relic Age, AdventurePack protects your hard-earned Uniques, Runewords, and god-rolled Mythic gear from accidental destruction:
+
+### BrokenState (Zero Permanent Item Loss)
+- When any armor piece, weapon, tool, or trinket hits **`0` durability**, it **never deletes or shatters out of your inventory**.
+- Instead, it locks at `1` durability remaining and enters **`BrokenState`** (marked with a crimson tooltip warning and shatter audio cue).
+- While broken, **all stats, scaling stars, affixes, socketed gems, and Unique passives are disabled** until the item is repaired.
+- Cleansed automatically once repaired via any **Smithing Hammer**, a **Repair Station**, or an **Anvil** (once durability damage is brought back to **`≤ 66%`** damage / at least `34%` intact, or immediately via any Smithing Hammer).
+
+### Field Repair: The 5 Smithing Hammer Tiers
+
+Right-click a **Smithing Hammer** anywhere in the world — even mid-dungeon — to simultaneously repair **all worn armor, your other hand's weapon/offhand, and all equipped trinkets/rings** in one strike! Every tier from Copper to Netherite instantly cleanses `BrokenState`.
+
+| Hammer Tier | Durability Restored / Strike | Hammer Uses | Cleanses BrokenState | Bonus Effect |
+| :--- | :---: | :---: | :---: | :--- |
+| **Copper Smithing Hammer** | **`35%`** | `64` | Yes | Early-game field repair |
+| **Iron Smithing Hammer** | **`60%`** | `128` | Yes | Reliable dungeon sustain |
+| **Golden Smithing Hammer** | **`85%`** | `96` | Yes | High potency per strike |
+| **Diamond Smithing Hammer** | **`100%`** | `256` | Yes | Full restoration in one swing |
+| **Netherite Smithing Hammer** | **`100%`** | `512` | Yes | Grants **3-minute Resistance I & Strength I** (*Tempered Edge & Armor*) |
+
+### Repair Station & Salvage Station
+- **Repair Station**: Place damaged or `BrokenState` gear alongside repair materials in your workshop to restore durability without XP-level scaling penalties, earning Blacksmithing XP and benefiting from **Workshop Resonance** bonuses.
+- **Salvage Station**: Feed unwanted loot into a **4×4 input grid** (`16` input slots, `1` fuel slot, `9` output slots, `2.5s` per item) to recycle gear into **Salvage Essence** (up to `4` per item) and crafting materials — with a **`20%` chance to recover a Mythic Socket Punch** from high-tier gear!
+
+### Next Steps
+- See how these formulas interact with stances and poise in [Tactical Combat](/Adventure-Pack/combat/tactical-combat/).
+- Customize your build multipliers in [Skill Trees](/Adventure-Pack/combat/skill-trees/) and [Affixes, Sockets & Runewords](/Adventure-Pack/gear/affixes-sockets-runewords/).

@@ -1,0 +1,167 @@
+---
+title: Mounts & The Royal Stable
+description: Complete guide to AdventurePack v2.0.2's 17 Mounts, the Lv. 10 Royal Bridle quest saga, the 9-Slot Royal Stable, Satchel & Special Abilities, and Dimensional Flight & Speed Rules.
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import companionsData from '../../../data/companions.json';
+
+export const formatTitleCase = (raw) =>
+  String(raw || '')
+    .split('_')
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : ''))
+    .join(' ');
+
+export const mountRows = companionsData.mounts.map((m) => ({
+  icon: m.icon,
+  id: m.id,
+  displayName: m.displayName,
+  lineage: m.isWyrdLineage ? 'Wyrd Lineage' : 'Realm Steed',
+  maxHealth: m.maxHealth,
+  baseSpeed: m.baseSpeed,
+  jumpStrength: m.jumpStrength,
+  storageSlots: `${m.storageSlots} Slots`,
+  variants: (m.variants || []).map(formatTitleCase),
+  variantCount: (m.variants || []).length,
+}));
+
+export const dimRuleRows = companionsData.mountDimRules.map((r) => ({
+  dimensionLabel: r.dimensionLabel,
+  dimensionId: r.dimensionId,
+  profileName: formatTitleCase(r.profileName),
+  speedLabel: `${Math.round((r.speedMultiplier || 1) * 100)}%`,
+  flightLabel: r.allowFlight ? `Allowed (${r.maxWingFlaps} Flaps)` : 'Grounded',
+  airRechargeLabel: r.allowFlight ? `${(r.airRechargeTicks / 20).toFixed(2)}s (${r.airRechargeTicks}t)` : '—',
+  wyrdResonanceLabel: r.wyrdResonance ? 'Active' : 'Standard',
+}));
+
+<BannerHeader
+  banner="images/banner_06_mounts_familiars.png"
+  title="Mounts & The Royal Stable"
+  subtitle="17 Bonded Steeds, Sky-Drakes & Wyrd Constructs Stored in Your 9-Slot Stable"
+  stats={[
+    { label: 'Total Mounts', value: '17' },
+    { label: 'Royal Stable', value: '9 Slots [H]' },
+    { label: 'Mount Satchel', value: '9 Slots [Y]' },
+    { label: 'Wyrd Lineages', value: '5' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Summon / Stable" value="[H]" tone="gold" />
+  <StatPill label="Mount Satchel" value="[Y]" tone="amethyst" />
+  <StatPill label="Special Ability" value="[X]" tone="crimson" />
+  <StatPill label="First Mount Chain" value="Lv. 10 Royal Bridle" tone="emerald" />
+</div>
+
+Traversal across AdventurePack's sprawling realms is anchored by **17 Bonded Mounts** — spanning agile forest beasts, armored sea turtles, winged sky-birds, the desert **Gilded Sun-Scarab of Ptericlea**, and five resonant **Wyrd Lineages**. Once bonded to your **Spirit Mount Leash**, your steeds are stored safely in your **9-Slot Royal Stable** so they can never be permanently lost in battle.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/11_mounts_and_companions.webp',
+      caption: 'Bonded mounts and shoulder familiars travelling together across the wilds',
+    },
+    {
+      src: 'images/screenshots/23_mounts_royal_stable.webp',
+      caption: 'The 9-Slot Royal Stable interface ([H]) with quick-summon and auto-heal status',
+    },
+  ]}
+/>
+
+## The Royal Bridle — Lv. 10 First Mount Saga
+
+Starting at **Combat Level 10**, visit **Stablemaster Rowan** at the Karsheim Stables to embark on **The Royal Bridle** — a handcrafted **6-quest saga** alongside **Keeper Freya** and **Helga Ironhand** that teaches taming, flensing, and summoning while equipping you with two early steeds, a prestige title, and **3 Discoverable Blueprint Scrolls**:
+
+<Steps>
+1. **Call of the Bridle** *(Stablemaster Rowan → Keeper Freya)* — Bring `6× Leather` (kept) to Keeper Freya at the Menagerie Pavilion for bridle fitting. *Rewards: `+50s`, `+120 Combat XP`, `4× Reinforced Hide`.*
+2. **Taming the Wild Heart** *(Keeper Freya → Stablemaster Rowan)* — Tame or breed 2 wild beasts and deliver `8× Sweet Berries` to Rowan. *Rewards: `+75s`, `+150 Combat XP`, `+120 Cooking XP`, Blueprint Scroll: `Hearthfire Trail Feast`.*
+3. **Reinforced Saddlecloth** *(Helga Ironhand → Stablemaster Rowan)* — Skin 3 slain beast corpses via [Precision Flensing](/Adventure-Pack/professions/minigames/) and deliver `4× Iron Ingots`. *Rewards: `+1g`, `+180 Leatherworking XP`, Blueprint Scroll: `Reinforced Hunter's Kit`.*
+4. **The Bound Spirit Leash** *(Stablemaster Rowan)* — Deliver `1× Ender Pearl` and `2× Diamonds` to forge your **Spirit Mount Leash** pre-bound with your first **Timber Direwolf**! *Rewards: `1× Spirit Mount Leash`, `+1g`, `+250 Combat XP`.*
+5. **Saddle Up & Ride** *(Stablemaster Rowan)* — Step outside Karsheim and summon your steed with `[H]` or by right-clicking your leash. *Rewards: `1× Great Fox Mount Token`, `+1g`, `+200 Exploration XP`.*
+6. **A Stable of Many Beasts** *(Stablemaster Rowan)* — Bond your new **Great Fox Mount Token** into your leash to expand your Royal Stable. *Rewards: Title `Novice Wanderer`, `+2g`, `+300 Combat XP`, Blueprint Scroll: `Cartographer's Field Rubbing Kit`.*
+</Steps>
+
+## Royal Stable Features & Controls
+
+<CardGrid>
+  <Card title="9-Slot Royal Stable ([H])" icon="star">
+    Store up to **9 bonded mounts** inside your personal Royal Stable. Press `[H]` outside restricted sanctuaries to summon your active mount — with **Auto-Mount** seamlessly placing you straight into the saddle.
+  </Card>
+  <Card title="9-Slot Mount Satchel ([Y])" icon="open-book">
+    Every mount carries a **9-slot saddlebag satchel** accessible with `[Y]`, giving you portable overflow storage for potions, dungeon relics, and looted materials on long expeditions.
+  </Card>
+  <Card title="Mount Special Abilities ([X])" icon="rocket">
+    Trigger your mount's signature movement or combat skill with `[X]` — from direwolf dashes and panther pounces to wing-flap bursts on flying drakes and sky-rocs.
+  </Card>
+  <Card title="Auto-Heal While Stabled" icon="approve-check">
+    Wounded steeds automatically regenerate health while resting inside the Royal Stable. Dismissing a mount back to the stable mid-journey keeps it safe and restores it to full vigor.
+  </Card>
+</CardGrid>
+
+<Aside type="tip" title="Unlock Prestige Mounts at Dungeon Shrines">
+  Collect **3× matching Dungeon Shards** from [Enclosed Biome Dungeons](/Adventure-Pack/dungeons/biome-dungeons/) (such as [Ptericlea](/Adventure-Pack/dungeons/ptericlea/)) to claim exclusive Prestige Mount Tokens from hidden Boss Mount Shrines (24-hour shrine cooldown).
+</Aside>
+
+## Complete Mount Codex (17 Mounts)
+
+Filter by **Lineage** (`Realm Steed` vs `Wyrd Lineage`), sort by HP, Speed, or Jump Strength, and expand any row to inspect coat variants and satchel capacity.
+
+<CodexDatabase
+  id="mounts-codex-db"
+  items={mountRows}
+  pageSize={20}
+  placeholder="Search mount name, lineage, or coat variant..."
+  columns={[
+    { key: 'icon', label: 'Token', type: 'icon' },
+    { key: 'displayName', label: 'Mount', type: 'text' },
+    { key: 'lineage', label: 'Lineage', type: 'badge' },
+    { key: 'maxHealth', label: 'Max HP', type: 'number' },
+    { key: 'baseSpeed', label: 'Speed', type: 'number' },
+    { key: 'jumpStrength', label: 'Jump', type: 'number' },
+    { key: 'variants', label: 'Variants', type: 'list' },
+  ]}
+  filters={[
+    { key: 'lineage', label: 'Lineage', options: ['Realm Steed', 'Wyrd Lineage'] },
+  ]}
+  searchKeys={['displayName', 'lineage', 'variants', 'id']}
+  detailKeys={[
+    { key: 'id', label: 'Mount Registry ID' },
+    { key: 'storageSlots', label: 'Mount Satchel Capacity' },
+    { key: 'variants', label: 'Available Coat & Visual Variants' },
+  ]}
+/>
+
+## Dimension Flight & Speed Rules
+
+Mount speed, wing-flap limits, and aerial flight permissions dynamically adapt to each dimension's environmental profile. Notice that **The Wyrd** and **Fracture Realm** amplify speed to **112%**, allow **7 wing flaps**, and activate **Wyrd Resonance** for Wyrd-lineage mounts, while **Trial Gauntlet** and **Lost City** strictly ground all flight.
+
+<table>
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Profile</th>
+      <th>Speed Mult.</th>
+      <th>Flight &amp; Wing Flaps</th>
+      <th>Air Recharge</th>
+      <th>Wyrd Resonance</th>
+    </tr>
+  </thead>
+  <tbody>
+    {dimRuleRows.map((row) => (
+      <tr>
+        <td><strong>{row.dimensionLabel}</strong></td>
+        <td><code>{row.profileName}</code></td>
+        <td>{row.speedLabel}</td>
+        <td>{row.flightLabel}</td>
+        <td>{row.airRechargeLabel}</td>
+        <td>{row.wyrdResonanceLabel}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,168 @@
+---
+title: Karsheim NPCs, Merchants & Builders' Exchange
+description: Interactive Royal Codex database of all 31 Karsheim NPCs and all 260 Merchant & Masons' Square Builders' Exchange offers, plus currency and anti-arbitrage rules.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import StatPill from '../../../components/StatPill.astro';
+import karsheimData from '../../../data/karsheim.json';
+
+export const districtLabels = {
+  arrival_plaza: 'Arrival Plaza',
+  archivist_spire: 'Archivist Spire',
+  vanguard_barracks: 'Vanguard Barracks',
+  artisan_quarter: 'Artisan Quarter',
+  arcane_conservatory: 'Arcane Conservatory',
+  high_council_terrace: 'High Council Terrace',
+  gilded_bazaar: 'Gilded Bazaar',
+  builders_plaza: "Masons' Square (Builders' Exchange)",
+  ember_sanctum: 'Hall of Realms — Ember Sanctum',
+  deep_vault: 'Hall of Realms — Deep Vault',
+  astral_sanctum: 'Hall of Realms — Astral Sanctum',
+  atlas_war_room: 'Hall of Realms — Atlas War-Room',
+  wyrd_conclave: 'Hall of Realms — Wyrd Conclave',
+  frost_tempest_bastion: 'Hall of Realms — Frost & Tempest Bastion',
+  celestial_reliquary: 'Hall of Realms — Celestial Reliquary',
+  sovereign_hall: 'Hall of Realms — Sovereign Hall',
+};
+
+export const formatCoins = (silver) => {
+  const s = Number(silver || 0);
+  const g = Math.floor(s / 100);
+  const rem = s % 100;
+  if (g > 0 && rem > 0) return `${g}g ${rem}s`;
+  if (g > 0) return `${g}g`;
+  return `${rem}s`;
+};
+
+export const npcRows = karsheimData.npcs.map((npc) => ({
+  displayName: npc.displayName,
+  title: npc.title || 'Resident',
+  districtLabel: districtLabels[npc.district] || npc.district,
+  roles: npc.roles || [],
+  shopTitle: npc.shopTitle || '—',
+  greetingsFormatted: (npc.greetings || []).map((g, idx) => `Act ${['I', 'II', 'III', 'IV', 'V', 'VI'][idx] || idx + 1}: ${g}`),
+}));
+
+export const offerRows = karsheimData.offers.map((o) => ({
+  itemName: o.itemName,
+  merchantName: o.merchantName,
+  category: o.category || 'General',
+  count: o.count,
+  priceSilver: o.priceSilver,
+  priceDisplay: formatCoins(o.priceSilver),
+  requiredCombatLevel: o.requiredCombatLevel,
+  bulkTag: o.isBulkBuilder ? 'Bulk Builder (×64)' : 'Standard Merchant',
+  itemId: o.itemId,
+  recipeUnlock: o.recipeId || '—',
+}));
+
+<BannerHeader
+  banner="images/banner_02_karsheim_quests.png"
+  title="Karsheim NPCs & Gilded Bazaar"
+  subtitle="Search every resident, browse Act I–VI greetings, and filter all 260 merchant & Builders' Exchange trades across Karsheim."
+  stats={[
+    { label: 'Total NPCs', value: String(karsheimData.npcs.length) },
+    { label: 'Active Merchants', value: String(karsheimData.merchants.length) },
+    { label: 'Total Offers', value: String(karsheimData.offers.length) },
+    { label: 'Bulk ×64 Offers', value: String(karsheimData.offers.filter((o) => o.isBulkBuilder).length) },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Currency Rate" value="100 Silver = 1 Gold" tone="gold" />
+  <StatPill label="Standard Merchants" value="6 Guild Traders" tone="amethyst" />
+  <StatPill label="Builders' Exchange" value="4 Full-Stack Traders" tone="emerald" />
+  <StatPill label="Arbitrage Guard" value="0s Bulk Resale" tone="crimson" />
+</div>
+
+---
+
+## Karsheim Currency & The Royal Mint
+
+Karsheim's economy runs on **Silver Coins (`s`)** and **Gold Coins (`g`)**:
+
+- **Exchange Rate**: **`100 Silver = 1 Gold`** (stored physically as Silver/Gold Coins, Coin Pouches, or safely deposited inside your personal ledger with the **Royal Mint Banker** in the Gilded Bazaar).
+- **Earning Silver**: Complete Quest Codex contracts, sell surplus dungeon gear to Gilded Bazaar merchants, turn in Artisan Contracts, conquer Jumping Puzzle Trials, or trade with fellow adventurers.
+- **Level-Gated Stock**: Standard Guild Merchants unlock higher-tier weapons, armor, elixirs, backpacks, catalysts, and 6 Discoverable Blueprint Scrolls as your **Combat Level** rises from **Lv. 10 to Lv. 60+**.
+
+---
+
+## Masons' Square — Anti-Arbitrage Builders' Exchange
+
+Located along Karsheim's eastern promenade (`X: +10..+26, Z: +36..+66`) past the Northern Archway and Western Aqueduct Bridge, **Masons' Square** houses **4 dedicated Bulk Material Traders** selling **118 full 64-stack vanilla building block offers** (`1g – 4g` = `100s – 400s` per stack) so homestead builders can spend combat Silver on architecture instead of strip-mining mountains:
+
+| Merchant | Specialty | Full-Stack Offers | Combat Level Range |
+| :--- | :--- | :---: | :---: |
+| **Master Mason Brokk** | Stone bricks, deepslate, blackstone, tuff, basalt & masonry | `23` | Lv. 10–30 |
+| **Timberwright Elowen** | Planks, stripped woods, beams, fences & architectural timber | `26` | Lv. 10–25 |
+| **Glazier Soren** | Stained glass, terracotta, concrete & colorful decorative palettes | `47` | Lv. 10–35 |
+| **Planar Architect Veyra** | Prismarine, quartz, purpur, end stone, lanterns & exotic lighting | `22` | Lv. 20–40 |
+
+<Aside type="note" title="Exploit-Proof 0-Silver Resale Protection">
+To guarantee a healthy multiplayer economy with zero infinite-silver loops, every bulk building block sold in Masons' Square—along with **all crafting and stonecutter derivatives**—has a strict **`0 Silver` merchant resale value**. In addition, vanilla Emeralds are capped at **`2 Silver`** resale, un-affixed vanilla wooden/stone tools cannot be salvaged for profit, and Blueprint Scrolls are sell-blocked.
+</Aside>
+
+---
+
+## Directory of All 31 Karsheim NPCs
+
+Click any row to expand that resident's dynamic **Act I–VI** progression greetings and linked shop title.
+
+<CodexDatabase
+  id="karsheim-npcs"
+  items={npcRows}
+  columns={[
+    { key: 'displayName', label: 'Name', type: 'text' },
+    { key: 'title', label: 'Title', type: 'text' },
+    { key: 'districtLabel', label: 'District', type: 'text' },
+    { key: 'roles', label: 'Roles', type: 'list' },
+    { key: 'shopTitle', label: 'Shop', type: 'text' },
+  ]}
+  filters={[
+    { key: 'districtLabel', label: 'District' },
+    { key: 'roles', label: 'Role' },
+  ]}
+  searchKeys={['displayName', 'title', 'districtLabel', 'shopTitle', 'greetingsFormatted']}
+  detailKeys={[
+    { key: 'shopTitle', label: 'Linked Merchant Stall' },
+    { key: 'greetingsFormatted', label: 'Act I–VI Progression Greetings' },
+  ]}
+  pageSize={35}
+  placeholder="Search NPCs by name, title, district, or dialogue..."
+/>
+
+---
+
+## Complete Merchant & Builders' Exchange Catalog (All 260 Offers)
+
+Filter by **Merchant**, **Category**, or **Bulk Builder** status, or type any item name (such as `Backpack`, `Blueprint`, `Stone Bricks`, or `Support`) to find exact prices and level requirements.
+
+<CodexDatabase
+  id="karsheim-offers"
+  items={offerRows}
+  columns={[
+    { key: 'itemName', label: 'Item', type: 'text' },
+    { key: 'count', label: 'Qty', type: 'number', width: '4.5rem' },
+    { key: 'priceDisplay', label: 'Price', type: 'badge', width: '6.5rem' },
+    { key: 'requiredCombatLevel', label: 'Req Lv.', type: 'number', width: '5rem' },
+    { key: 'merchantName', label: 'Merchant', type: 'text' },
+    { key: 'category', label: 'Category', type: 'text' },
+    { key: 'bulkTag', label: 'Catalog', type: 'badge' },
+  ]}
+  filters={[
+    { key: 'merchantName', label: 'Merchant' },
+    { key: 'category', label: 'Category' },
+    { key: 'bulkTag', label: 'Catalog Type' },
+  ]}
+  searchKeys={['itemName', 'itemId', 'merchantName', 'category', 'recipeUnlock']}
+  detailKeys={[
+    { key: 'itemId', label: 'Registry Item ID' },
+    { key: 'priceSilver', label: 'Raw Cost (Silver)' },
+    { key: 'recipeUnlock', label: 'Blueprint Recipe ID (if applicable)' },
+  ]}
+  pageSize={50}
+  placeholder="Search all 260 offers by item name, ID, merchant, or category..."
+/>

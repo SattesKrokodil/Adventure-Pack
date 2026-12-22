@@ -1,0 +1,195 @@
+---
+title: Cards, Backpacks & Titles
+description: Complete guide to AdventurePack v2.0.2's 6-Tier Backpacks & Field Auto-Salvage, 361 Collectible Cards & Pocket Dimension Structure Capture, and 74 Prestige Titles.
+---
+
+import { Aside, Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import companionsData from '../../../data/companions.json';
+
+export const cardRows = companionsData.cards.map((c) => ({
+  icon: c.icon,
+  setNumber: c.setNumber,
+  name: c.name,
+  categoryLabel: c.categoryLabel,
+  rarity: c.rarity,
+  orientation: c.isHorizontal ? 'Landscape' : 'Portrait',
+  id: c.id,
+}));
+
+export const titleRows = companionsData.titles.map((t) => ({
+  id: t.id,
+  displayName: t.displayName,
+  rarity: t.rarity,
+  unlockCondition: t.unlockCondition,
+  passiveBonus: t.passiveBonus,
+}));
+
+<BannerHeader
+  banner="images/banner_06_mounts_familiars.png"
+  title="Cards, Backpacks & Prestige Titles"
+  subtitle="Field Logistics, 361 Collectible Cards, Pocket Dimension Architecture & 74 Account Titles"
+  stats={[
+    { label: 'Backpack Tiers', value: '6 (27–72 Slots)' },
+    { label: 'Collectible Cards', value: '361' },
+    { label: 'Structure Cards', value: '201' },
+    { label: 'Prestige Titles', value: '74' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Open Backpack" value="[B]" tone="gold" />
+  <StatPill label="Title Wardrobe" value="[']" tone="amethyst" />
+  <StatPill label="Pocket Plot" value="192×192 Personal Realm" tone="frost" />
+  <StatPill label="Auto-Salvage" value="OFF · COMMON · MAGIC" tone="emerald" />
+</div>
+
+Beyond mounts and familiars, AdventurePack wraps inventory logistics, collectible progression, and personal architecture into three tightly integrated quality-of-life systems. Switch between tabs below to explore **Backpacks & Field Auto-Salvage**, the **361-Card Album & Pocket Dimension**, and all **74 Prestige Titles**.
+
+<Tabs>
+  <TabItem label="Backpacks & Auto-Salvage">
+    ## 6-Tier Backpacks & Dedicated Back Slot (`[B]`)
+
+    Equip any AdventurePack Backpack in your dedicated **Back Slot** and open it instantly with **`[B]`** without wasting a hotbar slot. Every backpack supports **16 dye colors**, scales from **27 slots (Leather)** up to **72 fireproof slots (Netherite)**, and unlocks progressive **Upgrade Slots** for utility modules.
+
+    <table>
+      <thead>
+        <tr>
+          <th>Backpack Tier</th>
+          <th>Storage Slots</th>
+          <th>Grid Layout</th>
+          <th>Upgrade Slots</th>
+          <th>Fireproof?</th>
+        </tr>
+      </thead>
+      <tbody>
+        {companionsData.backpacks.map((bp) => (
+          <tr>
+            <td><strong>{bp.displayName} Backpack</strong></td>
+            <td>{bp.slots} Slots</td>
+            <td>{bp.rows} × {bp.columns}</td>
+            <td>{bp.upgradeSlots}</td>
+            <td>{bp.fireproof ? 'Yes (Lava-Safe)' : 'No'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    ### The 5 Backpack Upgrades
+
+    <table>
+      <thead>
+        <tr>
+          <th>Upgrade Module</th>
+          <th>Effect</th>
+        </tr>
+      </thead>
+      <tbody>
+        {companionsData.backpackUpgrades.map((up) => (
+          <tr>
+            <td><strong>{up.displayName}</strong></td>
+            <td>{up.description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    ### Field Auto-Salvage (`OFF` / `COMMON` / `MAGIC`)
+
+    Long dungeon runs shower your party in common and magic gear drops. Toggle **Field Auto-Salvage** directly in your backpack HUD to automatically break down low-rarity gear pickups into Salvaging essences and materials on the fly:
+
+    - **`OFF`** — Collects all gear intact into your inventory/backpack.
+    - **`COMMON`** — Automatically salvages Common-rarity gear drops into crafting essences while keeping Magic, Rare, Epic, Unique, and Set items untouched.
+    - **`MAGIC`** — Automatically salvages both Common and Magic gear drops — ideal for Lv. 40+ Biome Dungeon and Wyrd farming!
+  </TabItem>
+
+  <TabItem label="361 Collectible Cards & Pocket Dimension">
+    ## Collectible Card Album (361 Cards)
+
+    Open booster packs, clear dungeons, and explore every dimension to complete your **361-Card Collectible Album** spanning **10 Thematic Categories** and **6 Rarities**:
+
+    | Card Rarity | Pull Weight | Notes |
+    | :--- | :---: | :--- |
+    | **Common** | **60.0%** | Foundational world, flora, and gear entries |
+    | **Uncommon** | **25.0%** | Regional fauna, tools, and culinary staples |
+    | **Rare** | **10.0%** | Dungeon relics and exotic dimension curios |
+    | **Epic** | **3.5%** | Boss icons and high-tier treasure cards |
+    | **Legendary** | **1.4%** | Mythic beasts and ancient artifacts |
+    | **Mythic** | **0.1%** | Ultra-rare chase trophies crowning each album category |
+
+    - **Foil Tracking & Set-Completion Perks**: The album separately tracks gleaming **Foil variants** and grants **permanent character set-completion perks** as you fill out each of the 10 categories!
+
+    ## Pocket Dimension & Structure Capture Cards
+
+    Every adventurer can claim a private **192×192-block personal plot** inside the **Pocket Dimension** — a serene, mob-free architectural canvas ideal for building your [T4 Grandmaster Resonance Workshops](/Adventure-Pack/professions/overview-and-supply-web/) and homestead greenhouses.
+
+    ### 4 Structure Capture Tiers & 201 Instant Structure Cards
+
+    Capture your own builds into portable blueprints or deploy any of **201 pre-built Instant Structure Cards** (cottages, wizard towers, barns, bridges, smithies, and guild halls) using four progressively larger capture crystals:
+
+    | Capture Tier | Capture Volume | Ideal Use Case |
+    | :--- | :---: | :--- |
+    | **Micro Capture** | **`5³`** (5×5×5) | Compact shrines, lamp posts, portals, and mini-stations |
+    | **Standard Capture** | **`11³`** (11×11×11) | Cozy cottages, garden pavilions, and single workshops |
+    | **Grand Capture** | **`21³`** (21×21×21) | Full Resonance guild halls, manors, and watchtowers |
+    | **Singularity Capture** | **`31³`** (31×31×31) | Monumental keeps, sky-sanctums, and centerpiece estates |
+
+    <Aside type="note" title="Structure Cards Blocked in Trial Gauntlet">
+      Instant Structure Cards work in normal building worlds and your Pocket Dimension, but are strictly disabled inside [Jumping Puzzle Trials](/Adventure-Pack/dungeons/jumping-puzzles/) and protected sanctuaries.
+    </Aside>
+
+    ### Complete Collectible Card Database (361 Cards)
+
+    Filter by **Category** (10 sets) or **Rarity** (Common → Mythic) and browse all 361 card sprites!
+
+    <CodexDatabase
+      id="collectible-cards-db"
+      items={cardRows}
+      pageSize={40}
+      placeholder="Search card name, category, rarity, or card ID..."
+      columns={[
+        { key: 'icon', label: 'Sprite', type: 'icon' },
+        { key: 'setNumber', label: 'Set #', type: 'number', width: '4rem' },
+        { key: 'name', label: 'Card Name', type: 'text' },
+        { key: 'categoryLabel', label: 'Category', type: 'badge' },
+        { key: 'rarity', label: 'Rarity', type: 'badge' },
+        { key: 'orientation', label: 'Frame', type: 'code' },
+      ]}
+      filters={[
+        { key: 'categoryLabel', label: 'Category' },
+        { key: 'rarity', label: 'Rarity', options: ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] },
+      ]}
+      searchKeys={['name', 'categoryLabel', 'rarity', 'id', 'setNumber']}
+    />
+  </TabItem>
+
+  <TabItem label="74 Prestige Titles">
+    ## 74 Prestige Titles & Title Wardrobe (`[']`)
+
+    Earn **Prestige Titles** by conquering bosses, finishing Quest Codex sagas, reaching Profession milestones, or activating rare **Title Scrolls**. Open the **Title Wardrobe** with **`[']`** to display your earned epithet above your nameplate and activate its **passive RPG perk**!
+
+    <CodexDatabase
+      id="prestige-titles-db"
+      items={titleRows}
+      pageSize={40}
+      placeholder="Search title name, rarity, unlock condition, or passive bonus..."
+      columns={[
+        { key: 'displayName', label: 'Prestige Title', type: 'text' },
+        { key: 'rarity', label: 'Rarity', type: 'badge' },
+        { key: 'passiveBonus', label: 'Passive Perk', type: 'text' },
+        { key: 'unlockCondition', label: 'Unlock Condition', type: 'text' },
+      ]}
+      filters={[
+        { key: 'rarity', label: 'Rarity', options: ['COMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] },
+      ]}
+      searchKeys={['displayName', 'rarity', 'passiveBonus', 'unlockCondition', 'id']}
+      detailKeys={[
+        { key: 'unlockCondition', label: 'Unlock Lore & Condition' },
+        { key: 'passiveBonus', label: 'Active Passive Perk' },
+        { key: 'id', label: 'Title Registry ID' },
+      ]}
+    />
+  </TabItem>
+</Tabs>

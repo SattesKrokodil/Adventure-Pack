@@ -1,0 +1,267 @@
+---
+title: Spells & Support Gems
+description: Complete searchable Royal Codex of all 110 Synthesized Elemental Spells, 16 PoE-style Support Gems, and 24 Mob Drop Arts in AdventurePack v2.0.2.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import magicData from '../../../data/magic.json';
+
+export const formatEnum = (v) =>
+  String(v || '')
+    .toLowerCase()
+    .split('_')
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+    .join(' ');
+
+export const shortenCategory = (cat) => {
+  if (!cat) return 'Combat';
+  if (cat.startsWith('Category G:')) return 'Primal Transformation';
+  if (cat.startsWith('Category A:')) return 'Utility: Buffs & Auras';
+  if (cat.startsWith('Category B:')) return 'Utility: Wards & Immunities';
+  if (cat.startsWith('Category C:')) return 'Utility: Crowd Control';
+  if (cat.startsWith('Category D:')) return 'Utility: Mobility';
+  if (cat.startsWith('Category E:')) return 'Utility: Restoration';
+  if (cat.startsWith('Category F:')) return 'Utility: Global Ultimates';
+  return cat;
+};
+
+export const spellRows = magicData.archetypes.map((a) => ({
+  id: a.id,
+  title: a.title,
+  school: a.school,
+  category: shortenCategory(a.category),
+  rawCategory: a.category,
+  tierLabel: `Tier ${a.minForgeTier}`,
+  minForgeTier: a.minForgeTier,
+  flags: [
+    a.isTransformation ? 'Transformation' : a.isUtility ? 'Utility' : 'Combat',
+    ...(a.isUltimate ? ['Ultimate'] : []),
+  ],
+  formula: a.formula,
+  runes: a.runes || [],
+  catalysts: a.catalysts || [],
+  catalystsText: (a.catalysts || []).length > 0 ? a.catalysts.join(', ') : 'None (Pure Rune Synthesis)',
+  description: a.description,
+  thematicHint: a.thematicHint || '',
+}));
+
+export const supportGemRows = magicData.supportGems.map((g) => {
+  const parts = [];
+  if (g.damageMultiplier !== 1.0) parts.push(`DMG ×${g.damageMultiplier}`);
+  if (g.costMultiplier !== 1.0) parts.push(`Cost ×${g.costMultiplier}`);
+  if (g.cooldownMultiplier !== 1.0) parts.push(`CD ×${g.cooldownMultiplier}`);
+  if (g.aoeMultiplier !== 1.0) parts.push(`AoE ×${g.aoeMultiplier}`);
+  if (g.echoRepeatCount > 0) parts.push(`Echo ×${g.echoRepeatCount} (${Math.round(g.echoDamageRatio * 100)}%)`);
+  if (g.leechRatio > 0) parts.push(`Leech ${Math.round(g.leechRatio * 100)}%`);
+  if (g.chainCount > 0) parts.push(`Chain +${g.chainCount}`);
+  return {
+    id: g.id,
+    icon: g.icon,
+    displayName: g.displayName,
+    shortTag: g.shortTag,
+    categoryTag: formatEnum(g.categoryTag),
+    runeFormula: g.runeFormula,
+    minTier: g.minTier,
+    tierLabel: `Tier ${g.minTier}`,
+    multipliersSummary: parts.length > 0 ? parts.join(' · ') : 'Base 1.0× (Special Mechanic)',
+    gemRequirementName: g.gemRequirementName,
+    acceptedGems: g.acceptedGems || [],
+    requiredRunes: g.requiredRunes || [],
+    description: g.description,
+    detailedMultipliers: [
+      `Damage Multiplier: ${g.damageMultiplier}×`,
+      `Mana / Cost Multiplier: ${g.costMultiplier}×`,
+      `Cooldown Multiplier: ${g.cooldownMultiplier}×`,
+      `AoE Multiplier: ${g.aoeMultiplier}×`,
+      ...(g.echoRepeatCount > 0
+        ? [`Echo Trigger: ${g.echoRepeatCount} hits at ${Math.round(g.echoDamageRatio * 100)}% damage`]
+        : []),
+      ...(g.leechRatio > 0 ? [`Spell Leech Ratio: ${Math.round(g.leechRatio * 100)}%`] : []),
+      ...(g.chainCount > 0 ? [`Chain Bounces: +${g.chainCount} targets`] : []),
+    ],
+  };
+});
+
+export const mobArtRows = magicData.mobDropSpells.map((m) => ({
+  id: m.id,
+  icon: m.icon,
+  displayName: m.displayName,
+  category: formatEnum(m.category),
+  school: formatEnum(m.school),
+  sourceMob: m.sourceMob,
+  dropRequirement: `${m.dropCount}× ${m.dropItemName}`,
+  manaCost: m.manaCost,
+  cooldownSeconds: m.cooldownSeconds,
+  cooldownLabel: `${m.cooldownSeconds}s`,
+  cooldownDetail: `${m.cooldownSeconds}s (${m.cooldownTicks} ticks)`,
+  description: m.description,
+  flavor: m.flavor || '',
+  dropItemId: m.dropItemId,
+}));
+
+<div class="ap-stat-row">
+  <StatPill label="Synthesized Spells" value="110 Archetypes" tone="amethyst" />
+  <StatPill label="Combat / Utility / Primal" value="55 / 45 / 10" tone="gold" />
+  <StatPill label="Support Gems" value="16 PoE-Style Gems" tone="frost" />
+  <StatPill label="Mob Drop Arts" value="24 Trophy Arts" tone="crimson" />
+</div>
+
+Once you understand Fox Runes and Spellforge tiers (see [Spellforge & Runes](/Adventure-Pack/magic/spellforge-and-runes/)), you can synthesize **110 Elemental Spells**, augment them with **16 Support Gems**, and hunt down **24 Mob Drop Arts** harvested directly from rare trophies across the Overworld, Nether, End, and Wyrd.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/17_spellbook_and_mob_arts.webp',
+      caption: 'Spellbook & Mob Drop Arts — organize synthesized spells, Primal Transformations, and monster trophy arts',
+      alt: 'AdventurePack spellbook and mob arts interface',
+    },
+    {
+      src: 'images/screenshots/22_spellforge_support_gems.webp',
+      caption: 'Support Gem Synthesis — combine Fox Runes with required gems to forge Echo, Chain, Leech, and Nova supports',
+      alt: 'Spellforge support gem crafting interface',
+    },
+  ]}
+/>
+
+---
+
+## Complete Magic Grimoire
+
+Switch between the three Codex databases below to search and filter **Synthesized Elemental Spells**, **Support Gems**, and **Mob Drop Arts**. Click any row to expand exact rune formulas, catalysts, multipliers, or trophy requirements.
+
+<Tabs>
+  <TabItem label="110 Synthesized Spells">
+    The **110 Synthesized Archetypes** span **55 Combat Spells**, **45 Utility & Ultimate Spells** (Buffs, Wards, Crowd Control, Mobility, Restoration, and Global Ultimates), and **10 Primal Elemental Transformations**. Every formula shows the exact Fox Runes and minimum Spellforge tier required.
+
+    <Aside type="tip" title="Reading Min Forge Tier">
+      `Tier 2` spells fit inside an **Adept's Spellforge (`3×3`)**, `Tier 3` inside a **Mage's Spellforge (`4×4`)**, and `Tier 4` inside an **Archmage's (`5×5`)** or **Transcendent God-Forge**.
+    </Aside>
+
+    <CodexDatabase
+      id="synthesized-spells"
+      items={spellRows}
+      pageSize={50}
+      placeholder="Search 110 spells by title, school, rune formula, catalyst, or effect..."
+      columns={[
+        { key: 'title', label: 'Spell Archetype', type: 'text' },
+        { key: 'school', label: 'School', type: 'badge' },
+        { key: 'category', label: 'Category', type: 'text' },
+        { key: 'formula', label: 'Rune Formula', type: 'code' },
+        { key: 'tierLabel', label: 'Forge', type: 'badge', width: '84px' },
+      ]}
+      filters={[
+        { key: 'school', label: 'School' },
+        { key: 'category', label: 'Category' },
+        { key: 'tierLabel', label: 'Min Forge Tier', options: ['Tier 2', 'Tier 3', 'Tier 4'] },
+      ]}
+      searchKeys={[
+        'title',
+        'school',
+        'category',
+        'formula',
+        'runes',
+        'catalystsText',
+        'description',
+        'thematicHint',
+      ]}
+      detailKeys={[
+        { key: 'description', label: 'Spell Effect' },
+        { key: 'formula', label: 'Rune Formula' },
+        { key: 'runes', label: 'Required Fox Runes' },
+        { key: 'catalystsText', label: 'Required Catalysts' },
+        { key: 'flags', label: 'Spell Tags' },
+        { key: 'thematicHint', label: 'Grimoire Hint' },
+      ]}
+    />
+  </TabItem>
+
+  <TabItem label="16 Support Gems">
+    Path-of-Exile-style **Support Gems** socket directly onto your synthesized spells, mutating their behavior (double-echo strikes, chain bounces, spell leech, wider AoE, or cooldown shifts) while adjusting mana cost and multipliers.
+
+    <CodexDatabase
+      id="support-gems"
+      items={supportGemRows}
+      pageSize={16}
+      placeholder="Search 16 Support Gems by name, tag, rune formula, or gem..."
+      columns={[
+        { key: 'icon', label: '', type: 'icon', width: '48px' },
+        { key: 'displayName', label: 'Support Gem', type: 'text' },
+        { key: 'categoryTag', label: 'Type', type: 'badge' },
+        { key: 'runeFormula', label: 'Rune Formula', type: 'code' },
+        { key: 'multipliersSummary', label: 'Multipliers', type: 'text' },
+        { key: 'tierLabel', label: 'Min Tier', type: 'badge', width: '84px' },
+      ]}
+      filters={[
+        { key: 'categoryTag', label: 'Category' },
+        { key: 'tierLabel', label: 'Min Tier' },
+      ]}
+      searchKeys={[
+        'displayName',
+        'shortTag',
+        'categoryTag',
+        'runeFormula',
+        'gemRequirementName',
+        'acceptedGems',
+        'description',
+        'multipliersSummary',
+      ]}
+      detailKeys={[
+        { key: 'description', label: 'Support Effect' },
+        { key: 'detailedMultipliers', label: 'Exact Multipliers' },
+        { key: 'runeFormula', label: 'Spellforge Rune Formula' },
+        { key: 'gemRequirementName', label: 'Gem Requirement' },
+        { key: 'acceptedGems', label: 'Accepted Gems' },
+        { key: 'id', label: 'Item ID' },
+      ]}
+    />
+  </TabItem>
+
+  <TabItem label="24 Mob Drop Arts">
+    **Mob Drop Arts** are wild, creature-born spells unlocked by collecting specific trophy drops from AdventurePack's custom monsters — ranging from *Glacial Crab* ice bridges to Void, Death, and Earth battlefield techniques.
+
+    <CodexDatabase
+      id="mob-drop-arts"
+      items={mobArtRows}
+      pageSize={24}
+      placeholder="Search 24 Mob Drop Arts by name, source mob, school, or trophy item..."
+      columns={[
+        { key: 'icon', label: '', type: 'icon', width: '48px' },
+        { key: 'displayName', label: 'Mob Drop Art', type: 'text' },
+        { key: 'school', label: 'School', type: 'badge' },
+        { key: 'category', label: 'Role', type: 'badge' },
+        { key: 'sourceMob', label: 'Source Mob', type: 'text' },
+        { key: 'dropRequirement', label: 'Trophy Unlock', type: 'text' },
+        { key: 'manaCost', label: 'Mana', type: 'number', width: '68px' },
+        { key: 'cooldownLabel', label: 'CD', type: 'text', width: '68px' },
+      ]}
+      filters={[
+        { key: 'school', label: 'School' },
+        { key: 'category', label: 'Role' },
+      ]}
+      searchKeys={[
+        'displayName',
+        'school',
+        'category',
+        'sourceMob',
+        'dropRequirement',
+        'description',
+        'flavor',
+      ]}
+      detailKeys={[
+        { key: 'description', label: 'Art Effect' },
+        { key: 'flavor', label: 'Codex Flavor' },
+        { key: 'dropRequirement', label: 'Required Trophy Drop' },
+        { key: 'cooldownDetail', label: 'Cooldown' },
+        { key: 'dropItemId', label: 'Trophy Item ID' },
+      ]}
+    />
+  </TabItem>
+</Tabs>
+
+### Next Steps
+- Review the 5 Spellforge tiers, 26 Fox Runes, and 55 Elemental Reactions in [Spellforge & Runes](/Adventure-Pack/magic/spellforge-and-runes/).
+- Pair your caster builds with **Mage / Druid / Witch Cloth Robes** in [Tiers & Gear Sets](/Adventure-Pack/gear/tiers-and-sets/).

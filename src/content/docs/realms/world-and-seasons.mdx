@@ -1,0 +1,160 @@
+---
+title: World Scaling, Dimensions & Dynamic Seasons
+description: Complete reference for all 23 Dimension Level Profiles (Lv. 1–100), RPG Overworld 0–2500m radial & depth scaling, Dynamic 1-Week Seasons & Celestial Events, Fracture Maps, Atlas Tree, and the 5-Layer Mega-Dungeon.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import StatPill from '../../../components/StatPill.astro';
+import worldData from '../../../data/world.json';
+
+export const dimensionRows = worldData.dimensions.map((d) => ({
+  displayName: d.displayName,
+  levelRange: d.minMobLevel === d.maxMobLevel ? `Lv. ${d.minMobLevel}` : `Lv. ${d.minMobLevel} – ${d.maxMobLevel}`,
+  minMobLevel: d.minMobLevel,
+  maxMobLevel: d.maxMobLevel,
+  requiredPlayerLevel: d.requiredPlayerLevel,
+  distanceScaleLabel: d.distanceScaleBlocks > 0 ? `${Math.round(d.distanceScaleBlocks)}m` : 'Fixed / Flat',
+  depthScalingLabel: d.scalesWithDepth ? `Yes (below Y=${Math.round(d.baselineY)})` : 'No',
+  id: d.id,
+}));
+
+export const seasonRows = worldData.seasons.map((s) => ({
+  displayName: s.displayName,
+  shortName: s.shortName,
+  favoredElementsSummary: s.favoredElementsSummary,
+  nightEvent: s.signatureNightEvent?.displayName || '—',
+  rareLootBonus: s.signatureNightEvent?.rareLootBonus ? `+${Math.round(s.signatureNightEvent.rareLootBonus * 100)}% Rare Loot` : 'Ambient Omen',
+  duration: `${s.durationDaysReal} real days`,
+}));
+
+<BannerHeader
+  banner="images/banner_04_wyrd_realms.png"
+  title="World Scaling, Realms & Dynamic Seasons"
+  subtitle="23 server-enforced dimension level profiles from Lv. 1 to Lv. 100, smooth radial frontier scaling, 1-week real-time seasons, Fracture Maps, and the 10,000-room Mega-Dungeon."
+  stats={[
+    { label: 'Dimension Profiles', value: String(worldData.dimensions.length) },
+    { label: 'Level Cap', value: 'Lv. 100' },
+    { label: 'Dynamic Seasons', value: String(worldData.seasons.length) },
+    { label: 'Mega-Dungeon Rooms', value: '10,000' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Safe Zone" value="0 – 300m (Lv. 1–2)" tone="emerald" />
+  <StatPill label="Full Frontier" value="2,500m+" tone="crimson" />
+  <StatPill label="Season Length" value="7 Real Days" tone="gold" />
+  <StatPill label="Celestial Event" value="35% / Night (10m)" tone="amethyst" />
+</div>
+
+---
+
+## Complete Dimension Level Progression (All 23 Profiles)
+
+Every dimension in AdventurePack enforces a **Required Player Combat Level** (to prevent under-leveled accidental deaths) and a strict **Mob Level Band** (`Lv. 1` up to `Lv. 100`). Creative and Spectator players bypass dimension gates.
+
+<CodexDatabase
+  id="dimension-profiles"
+  items={dimensionRows}
+  columns={[
+    { key: 'displayName', label: 'Dimension / Realm', type: 'text' },
+    { key: 'requiredPlayerLevel', label: 'Req Lv.', type: 'number', width: '5.5rem' },
+    { key: 'levelRange', label: 'Mob Levels', type: 'badge', width: '8rem' },
+    { key: 'distanceScaleLabel', label: 'Distance Radius', type: 'text', width: '8.5rem' },
+    { key: 'depthScalingLabel', label: 'Depth Scaling', type: 'text' },
+  ]}
+  filters={[
+    { key: 'depthScalingLabel', label: 'Depth Scaling' },
+  ]}
+  searchKeys={['displayName', 'id', 'levelRange', 'distanceScaleLabel']}
+  detailKeys={[
+    { key: 'id', label: 'Internal Registry Key' },
+    { key: 'minMobLevel', label: 'Minimum Mob Level' },
+    { key: 'maxMobLevel', label: 'Maximum Mob Level' },
+  ]}
+  pageSize={25}
+  placeholder="Search all 23 dimensions (e.g. Wyrd, Nether, Ptericlea, MineCells)..."
+/>
+
+---
+
+## RPG Overworld Radial Scaling (`0 – 2,500m`) & Depth Formula
+
+Inside the **RPG Overworld** (`Lv. 1–20`), monster danger ramps smoothly outward from the central origin `(0, 0)` across five bands (`RpgDistanceProgression.java`):
+
+| Radial Band | Zone | Custom AP Mob Rate | Vanilla→RPG Mutation | Elite Chance | World Boss Gate | Mob Spells |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **`0m – 300m`** | **Starter Safe Zone** | `0%` | `0%` | `0%` | `0%` | **Off** |
+| **`300m – 900m`** | **Inner Ramp** | `0% → 35%` | `0% → 30%` | `0% → 25%` | `0%` | On (`< 100%` HP) |
+| **`900m – 1,700m`** | **Mid Ramp** | `35% → 75%` | `30% → 70%` | `25% → 60%` | `0% → 40%` | On (`< 100%` HP) |
+| **`1,700m – 2,500m`** | **Outer Ramp** | `75% → 100%` | `70% → 100%` | `60% → 100%` | `40% → 100%` | On (`< 100%` HP) |
+| **`2,500m+`** | **Full Frontier** | `100%` | `100%` | `100%` | `100%` | On (`< 100%` HP) |
+
+### Exact Depth & Distance Level Formula
+
+- **Starter Surface Clamp**: Within `dist < 300` blocks AND at `Y ≥ 48`, mob levels are strictly clamped to **Lv. 1–2**.
+- **RPG Overworld Progress (`0.0 → 1.0`)**:
+  - Horizontal distance factor: `pDist = min(1.0, (dist / 2500)^0.85)` (**78%** weight)
+  - Subterranean depth factor (`Y = 64` surface to `Y = -64` bedrock): `pDepth = clamp((64 - Y) / 128, 0.0, 1.0)` (**22%** weight)
+  - Combined progress: `progress = 0.78 × pDist + 0.22 × pDepth`, scaling surface mobs from `Lv. 1–16` across `0..2500m` and pushing deep deepslate caves up to **`Lv. 20`**.
+- **Other Depth-Scaled Realms** (*Ancient Realm*, *Fracture Realm*, *The Wyrd*): Use a **60% horizontal distance + 40% subterranean depth** weighting below `Y = 64`.
+
+---
+
+## Dynamic 1-Week Seasons & Celestial Events
+
+AdventurePack's server-authoritative **Season Engine** rotates the realm every **7 real-world days** (`MODE_REAL_WEEK` by default; check status anytime with `/season info`). Seasons shift grass, foliage, and atmospheric fog tints—and **never** force destructive thunderstorms or place unwanted snow/ice blocks on your builds.
+
+### Seasonal Overview & Spell Element Bonuses
+
+| Season | Calendar Name | Primary Favored (`+10%` Spell Power) | Secondary Favored (`+8%` Spell Power) | Farming & Crop Bonus | Signature Night Event |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Spring** | **Verdant Bloom** | `Nature`, `Life` | `Water`, `Wind` | **`+25%`** bonus crop chance, **`+10%`** Farming XP | **Verdant Bloom Moon** |
+| **Summer** | **Solar Zenith** | `Fire`, `Solar`, `Plasma` | `Lightning`, `Holy`, `Magma`, `Tesla` | Standard harvest | **Summer Starfall** (**`+10%` Rare Loot**) |
+| **Autumn** | **Crimson Harvest** | `Void`, `Earth`, `Blood` | `Poison`, `Shadow`, `Soul`, `Eclipse` | **`+20%`** bonus crop chance, **`+15%`** Farming XP | **Blood Eclipse** (**`+10%` Rare Loot**) |
+| **Winter** | **Glacial Solstice** | `Frost`, `Ice`, `Ice Lance` | `Arcane`, `Time` | Standard harvest | **Glacial Aurora** |
+
+### Dimension Scope & Nightly Celestial Omens
+
+- **Full-Season Dimensions** (*Safe Overworld*, *Building Dimension*, *RPG Overworld*, *Ancient Realm*): Receive full seasonal grass/foliage/fog tinting, ambient seasonal particles, and crop/Farming XP bonuses.
+- **Celestial-Accent Dimensions** (*Nether*, *End*, *The Wyrd*, *Karsheim*, *Ptericlea*, and all *Biome Dungeons*): Preserve their native biome palettes while receiving subtle sky/ambient accents and full spell element + Celestial Event loot bonuses.
+- **Nightly Celestial Events**: Each Minecraft nightfall (`timeOfDay 13,000–14,500`), the server rolls a **`35%` chance** to trigger the season's signature **Celestial Event** for **10 real-world minutes**. During **Summer Starfall** and **Blood Eclipse**, all monsters grant an extra **`+10%` rare loot drop bonus**!
+
+<CodexDatabase
+  id="seasons-table"
+  items={seasonRows}
+  columns={[
+    { key: 'shortName', label: 'Season', type: 'badge', width: '6.5rem' },
+    { key: 'displayName', label: 'Title', type: 'text' },
+    { key: 'favoredElementsSummary', label: 'Favored Elements (+8% to +10%)', type: 'text' },
+    { key: 'nightEvent', label: 'Signature Night Event', type: 'text' },
+    { key: 'rareLootBonus', label: 'Event Bonus', type: 'badge' },
+    { key: 'duration', label: 'Default Cycle', type: 'text', width: '7.5rem' },
+  ]}
+  searchKeys={['shortName', 'displayName', 'favoredElementsSummary', 'nightEvent']}
+  pageSize={10}
+  placeholder="Filter seasons or favored elements..."
+/>
+
+---
+
+## Fracture Maps & Atlas Constellation Tree
+
+When you are ready for infinitely replayable ARPG endgame mapping, place **Relic Tablets** (Tiers 1–16, scaling from **Lv. 1 all the way to Lv. 100**) into the **Map Crucible**:
+
+- **6 Spatial Portals**: Each Relic Tablet opens 6 linked portals into a 3,000-block isolated procedural dungeon inside the **Fracture Realm** (`ancient_maps:fracture_realm`).
+- **10 Biome Tilesets & Multi-Phase Map Bosses**: Every tileset culminates in a bespoke boss (*Crypt Archon*, *Magma Wurm Matriarch*, *Sunken Juggernaut*, *Void Colossus*, *Hoarfrost Stag*, *Chronos Arachnid*, *Spore Empress*, *Scarab Sovereign*, *Crimson Inquisitor*, and *Storm Forger*) featuring counterplay windows and a dramatic **50% HP Phase 2 Monster Transformation**.
+- **Mythic+ Keystones (`+2` to `+16`)**: Clear 100% of enemy forces and beat the par timer to upgrade your keystone (`+1` to `+3`) under escalating affixes like *Sanguine*, *Volcanic*, and *Bolstering*.
+- **Atlas Constellation Tree (`[O]` or Master Hub → Atlas)**: Spend Atlas Points earned from map tiers and bosses to boost Relic Tablet drops, fragment yields, Blueprint Scroll rates, and boss rewards.
+
+---
+
+## The 5-Layer Mega-Dungeon (`dungeon_tube`)
+
+For deep labyrinth crawling from **Lv. 20 to Lv. 100**, the **Mega-Dungeon** (`adventurepack_dungeonmaster:dungeon_tube`) generates **10,000 deterministic room blueprints** (`2,000` unique rooms per Strata Layer):
+
+- **5 Descending Strata**: From **Layer 1: Sunken Catacombs (`Y = 64`)** down to **Layer 5: Primordial Void Chasm (`Y = -60`)**, stitched from 30 room archetypes, 25 block palettes, and 8 Gothic ribbed vaults.
+- **Live Puzzles & Ambush Lockdowns**: Solve *Resonance Rune Sequences*, *Dual Counterweight Pedestals*, and *Eye of Alethios Archery Trials*, or survive 2–3 wave Champion Ambush lockdowns behind slammed iron portcullises to unlock central Hoard Chests.
+- **6 Timed Dynamic Hazards**: Outmaneuver *Rising Inundation* (`11s` tide), *Crushing Ceilings* (`4.5s` cycle with `1.25s` warning), *Flame Runways*, *Rotating Void Beams* (break line of sight behind pillars), *Magnetic Lodestones* (`1.45×` pull in Heavy Plate!), and *Toxic Spore Vents*.
+- **Ghost-Block Secret Sub-Dungeons**: Watch for amethyst-sparkling illusory walls hiding **3-chamber vertical secret vaults** (*Hidden Alcove → Forgotten Ossuary → Sealed Reliquary*) packed with Lootr chests and Discoverable Blueprints.

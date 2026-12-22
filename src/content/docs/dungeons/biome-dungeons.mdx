@@ -1,0 +1,207 @@
+---
+title: Enclosed Biome Dungeons
+description: Complete guide to AdventurePack v2.0.2's 20 Enclosed 5-Player Biome Dungeons, 5-player HP scaling, Secret Prestige Mount Shrines, 3-page Rare Lore Chronicles, and interactive Dungeon Codex.
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import dungeonsData from '../../../data/dungeons.json';
+
+export const tierLabels = {
+  overworld: 'Overworld',
+  nether: 'Nether',
+  end: 'The End',
+  wyrd: 'The Wyrd',
+};
+
+export const formatArchetype = (raw) =>
+  String(raw || '')
+    .split('_')
+    .map((w) => (w ? w[0] + w.slice(1).toLowerCase() : ''))
+    .join(' ');
+
+export const dungeonRows = dungeonsData.dungeons.map((d) => {
+  const chronicle = d.loreChronicle;
+  const lorePages =
+    chronicle && Array.isArray(chronicle.pages)
+      ? chronicle.pages.map((text, idx) => ({
+          title: `Page ${idx + 1} — ${chronicle.title}${chronicle.author ? ` (${chronicle.author})` : ''}`,
+          text,
+        }))
+      : [];
+
+  return {
+    id: d.id,
+    displayName: d.displayName,
+    realmTierLabel: tierLabels[d.realmTier] || d.realmTier,
+    archetypeLabel: formatArchetype(d.archetype),
+    minLevel: d.minLevel,
+    levelBand: `Lv. ${d.minLevel}–${d.bossLevel}`,
+    bossDisplayName: d.bossDisplayName,
+    miniBossDisplayName: d.miniBossDisplayName,
+    bossMechanicTitle: d.bossMechanicTitle,
+    bossPhaseCount: `${d.bossPhaseCount} Phases`,
+    hpSummary: `Elites ~${d.eliteHpEstimate.toLocaleString('en-US')} HP · Wing Wardens ~${d.miniBossHpEstimate.toLocaleString('en-US')} HP · Apex Boss ~${d.apexBossHpEstimate.toLocaleString('en-US')} HP`,
+    apexBossHpEstimate: d.apexBossHpEstimate,
+    triggerSummary: d.triggerSummary,
+    relicItemName: d.relicItemName,
+    shardName: d.shardName,
+    hoardName: d.hoardName,
+    secretMountName: d.secretMountName,
+    exclusiveUniqueNames: d.exclusiveUniqueNames || [],
+    targetBiomes: (d.targetBiomeKeywords || []).join(', '),
+    loreChronicleHeader: chronicle
+      ? `${chronicle.title} — ${chronicle.subtitle} (by ${chronicle.author})`
+      : 'None recorded',
+    lorePages,
+  };
+});
+
+<BannerHeader
+  banner="images/banner_03_dungeons_bosses.png"
+  title="Enclosed Biome Dungeons"
+  subtitle="20 Five-Player Fortresses Across Overworld, Nether, End & The Wyrd"
+  stats={[
+    { label: 'Biome Dungeons', value: '20' },
+    { label: 'Fortress Footprint', value: '231×231' },
+    { label: 'Party Size', value: '5 Players' },
+    { label: 'Mount Shrines', value: '5 Prestige' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Cycle Reset" value="45 Minutes" tone="gold" />
+  <StatPill label="Elite Cooldown" value="10 Minutes" tone="amethyst" />
+  <StatPill label="Apex Scale" value="5× Colossal (9.0m)" tone="crimson" />
+  <StatPill label="Rare Chronicles" value="20 Three-Page Books" tone="frost" />
+</div>
+
+Across the Overworld, the Nether, the End, and [The Wyrd](/Adventure-Pack/realms/the-wyrd/), **20 Enclosed Biome Dungeons** stand as permanent five-player raid fortresses. Each dungeon is carved inside a massive **`231×231` enclosed architectural shell**, anchored to a matching world biome and unsealed with its signature relic to open a **permanent portal**.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/09_enclosed_dungeon_vulkanschlund.webp',
+      caption: 'Volcanic Maw (Vulkanschlund) — Basalt Spire Bastion in the Nether tier',
+    },
+    {
+      src: 'images/screenshots/10_enclosed_dungeon_sternenbruecke.webp',
+      caption: 'Starbridge (Sternenbrücke) — Celestial Span Reliquary suspended over the End',
+    },
+  ]}
+/>
+
+## Shared 5-Player Fortress Architecture
+
+Every Enclosed Biome Dungeon follows a unified raid rhythm designed for coordinated 5-player delves while remaining repeatable on a living world timer:
+
+<CardGrid>
+  <Card title="231×231 Enclosed Layout" icon="puzzle">
+    Five architectural templates — **Sunken Necropolis**, **Wind Citadel**, **Root Cathedral Dome**, **Sunken Ziggurat Catacomb**, and **Floating Clockwork Vault** — pack multi-wing corridors, trap galleries, and central boss arenas into a protected `231×231` fortress.
+  </Card>
+  <Card title="Permanent Portals & 45-Min Reset" icon="open-book">
+    Once awakened with its Biome Relic, the entrance portal stays **permanently open**. The entire fortress automatically refreshes on a **45-minute cycle reset**, while individual elite patrol anchors respawn on a **10-minute cooldown**.
+  </Card>
+  <Card title="3 Wing Wardens & 3 Puzzle Pedestals" icon="star">
+    Three fortified wings guard ancient **Puzzle Pedestals** protected by **`4.5m` (`2.5×` height) Wing Wardens**. Clearing the wings and solving all three pedestals unseals the inner sanctum and unlocks the **Locked Wing** reward vaults.
+  </Card>
+  <Card title="Colossal Apex Boss & Treasury" icon="warning">
+    At the heart of the fortress waits a towering **`9.0m` (`5×` height) Colossal Apex Boss** with multi-phase signature mechanics. Defeating the Apex Boss opens the **Boss Treasury**, awarding Lootr-instanced hoards, exclusive uniques, shards, and blueprint scrolls.
+  </Card>
+</CardGrid>
+
+<Steps>
+1. **Acquire the Biome Relic** — Craft or loot the dungeon's awakening relic and travel to one of its matching host-dimension biomes.
+2. **Awaken the Permanent Portal** — Trigger the relic under the dungeon's awakening conditions (for the desert flagship, see the full [Ptericlea Spotlight Guide](/Adventure-Pack/dungeons/ptericlea/)).
+3. **Clear the Three Wings** — Defeat elite packs, activate all **3 Puzzle Pedestals**, and fell the **3 Wing Wardens** (`4.5m` / `2.5×` height) to drop the inner barrier.
+4. **Conquer the Colossal Apex Boss** — Coordinate tanking, cleansing, and elemental bursts against the **`9.0m` (`5×` height)** Apex Boss across its phases to unseal the **Boss Treasury**.
+</Steps>
+
+## 5-Player HP Scaling by Realm Tier
+
+All 20 Biome Dungeons are balanced around a **5-player party** (tank, healer/support, and three damage dealers). Enemy health scales steeply from Overworld entry wings all the way to Lv. 100 Wyrd citadels:
+
+| Realm Tier | Dungeons | Level Band | Elites (5-Player HP) | Wing Wardens / Mini-Bosses (5-Player HP) | Colossal Apex Bosses (5-Player HP) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Overworld** | 5 | Lv. 12–30 | 480 – 656 HP | 2,400 – 3,429 HP | 9,000 – 11,812 HP |
+| **Nether** | 5 | Lv. 22–45 | 774 – 1,062 HP | 4,286 – 5,828 HP | 14,625 – 20,111 HP |
+| **The End** | 5 | Lv. 38–65 | 1,512 – 2,044 HP | 7,472 – 9,750 HP | 25,167 – 34,514 HP |
+| **The Wyrd** | 5 | Lv. 58–100 | 2,628 – 3,600 HP | 12,458 – 16,880 HP | 43,824 – 60,000 HP |
+
+<Aside type="tip" title="Blueprint Scroll Drop Rates in Biome Dungeons">
+  Biome Dungeon chests are one of the highest-yield sources of [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/): Lootr wing chests roll **8%**, Locked Wing vaults roll **18%**, and the Boss Treasury rolls **30%** for a blueprint scroll!
+</Aside>
+
+## Secret Prestige Mount Shrines & Rare Lore Chronicles
+
+### 5 Secret Prestige Mount Shrines
+
+Hidden inside the boss sanctuaries of every realm tier are **Secret Prestige Mount Shrines**. Offering **3× matching Tier Shards** at a shrine forges an untamed Prestige Mount Token (subject to a **24-hour shrine cooldown** per player). See the [Mounts Guide](/Adventure-Pack/companions/mounts/) for full flight and speed profiles.
+
+| Prestige Mount Token | Required Shards (3×) | Associated Dungeons | Shrine Cooldown |
+| :--- | :--- | :--- | :---: |
+| **Sun-Scarab Token** | 3× Ptericlea Scarab Shard | Ptericlea (Desert Sanctum) | 24 Hours |
+| **Tempest Gale Roc Token** | 3× Overworld Dungeon Shard | Vaelen Spire, Sylvaris, Morghul, Skalheim | 24 Hours |
+| **Cinder-Lord Wyrd Drake Token** | 3× Nether Dungeon Shard | Ignis-Kar, Bloodwood Sanctum, Aether Grove, Ash Necropolis, Volcanic Maw | 24 Hours |
+| **Astral Seraph Roc Token** | 3× End Dungeon Shard | Vaelorith, Chorus Gardens, Edge of the Void, Starbridge, Dragon Reliquary | 24 Hours |
+| **Clockwork Wyrd Scarab Token** | 3× Wyrd Dungeon Shard | Copper Sanctuary, Chronos Crypt, Dynamo Citadel, Ossuary of Alethios, Singularity Vault | 24 Hours |
+
+### 20 Three-Page Rare Lore Chronicles
+
+Every Enclosed Biome Dungeon possesses a handcrafted **3-Page Rare Lore Chronicle** written by scholars of Karsheim and Oakhaven. Each chronicle has a **12% drop chance** from host-dimension dungeon and structure chests, revealing the forgotten history of the fortress and its awakening clues. Click any dungeon row in the database below to read its complete **3-page Lore Chronicle** in full!
+
+## Complete Biome Dungeon Codex (20 Dungeons)
+
+Filter by **Realm Tier** or **Architectural Archetype**, search by dungeon name, Colossal Apex Boss, or exclusive unique item, and click any row to inspect boss mechanics, 5-player HP estimates, awakening triggers, secret mount tokens, and the full **3-page Lore Chronicle**.
+
+<CodexDatabase
+  id="biome-dungeons-db"
+  items={dungeonRows}
+  pageSize={20}
+  placeholder="Search dungeon, boss, mechanic, unique, or chronicle..."
+  columns={[
+    { key: 'displayName', label: 'Dungeon', type: 'text' },
+    { key: 'realmTierLabel', label: 'Realm', type: 'badge' },
+    { key: 'archetypeLabel', label: 'Archetype', type: 'text' },
+    { key: 'levelBand', label: 'Levels', type: 'code' },
+    { key: 'bossDisplayName', label: 'Colossal Apex Boss', type: 'text' },
+    { key: 'apexBossHpEstimate', label: 'Apex HP', type: 'number' },
+    { key: 'exclusiveUniqueNames', label: 'Exclusive Uniques', type: 'list' },
+  ]}
+  filters={[
+    { key: 'realmTierLabel', label: 'Realm Tier', options: ['Overworld', 'Nether', 'The End', 'The Wyrd'] },
+    { key: 'archetypeLabel', label: 'Archetype' },
+  ]}
+  searchKeys={[
+    'displayName',
+    'realmTierLabel',
+    'archetypeLabel',
+    'bossDisplayName',
+    'miniBossDisplayName',
+    'bossMechanicTitle',
+    'exclusiveUniqueNames',
+    'secretMountName',
+    'relicItemName',
+    'triggerSummary',
+    'loreChronicleHeader',
+  ]}
+  detailKeys={[
+    { key: 'bossMechanicTitle', label: 'Apex Boss Signature Mechanic' },
+    { key: 'bossPhaseCount', label: 'Boss Phase Count' },
+    { key: 'miniBossDisplayName', label: 'Wing Wardens (3× Mini-Bosses)' },
+    { key: 'hpSummary', label: '5-Player HP Estimates' },
+    { key: 'triggerSummary', label: 'Portal Awakening Trigger' },
+    { key: 'relicItemName', label: 'Awakening Relic' },
+    { key: 'hoardName', label: 'Boss Treasury Hoard' },
+    { key: 'shardName', label: 'Mount Shrine Shard' },
+    { key: 'secretMountName', label: 'Secret Prestige Mount Token' },
+    { key: 'exclusiveUniqueNames', label: 'Exclusive Dungeon Uniques' },
+    { key: 'targetBiomes', label: 'Host Biome Keywords' },
+    { key: 'loreChronicleHeader', label: 'Rare Lore Chronicle' },
+    { key: 'lorePages', label: '3-Page Lore Chronicle Text' },
+  ]}
+/>

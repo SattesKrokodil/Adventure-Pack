@@ -1,0 +1,231 @@
+---
+title: Affixes, Sockets & Runewords
+description: Master Item Quality (Pristine to Mythic), the Modify Station with Affix Locking, Geode Cracking, Socket Stations, and search all 69 Runewords, 141 Socket Effects, and 311 Affixes.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import StatPill from '../../../components/StatPill.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import gearData from '../../../data/gear.json';
+import magicData from '../../../data/magic.json';
+
+export const runeNameMap = new Map(magicData.runes.map((r) => [r.id, `${r.name} (${r.letter})`]));
+
+export const formatEnum = (v) =>
+  String(v || '')
+    .toLowerCase()
+    .split('_')
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+    .join(' ');
+
+export const runewordRows = gearData.runewords.map((rw) => ({
+  id: rw.id,
+  word: rw.word,
+  name: rw.name,
+  target: formatEnum(rw.target),
+  runeCount: rw.runeCount,
+  metamorphosisForm: rw.metamorphosisForm ? formatEnum(rw.metamorphosisForm) : 'None (Stat Only)',
+  hasMetamorphosis: rw.metamorphosisForm ? 'Yes ([G] Form)' : 'No (Stat Only)',
+  runeSequence: (rw.runes || []).map((rid) => runeNameMap.get(rid) || rid),
+  modifiers: rw.modifiers || [],
+  modifiersSummary: rw.modifiersSummary || '',
+  description: rw.description || '',
+}));
+
+export const socketRows = gearData.socketEffects.map((s) => ({
+  id: s.id,
+  icon: s.icon,
+  displayName: s.displayName,
+  family: s.family,
+  tier: s.tier,
+  category: s.category,
+  weaponBonus: s.weaponBonus || '—',
+  armorBonus: s.armorBonus || '—',
+}));
+
+export const affixRows = gearData.affixes.map((a) => ({
+  id: a.id,
+  name: a.name,
+  type: a.type === 'PREFIX' ? 'Prefix' : 'Suffix',
+  slot: a.slot === 'ALL_ARMOR' ? 'All Armor' : formatEnum(a.slot),
+  bracketLabel: a.isMythicBracket ? 'Mythic Bracket' : 'Standard',
+  scaleRange: a.minScale === a.maxScale ? `${a.minScale}×` : `${a.minScale}×–${a.maxScale}×`,
+  summary: a.summary || '',
+  mythicFusion: a.mythicFusion || '',
+}));
+
+<div class="ap-stat-row">
+  <StatPill label="Runewords" value="69 (45 Metamorphosis)" tone="amethyst" />
+  <StatPill label="Socket Effects" value="141 Gems & Runes" tone="frost" />
+  <StatPill label="Affixes" value="311 (62 Mythic)" tone="gold" />
+  <StatPill label="Affix Locking" value="Up to 2 Locks" tone="emerald" />
+</div>
+
+Because AdventurePack's **Relic Age** removes vanilla enchanting, your crafting bench progression centers on four interlocking systems: **Item Quality**, **Modify Station Affix Rolling & Locking**, **Geode Cracking & Gem Socketing**, and **Fox Rune Runewords**.
+
+---
+
+## Item Quality Tiers (`Pristine` → `Mythic`)
+
+Every weapon and armor piece carries an **Item Quality** grade that adds flat damage, critical strike chance, and elevates its chance to roll peak `★★★` RGB Scaling Stars (Quality 5 **Mythic** weapons guarantee at least one `★★★` scaling stat!):
+
+| Quality Tier | Flat Bonus Damage | Bonus Crit Chance | Notes |
+| :--- | :---: | :---: | :--- |
+| **Pristine** | `+1.0` | `+5%` | Clean baseline craft or drop |
+| **Empowered** | `+1.5` | `+8%` | Noticeable early-game bump |
+| **Flawless** | `+2.2` | `+12%` | Mid-game workshop benchmark |
+| **Ancient** | `+3.0` | `+18%` | High-tier dungeon & artisan result |
+| **Mythic** | **`+4.0`** | **`+25%`** | Pinnacle quality — guarantees at least one `★★★` scaling star |
+
+---
+
+## Modify Station, Affix Locking & Geode Cracking
+
+### Modify Station & Affix Locking
+- Place your gear and reforging reagents into the **Modify Station** to reroll its **Prefixes** and **Suffixes** from the 311-affix pool.
+- **Affix Locking (`MAX_LOCKED_AFFIXES = 2`)**: Use the Modify Station's Affix Lock Panel to lock up to **2 cherished affixes** while rerolling the remaining slots — turning RNG drops into deterministic endgame crafts.
+- **Mythic Bracket Fusions (`62` affixes)**: Top-tier endgame crafts can roll **Mythic Bracket** affixes (`1.15×`–`1.50×` scale) that fuse three standard affixes into one powerhouse modifier (for example, *War-Crime* fuses *Button-Mashing + Mosquito-Bite + Gym-Bro's*).
+
+### Geode Cracking & Socket Station
+Mine and loot **5 tiers of Geodes**, then crack them open for Raw Gems, **Pure Resin**, rare metals, and **Fox Runes** before refining and socketing them at the **Socket Station**:
+
+| Geode Tier | Raw Gem Size | Pure Resin Chance | Fox Rune Drop Chance | Notable Bonus Drops |
+| :--- | :--- | :---: | :---: | :--- |
+| **Pocket Geode** *(T1)* | Tiny Raw Gem | `40%` | `1%` | Iron Nuggets, Coal |
+| **Earth Geode** *(T2)* | Small Raw Gem | `50%` | `5%` | Iron Ingots, Gold Nuggets, Lapis |
+| **Crystal Geode** *(T3)* | Raw Gem | `60%` | `12%` | Diamond, Emerald, Amethyst Shards |
+| **Nether Geode** *(T4)* | Big Raw Gem | `70%` | `20%` | Netherite Scrap, Quartz, Blaze Powder |
+| **Astral Geode** *(T5)* | Huge Raw Gem | `80%` | **`35%`** | 2× Diamond, **Nether Star (`40%`)** |
+
+<Aside type="tip" title="Recovering Mythic Socket Punches">
+  High-tier gear salvaged inside a **Salvage Station** carries a **`20%` chance to recover a Mythic Socket Punch** — letting you expand socket capacity on your favorite Runeword bases!
+</Aside>
+
+---
+
+## Complete Crafting & Socketing Codex
+
+Switch between the three searchable databases below to explore all **69 Runewords**, **141 Socket Effects**, and **311 Affixes**. Click any row to expand exact Fox Rune order, metamorphosis forms, modifiers, or Mythic Fusion recipes.
+
+<Tabs>
+  <TabItem label="69 Runewords">
+    Socket Fox Runes in the **exact letter order** into a valid target base (`Chestpiece`, `Weapon`, `Armor`, or `Any`) to awaken a **Runeword**. Out of 69 Runewords, **45 Chestpiece Runewords** unlock a toggleable **`[G]` Metamorphosis Form** (such as *Wolf*, *Dragon*, *Golem*, or *Phantom*)!
+
+    <CodexDatabase
+      id="runewords-db"
+      items={runewordRows}
+      pageSize={50}
+      placeholder="Search all 69 Runewords by word, name, metamorphosis form, or modifier..."
+      columns={[
+        { key: 'word', label: 'Word', type: 'code', width: '96px' },
+        { key: 'name', label: 'Runeword Name', type: 'text' },
+        { key: 'target', label: 'Target', type: 'badge' },
+        { key: 'metamorphosisForm', label: '[G] Form', type: 'badge' },
+        { key: 'runeCount', label: 'Runes', type: 'number', width: '70px' },
+        { key: 'modifiersSummary', label: 'Modifiers', type: 'text' },
+      ]}
+      filters={[
+        { key: 'target', label: 'Target' },
+        { key: 'hasMetamorphosis', label: 'Metamorphosis' },
+        { key: 'metamorphosisForm', label: 'Form' },
+      ]}
+      searchKeys={[
+        'word',
+        'name',
+        'target',
+        'metamorphosisForm',
+        'modifiersSummary',
+        'description',
+        'runeSequence',
+      ]}
+      detailKeys={[
+        { key: 'description', label: 'Runeword Lore' },
+        { key: 'runeSequence', label: 'Exact Fox Rune Sequence' },
+        { key: 'metamorphosisForm', label: '[G] Metamorphosis Form' },
+        { key: 'modifiers', label: 'Full Stat Modifiers' },
+      ]}
+    />
+  </TabItem>
+
+  <TabItem label="141 Socket Effects">
+    Every socketable **Classic Gem** (`20`), **Exotic Gem** (`88`), **Pristine Legendary Gem** (`7`), and **Fox Rune** (`26`) grants a distinct bonus depending on whether it is socketed into a **Weapon** or **Armor** piece.
+
+    <CodexDatabase
+      id="socket-effects-db"
+      items={socketRows}
+      pageSize={50}
+      placeholder="Search all 141 Socket Effects by gem name, family, tier, or stat..."
+      columns={[
+        { key: 'icon', label: '', type: 'icon', width: '48px' },
+        { key: 'displayName', label: 'Gem / Rune', type: 'text' },
+        { key: 'category', label: 'Category', type: 'badge' },
+        { key: 'family', label: 'Family', type: 'text' },
+        { key: 'tier', label: 'Tier', type: 'badge' },
+        { key: 'weaponBonus', label: 'In Weapon', type: 'text' },
+        { key: 'armorBonus', label: 'In Armor', type: 'text' },
+      ]}
+      filters={[
+        { key: 'category', label: 'Category' },
+        { key: 'tier', label: 'Tier' },
+        { key: 'family', label: 'Family' },
+      ]}
+      searchKeys={[
+        'displayName',
+        'category',
+        'family',
+        'tier',
+        'weaponBonus',
+        'armorBonus',
+      ]}
+      detailKeys={[
+        { key: 'weaponBonus', label: 'Weapon Socket Bonus' },
+        { key: 'armorBonus', label: 'Armor Socket Bonus' },
+        { key: 'family', label: 'Gem / Rune Family' },
+        { key: 'id', label: 'Socket ID' },
+      ]}
+    />
+  </TabItem>
+
+  <TabItem label="311 Affixes">
+    Browse all **158 Prefixes** and **153 Suffixes** across Weapon, Offhand, Quiver, Tome, and Armor slots — including all **62 Mythic Bracket Fusions**.
+
+    <CodexDatabase
+      id="affixes-db"
+      items={affixRows}
+      pageSize={50}
+      placeholder="Search all 311 Affixes by name, slot, stat, or Mythic Fusion..."
+      columns={[
+        { key: 'name', label: 'Affix', type: 'text' },
+        { key: 'type', label: 'Type', type: 'badge', width: '88px' },
+        { key: 'slot', label: 'Slot', type: 'badge' },
+        { key: 'bracketLabel', label: 'Bracket', type: 'badge' },
+        { key: 'scaleRange', label: 'Scale', type: 'code', width: '92px' },
+        { key: 'summary', label: 'Stat Summary', type: 'text' },
+      ]}
+      filters={[
+        { key: 'type', label: 'Prefix / Suffix', options: ['Prefix', 'Suffix'] },
+        { key: 'slot', label: 'Equipment Slot' },
+        { key: 'bracketLabel', label: 'Bracket', options: ['Standard', 'Mythic Bracket'] },
+      ]}
+      searchKeys={[
+        'name',
+        'type',
+        'slot',
+        'bracketLabel',
+        'summary',
+        'mythicFusion',
+      ]}
+      detailKeys={[
+        { key: 'summary', label: 'Stat Roll Summary' },
+        { key: 'mythicFusion', label: 'Mythic Fusion Recipe' },
+        { key: 'scaleRange', label: 'Tier Scale Range' },
+        { key: 'id', label: 'Affix ID' },
+      ]}
+    />
+  </TabItem>
+</Tabs>
+
+### Next Steps
+- Review how Affixes, Sockets, and Quality flow through the damage pipeline in [Stats & Formulas](/Adventure-Pack/combat/stats-and-formulas/).
+- Look up every Fox Rune's Spellforge behavior in [Spellforge & Runes](/Adventure-Pack/magic/spellforge-and-runes/).
+- Find the best bases and set bonuses in [Tiers & Gear Sets](/Adventure-Pack/gear/tiers-and-sets/) and [Uniques & Mob Armor](/Adventure-Pack/gear/uniques-and-mob-armor/).

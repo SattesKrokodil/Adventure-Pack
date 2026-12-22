@@ -1,0 +1,3456 @@
+{
+  "professions": [
+    {
+      "id": "mining",
+      "name": "Mining",
+      "order": 1,
+      "role": "Gathering",
+      "color": "#FFAA00",
+      "description": "Extract raw ores, mineral clusters, and subterranean gemstones from stone.",
+      "maxLevel": 100,
+      "icon": "icons/professions/mining.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Prospector",
+          "stat": "adventurepack_core:armor_penetration",
+          "value": 0.05,
+          "desc": "+10% Bonus Ore Yield & +5% Armor Penetration"
+        },
+        {
+          "level": 25,
+          "title": "Deep Excavator",
+          "stat": "adventurepack_core:block_chance",
+          "value": 0.05,
+          "desc": "Mining Haste I (Holding Pickaxe) & +5% Block Chance"
+        },
+        {
+          "level": 50,
+          "title": "Master Miner",
+          "stat": "adventurepack_core:bonus_experience",
+          "value": 0.15,
+          "desc": "+25% Bonus Ore Yield, +2 XP/Ore & +15% Bonus XP"
+        },
+        {
+          "level": 75,
+          "title": "Earthshaker",
+          "stat": "adventurepack_core:damage_reflection",
+          "value": 0.15,
+          "desc": "Mining Haste II, 15% Gem Geode Drop & +15% Reflection"
+        },
+        {
+          "level": 100,
+          "title": "Titan of the Deep",
+          "stat": "adventurepack_core:critical_damage",
+          "value": 0.15,
+          "desc": "+50% Double Ore Yield, Night Vision Below Y=0 & +15% Crit Dmg"
+        }
+      ],
+      "xpTriggerCount": 31
+    },
+    {
+      "id": "farming",
+      "name": "Herbalism",
+      "order": 2,
+      "role": "Gathering",
+      "color": "#55FF55",
+      "description": "Cultivate agricultural harvests and discover mystical flora across all realms.",
+      "maxLevel": 100,
+      "icon": "icons/professions/farming.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Harvester",
+          "stat": "adventurepack_core:health_regen",
+          "value": 1.0,
+          "desc": "+15% Bonus Crop & Herb Yield & +1.0 HP/s Regen"
+        },
+        {
+          "level": 25,
+          "title": "Herbalist",
+          "stat": "spell_power:nature",
+          "value": 2.0,
+          "desc": "Auto-Replant Mature Crops & +2.0 Nature Power"
+        },
+        {
+          "level": 50,
+          "title": "Floramancer",
+          "stat": "adventurepack_core:healing_power",
+          "value": 15.0,
+          "desc": "+35% Bonus Crop Yield, Rich Compost & +15.0 Healing Power"
+        },
+        {
+          "level": 75,
+          "title": "Verdant Sage",
+          "stat": "spell_power:nature",
+          "value": 4.0,
+          "desc": "10% Golden Crop Harvest Chance & +4.0 Nature Power"
+        },
+        {
+          "level": 100,
+          "title": "Gaia Ascendant",
+          "stat": "adventurepack_core:health_regen",
+          "value": 5.0,
+          "desc": "Guaranteed Double Crop Harvest & +5.0 HP/s Regen"
+        }
+      ],
+      "xpTriggerCount": 105
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "order": 3,
+      "role": "Gathering",
+      "color": "#55FFFF",
+      "description": "Reel in aquatic fauna, sunken treasures, pearls, and mythical ocean relics.",
+      "maxLevel": 100,
+      "icon": "icons/professions/fishing.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Angler",
+          "stat": "spell_power:frost",
+          "value": 1.5,
+          "desc": "+15% Angler Catch Speed & +1.5 Cold Power"
+        },
+        {
+          "level": 25,
+          "title": "Trophy Fisher",
+          "stat": "adventurepack_core:evasion",
+          "value": 0.08,
+          "desc": "Water Breathing While In Water & +8% Evasion"
+        },
+        {
+          "level": 50,
+          "title": "Deep Sea Navigator",
+          "stat": "adventurepack_core:elemental_resistance",
+          "value": 0.1,
+          "desc": "Dolphin's Grace Swimming, +2 Luck & +10% Elem Resist"
+        },
+        {
+          "level": 75,
+          "title": "Abyssal Lord",
+          "stat": "spell_power:frost",
+          "value": 4.0,
+          "desc": "+25% Sea Treasure Salvage & +4.0 Cold Mastery"
+        },
+        {
+          "level": 100,
+          "title": "Master of the Tides",
+          "stat": "adventurepack_core:spell_damage",
+          "value": 0.12,
+          "desc": "Conduit Power In Water, Double Catch & +12% Spell Power"
+        }
+      ],
+      "xpTriggerCount": 5
+    },
+    {
+      "id": "exploration",
+      "name": "Exploration",
+      "order": 4,
+      "role": "Gathering",
+      "color": "#FF55FF",
+      "description": "Traverse perilous dimensions, discover hidden dungeons, and conquer monsters.",
+      "maxLevel": 100,
+      "icon": "icons/professions/exploration.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Scout",
+          "stat": "adventurepack_core:evasion",
+          "value": 0.06,
+          "desc": "Trailblazer Speed I, +25% Timber Yield & +6% Evasion"
+        },
+        {
+          "level": 25,
+          "title": "Pathfinder",
+          "stat": "adventurepack_core:critical_chance",
+          "value": 0.08,
+          "desc": "Cliff-Climber Jump Boost I & +8% Crit Chance"
+        },
+        {
+          "level": 50,
+          "title": "Dungeon Raider",
+          "stat": "adventurepack_core:bonus_experience",
+          "value": 0.2,
+          "desc": "Dungeon Treasure Gold Finds & +20% Bonus XP"
+        },
+        {
+          "level": 75,
+          "title": "Realm Walker",
+          "stat": "adventurepack_core:cooldown_reduction",
+          "value": 0.03,
+          "desc": "Featherstep Fall Damage Reduction & +3% CDR"
+        },
+        {
+          "level": 100,
+          "title": "Grand Pioneer",
+          "stat": "adventurepack_core:critical_damage",
+          "value": 0.15,
+          "desc": "Trailblazer Speed II, Tree-Capitator & +15% Crit Dmg"
+        }
+      ],
+      "xpTriggerCount": 10
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "order": 5,
+      "role": "Crafting",
+      "color": "#AA00AA",
+      "description": "Concoct bubbling potions, restorative mana draughts, and mutagenic infusions.",
+      "maxLevel": 100,
+      "icon": "icons/professions/alchemy.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Apprentice Alchemist",
+          "stat": "adventurepack_core:mana_regen",
+          "value": 5.0,
+          "desc": "+20% Alchemical Reagent Drop Chance & +5.0 MP/s Regen"
+        },
+        {
+          "level": 25,
+          "title": "Brewmaster",
+          "stat": "adventurepack_core:max_mana",
+          "value": 80.0,
+          "desc": "+25% Beneficial Potion Duration & +80 Max Mana"
+        },
+        {
+          "level": 50,
+          "title": "Grand Chemist",
+          "stat": "spell_power:critical_chance",
+          "value": 0.1,
+          "desc": "Passive Poison & Toxin Neutralization & +10% Spell Crit"
+        },
+        {
+          "level": 75,
+          "title": "Elixir Savant",
+          "stat": "adventurepack_core:spell_damage",
+          "value": 0.1,
+          "desc": "+50% Beneficial Potion Duration & +10% Spell Power"
+        },
+        {
+          "level": 100,
+          "title": "Philosopher Stone Master",
+          "stat": "adventurepack_core:cooldown_reduction",
+          "value": 0.05,
+          "desc": "Philosopher's Gold Transmutation Drops & +5% CDR"
+        }
+      ],
+      "xpTriggerCount": 3
+    },
+    {
+      "id": "blacksmithing",
+      "name": "Blacksmithing",
+      "order": 6,
+      "role": "Crafting",
+      "color": "#FF5555",
+      "description": "Hammer glowing ingots, forge mighty armors, and smith devastating blades.",
+      "maxLevel": 100,
+      "icon": "icons/professions/blacksmithing.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Apprentice Smith",
+          "stat": "adventurepack_core:damage_reflection",
+          "value": 0.06,
+          "desc": "Passive Tool & Weapon Durability Mending & +6% Reflection"
+        },
+        {
+          "level": 25,
+          "title": "Weaponsmith",
+          "stat": "adventurepack_core:armor_penetration",
+          "value": 0.1,
+          "desc": "Whetstone Weapon Repair On Kill & +10% Armor Pen"
+        },
+        {
+          "level": 50,
+          "title": "Armorsmith",
+          "stat": "adventurepack_core:block_chance",
+          "value": 0.1,
+          "desc": "Passive Equipped Armor Mending & +10% Block Chance"
+        },
+        {
+          "level": 75,
+          "title": "Master Forger",
+          "stat": "spell_power:fire",
+          "value": 4.0,
+          "desc": "25% Bonus Ingot Smelting Yield & +4.0 Fire Power"
+        },
+        {
+          "level": 100,
+          "title": "Anvil of the Gods",
+          "stat": "adventurepack_core:lifesteal",
+          "value": 0.05,
+          "desc": "Rapid Masterwork Gear Auto-Repair & +5% Lifesteal"
+        }
+      ],
+      "xpTriggerCount": 10
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "order": 7,
+      "role": "Crafting",
+      "color": "#E5A823",
+      "description": "Construct intricate redstone automata, cogwheels, siege tools, and mechanical contraptions.",
+      "maxLevel": 100,
+      "icon": "icons/professions/engineering.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Apprentice Tinkerer",
+          "stat": "adventurepack_core:projectile_speed",
+          "value": 0.15,
+          "desc": "Clockwork Haste I & +15% Projectile Speed"
+        },
+        {
+          "level": 25,
+          "title": "Automaton Mechanist",
+          "stat": "adventurepack_core:ranged_damage",
+          "value": 10.0,
+          "desc": "20% Redstone & Gunpowder Salvage & +10.0 Ranged Dmg"
+        },
+        {
+          "level": 50,
+          "title": "Clockwork Architect",
+          "stat": "adventurepack_core:armor_penetration",
+          "value": 0.12,
+          "desc": "Kinetic Tool Overclock (No Durability Loss 25%) & +12% Armor Pen"
+        },
+        {
+          "level": 75,
+          "title": "Siege Engineer",
+          "stat": "adventurepack_core:cooldown_reduction",
+          "value": 0.04,
+          "desc": "Steam-Powered Blast Resistance I & +4% CDR"
+        },
+        {
+          "level": 100,
+          "title": "Master Artificer",
+          "stat": "adventurepack_core:critical_damage",
+          "value": 0.18,
+          "desc": "Clockwork Haste II, Auto-Ammo Recovery & +18% Crit Dmg"
+        }
+      ],
+      "xpTriggerCount": 21
+    },
+    {
+      "id": "cooking",
+      "name": "Cooking",
+      "order": 8,
+      "role": "Crafting",
+      "color": "#FFAA55",
+      "description": "Bake nourishing pastries, smoke prime meats, and prepare feasts.",
+      "maxLevel": 100,
+      "icon": "icons/professions/cooking.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Line Cook",
+          "stat": "adventurepack_core:health_regen",
+          "value": 0.8,
+          "desc": "Bonus Cooked Meat From Livestock & +0.8 HP/s Regen"
+        },
+        {
+          "level": 25,
+          "title": "Sous Chef",
+          "stat": "adventurepack_core:elemental_resistance",
+          "value": 0.08,
+          "desc": "Gourmet Saturation Recovery & +8% Elemental Resist"
+        },
+        {
+          "level": 50,
+          "title": "Executive Chef",
+          "stat": "adventurepack_core:health_regen",
+          "value": 2.0,
+          "desc": "Well-Fed Absorption Heart Aura & +2.0 HP/s Regen"
+        },
+        {
+          "level": 75,
+          "title": "Master Gourmand",
+          "stat": "adventurepack_core:max_mana",
+          "value": 120.0,
+          "desc": "Chance To Craft Golden Delicacies & +120 Max Mana"
+        },
+        {
+          "level": 100,
+          "title": "Feastmaster of Legend",
+          "stat": "adventurepack_core:bonus_experience",
+          "value": 0.25,
+          "desc": "Permanent Feast Regeneration I & +25% Bonus XP"
+        }
+      ],
+      "xpTriggerCount": 8
+    },
+    {
+      "id": "inscribing",
+      "name": "Inscribing & Runecrafting",
+      "order": 9,
+      "role": "Crafting",
+      "color": "#55AAFF",
+      "description": "Carve ancient runewords, inscribe mystical spell tomes, and empower arcane scrolls.",
+      "maxLevel": 100,
+      "icon": "icons/professions/inscribing.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Scribe",
+          "stat": "adventurepack_core:spell_damage",
+          "value": 0.05,
+          "desc": "Arcane Parchment Salvage & +5% Spell Power"
+        },
+        {
+          "level": 25,
+          "title": "Runesmith",
+          "stat": "spell_power:critical_chance",
+          "value": 0.08,
+          "desc": "+25% Bonus Inscribing XP & +8% Spell Crit"
+        },
+        {
+          "level": 50,
+          "title": "Tome Keeper",
+          "stat": "adventurepack_core:cooldown_reduction",
+          "value": 0.03,
+          "desc": "Lapis & Amethyst Scholarly Finds & +3% CDR"
+        },
+        {
+          "level": 75,
+          "title": "Arcane Inscriber",
+          "stat": "spell_power:critical_damage",
+          "value": 0.15,
+          "desc": "+50% Bonus Inscribing XP & +15% Spell Crit Dmg"
+        },
+        {
+          "level": 100,
+          "title": "Grand Hierophant",
+          "stat": "adventurepack_core:spell_damage",
+          "value": 0.12,
+          "desc": "Ancient Rune & Scroll Discovery & +12% Spell Power"
+        }
+      ],
+      "xpTriggerCount": 6
+    },
+    {
+      "id": "salvaging",
+      "name": "Salvaging & Disassembly",
+      "order": 10,
+      "role": "Gathering",
+      "color": "#AAAAAA",
+      "description": "Dismantle unwanted weapons, armors, and relics into raw materials.",
+      "maxLevel": 100,
+      "icon": "icons/professions/salvaging.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Scrapper",
+          "stat": "adventurepack_core:bonus_experience",
+          "value": 0.05,
+          "desc": "+20% Iron & Copper Scrap Reclamation & +5% Bonus XP"
+        },
+        {
+          "level": 25,
+          "title": "Dismantler",
+          "stat": "adventurepack_core:armor_penetration",
+          "value": 0.08,
+          "desc": "Bonus Experience From Salvaged Foes & +8% Armor Pen"
+        },
+        {
+          "level": 50,
+          "title": "Master Recycler",
+          "stat": "adventurepack_core:damage_reflection",
+          "value": 0.1,
+          "desc": "25% Gold & Quartz Reclamation & +10% Reflection"
+        },
+        {
+          "level": 75,
+          "title": "Essence Extractor",
+          "stat": "adventurepack_core:elemental_resistance",
+          "value": 0.12,
+          "desc": "Amethyst & Emerald Shard Extraction & +12% Elem Resist"
+        },
+        {
+          "level": 100,
+          "title": "Alchemical Transmuter",
+          "stat": "adventurepack_core:critical_chance",
+          "value": 0.15,
+          "desc": "Rare Diamond & Relic Reclamation & +15% Crit Chance"
+        }
+      ],
+      "xpTriggerCount": 4
+    },
+    {
+      "id": "skinning",
+      "name": "Skinning",
+      "order": 11,
+      "role": "Gathering",
+      "color": "#D97706",
+      "description": "Harvest rugged hides, thick pelts, chitin, drake scales, primal sinew, and wyrd voidhide from fallen mob corpses.",
+      "maxLevel": 100,
+      "icon": "icons/professions/skinning.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Apprentice Trapper",
+          "stat": "adventurepack_core:critical_chance",
+          "value": 0.04,
+          "desc": "+10% Bonus Corpse Hide Yield & +4% Crit Chance"
+        },
+        {
+          "level": 25,
+          "title": "Field Skinner",
+          "stat": "adventurepack_core:evasion",
+          "value": 0.06,
+          "desc": "+15% Primal Sinew Chance & +6% Evasion"
+        },
+        {
+          "level": 50,
+          "title": "Master Flenser",
+          "stat": "adventurepack_core:critical_damage",
+          "value": 0.12,
+          "desc": "Bonus Hide Roll on Every Corpse & +12% Crit Damage"
+        },
+        {
+          "level": 75,
+          "title": "Wyrm-Scale Harvester",
+          "stat": "adventurepack_core:armor_penetration",
+          "value": 0.1,
+          "desc": "Enhanced Drake Scale & Voidhide Drops & +10% Armor Penetration"
+        },
+        {
+          "level": 100,
+          "title": "Apex Trophy Hunter",
+          "stat": "adventurepack_core:bonus_experience",
+          "value": 0.15,
+          "desc": "Masterwork Flensing Precision & +15% Bonus XP"
+        }
+      ],
+      "xpTriggerCount": 7
+    },
+    {
+      "id": "leatherworking",
+      "name": "Leatherworking",
+      "order": 12,
+      "role": "Crafting",
+      "color": "#B45309",
+      "description": "Cure exotic hides into reinforced leathers, craft armor repair & lining kits, ranger gear, backpacks, quivers, and mount tack.",
+      "maxLevel": 100,
+      "icon": "icons/professions/leatherworking.png",
+      "milestones": [
+        {
+          "level": 10,
+          "title": "Journeyman Tanner",
+          "stat": "adventurepack_core:evasion",
+          "value": 0.05,
+          "desc": "+5% Armor Kit Buff Duration & +5% Evasion"
+        },
+        {
+          "level": 25,
+          "title": "Saddler & Stitcher",
+          "stat": "minecraft:generic.armor_toughness",
+          "value": 1.5,
+          "desc": "+12.5% Armor Kit Buff Duration & +1.5 Armor Toughness"
+        },
+        {
+          "level": 50,
+          "title": "Chitin Armorer",
+          "stat": "adventurepack_core:elemental_resistance",
+          "value": 0.08,
+          "desc": "+25% Armor Kit Buff Duration & +8% Elemental Resistance"
+        },
+        {
+          "level": 75,
+          "title": "Dragonscale Crafter",
+          "stat": "adventurepack_core:cooldown_reduction",
+          "value": 0.05,
+          "desc": "+37.5% Armor Kit Buff Duration & +5% Cooldown Reduction"
+        },
+        {
+          "level": 100,
+          "title": "Grandmaster Outfitter",
+          "stat": "minecraft:generic.max_health",
+          "value": 8.0,
+          "desc": "+50% Armor Kit Buff Duration & +8.0 Max Health"
+        }
+      ],
+      "xpTriggerCount": 10
+    }
+  ],
+  "synergies": [
+    {
+      "id": "smelters_intuition",
+      "name": "Smelter's Intuition",
+      "professionA": "mining",
+      "professionB": "blacksmithing",
+      "bonusDescription": "Bonus ore/ingot yield & forge quality."
+    },
+    {
+      "id": "flawless_tannery",
+      "name": "Flawless Tannery",
+      "professionA": "skinning",
+      "professionB": "leatherworking",
+      "bonusDescription": "Hide preservation & stronger armor linings."
+    },
+    {
+      "id": "botanical_potency",
+      "name": "Botanical Potency",
+      "professionA": "farming",
+      "professionB": "alchemy",
+      "bonusDescription": "Longer elixirs & double-brew chance."
+    },
+    {
+      "id": "master_galley",
+      "name": "Master Galley",
+      "professionA": "fishing",
+      "professionB": "cooking",
+      "bonusDescription": "Extra meal servings & longer gathering feasts."
+    },
+    {
+      "id": "cartographers_arcana",
+      "name": "Cartographer's Arcana",
+      "professionA": "exploration",
+      "professionB": "inscribing",
+      "bonusDescription": "Stronger Spellforge catalysts & Dungeon Tablets."
+    },
+    {
+      "id": "scrap_savant",
+      "name": "Scrap Savant",
+      "professionA": "salvaging",
+      "professionB": "engineering",
+      "bonusDescription": "Extra salvaged scrap/cogs & cheaper contraptions."
+    },
+    {
+      "id": "tempered_edge",
+      "name": "Tempered Edge",
+      "professionA": "blacksmithing",
+      "professionB": "alchemy",
+      "bonusDescription": "Stronger whetstones & tempered weapon bonuses."
+    },
+    {
+      "id": "runebound_leather",
+      "name": "Runebound Leather",
+      "professionA": "leatherworking",
+      "professionB": "inscribing",
+      "bonusDescription": "Bonus spell power & vellum crafting efficiency."
+    }
+  ],
+  "supplyWeb": [
+    {
+      "from": "mining",
+      "to": "blacksmithing",
+      "materialLabel": "Raw Ores & Infused Ingots"
+    },
+    {
+      "from": "mining",
+      "to": "engineering",
+      "materialLabel": "Alloy Gears & Redstone Cores"
+    },
+    {
+      "from": "mining",
+      "to": "inscribing",
+      "materialLabel": "Runic Gemstones & Amethyst"
+    },
+    {
+      "from": "farming",
+      "to": "alchemy",
+      "materialLabel": "Botanical Herbs & Reagents"
+    },
+    {
+      "from": "farming",
+      "to": "cooking",
+      "materialLabel": "Fresh Crops & Wild Spices"
+    },
+    {
+      "from": "farming",
+      "to": "inscribing",
+      "materialLabel": "Botanical Inks & Pigments"
+    },
+    {
+      "from": "fishing",
+      "to": "cooking",
+      "materialLabel": "Prime Fish & Sea Delicacies"
+    },
+    {
+      "from": "fishing",
+      "to": "alchemy",
+      "materialLabel": "Abyssal Fish Oils & Scales"
+    },
+    {
+      "from": "skinning",
+      "to": "leatherworking",
+      "materialLabel": "Raw Hides, Pelts & Primal Sinew"
+    },
+    {
+      "from": "skinning",
+      "to": "cooking",
+      "materialLabel": "Game Cuts & Beast Broths"
+    },
+    {
+      "from": "skinning",
+      "to": "alchemy",
+      "materialLabel": "Drake Scales & Monster Glands"
+    },
+    {
+      "from": "exploration",
+      "to": "inscribing",
+      "materialLabel": "Cartographer Rubbings & Ancient Glyphs"
+    },
+    {
+      "from": "exploration",
+      "to": "alchemy",
+      "materialLabel": "Dimensional Spores & Wyrd Relics"
+    },
+    {
+      "from": "exploration",
+      "to": "engineering",
+      "materialLabel": "Ancient Schematics & Relic Cores"
+    },
+    {
+      "from": "salvaging",
+      "to": "engineering",
+      "materialLabel": "Salvaged Cogs & Scrap Metal"
+    },
+    {
+      "from": "salvaging",
+      "to": "blacksmithing",
+      "materialLabel": "Reclaimed Ingots & Essences"
+    },
+    {
+      "from": "salvaging",
+      "to": "inscribing",
+      "materialLabel": "Disenchanted Arcane Dust"
+    },
+    {
+      "from": "blacksmithing",
+      "to": "engineering",
+      "materialLabel": "Tempered Frames & Steel Bearings"
+    },
+    {
+      "from": "blacksmithing",
+      "to": "combat",
+      "materialLabel": "Masterwork Weapons, Plate & Whetstones"
+    },
+    {
+      "from": "leatherworking",
+      "to": "blacksmithing",
+      "materialLabel": "Reinforced Weapon Grips & Straps"
+    },
+    {
+      "from": "leatherworking",
+      "to": "inscribing",
+      "materialLabel": "Treated Vellum & Spell Tome Bindings"
+    },
+    {
+      "from": "leatherworking",
+      "to": "combat",
+      "materialLabel": "Armor Kits, Linings & Ranger Gear"
+    },
+    {
+      "from": "alchemy",
+      "to": "blacksmithing",
+      "materialLabel": "Quench Oils & Tempering Flux"
+    },
+    {
+      "from": "alchemy",
+      "to": "leatherworking",
+      "materialLabel": "Curing Tannins & Void Oils"
+    },
+    {
+      "from": "alchemy",
+      "to": "cooking",
+      "materialLabel": "Infused Elixirs & Culinary Extracts"
+    },
+    {
+      "from": "alchemy",
+      "to": "combat",
+      "materialLabel": "Combat Potions, Flasks & Weapon Oils"
+    },
+    {
+      "from": "cooking",
+      "to": "exploration",
+      "materialLabel": "Expedition Rations & Gathering Feasts"
+    },
+    {
+      "from": "cooking",
+      "to": "combat",
+      "materialLabel": "Stat Feasts & Boss Buff Meals"
+    },
+    {
+      "from": "inscribing",
+      "to": "leatherworking",
+      "materialLabel": "Runic Thread & Arcane Stitching"
+    },
+    {
+      "from": "inscribing",
+      "to": "engineering",
+      "materialLabel": "Rune-Etched Focuses & Capacitors"
+    },
+    {
+      "from": "inscribing",
+      "to": "combat",
+      "materialLabel": "Spellforge Catalysts, Scrolls & Dungeon Tablets"
+    },
+    {
+      "from": "engineering",
+      "to": "mining",
+      "materialLabel": "Precision Drills & Prospector Tools"
+    },
+    {
+      "from": "engineering",
+      "to": "combat",
+      "materialLabel": "Firearms, Contraptions & Field Gadgets"
+    }
+  ],
+  "workshops": [
+    {
+      "id": "forge",
+      "displayName": "Forge",
+      "maxPossibleScore": 40,
+      "rules": [
+        {
+          "key": "anvil",
+          "displayName": "Anvil",
+          "pointsPerBlock": 5,
+          "maxCount": 1,
+          "maxPoints": 5
+        },
+        {
+          "key": "blast_furnace",
+          "displayName": "Blast Furnace",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        },
+        {
+          "key": "lava",
+          "displayName": "Lava / Lava Cauldron",
+          "pointsPerBlock": 3,
+          "maxCount": 2,
+          "maxPoints": 6
+        },
+        {
+          "key": "magma_block",
+          "displayName": "Magma Block",
+          "pointsPerBlock": 2,
+          "maxCount": 2,
+          "maxPoints": 4
+        },
+        {
+          "key": "grindstone",
+          "displayName": "Grindstone",
+          "pointsPerBlock": 3,
+          "maxCount": 1,
+          "maxPoints": 3
+        },
+        {
+          "key": "stonecutter",
+          "displayName": "Stonecutter",
+          "pointsPerBlock": 2,
+          "maxCount": 1,
+          "maxPoints": 2
+        },
+        {
+          "key": "redstone_block",
+          "displayName": "Redstone Block",
+          "pointsPerBlock": 2,
+          "maxCount": 2,
+          "maxPoints": 4
+        },
+        {
+          "key": "companion_station",
+          "displayName": "Companion Station (Salvage/Alchemy/Inscribing)",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "minScore": 4,
+          "title": "Apprentice Workshop",
+          "xpBonus": 0.08,
+          "yieldBonus": 0.08,
+          "qualityBonusTiers": 0,
+          "catalystSaveChance": 0.0
+        },
+        {
+          "tier": 2,
+          "minScore": 9,
+          "title": "Journeyman Workshop",
+          "xpBonus": 0.15,
+          "yieldBonus": 0.15,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.06
+        },
+        {
+          "tier": 3,
+          "minScore": 16,
+          "title": "Master Workshop",
+          "xpBonus": 0.22,
+          "yieldBonus": 0.22,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.12
+        },
+        {
+          "tier": 4,
+          "minScore": 24,
+          "title": "Grandmaster Sanctum",
+          "xpBonus": 0.3,
+          "yieldBonus": 0.3,
+          "qualityBonusTiers": 2,
+          "catalystSaveChance": 0.2
+        }
+      ]
+    },
+    {
+      "id": "alchemical_lab",
+      "displayName": "Alchemical Lab",
+      "maxPossibleScore": 42,
+      "rules": [
+        {
+          "key": "brewing_stand",
+          "displayName": "Brewing Stand",
+          "pointsPerBlock": 5,
+          "maxCount": 2,
+          "maxPoints": 10
+        },
+        {
+          "key": "water_cauldron",
+          "displayName": "Water Cauldron",
+          "pointsPerBlock": 3,
+          "maxCount": 2,
+          "maxPoints": 6
+        },
+        {
+          "key": "amethyst",
+          "displayName": "Amethyst Cluster / Block",
+          "pointsPerBlock": 2,
+          "maxCount": 3,
+          "maxPoints": 6
+        },
+        {
+          "key": "botanical",
+          "displayName": "Potted Plants / Flowers",
+          "pointsPerBlock": 1,
+          "maxCount": 4,
+          "maxPoints": 4
+        },
+        {
+          "key": "lantern",
+          "displayName": "Lantern / Soul Lantern",
+          "pointsPerBlock": 2,
+          "maxCount": 2,
+          "maxPoints": 4
+        },
+        {
+          "key": "alchemy_greenhouse_planter",
+          "displayName": "Alchemy Greenhouse Planter",
+          "pointsPerBlock": 4,
+          "maxCount": 1,
+          "maxPoints": 4
+        },
+        {
+          "key": "companion_station",
+          "displayName": "Companion Station (Cooking/Inscribing/Smithing)",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "minScore": 4,
+          "title": "Apprentice Workshop",
+          "xpBonus": 0.08,
+          "yieldBonus": 0.08,
+          "qualityBonusTiers": 0,
+          "catalystSaveChance": 0.0
+        },
+        {
+          "tier": 2,
+          "minScore": 9,
+          "title": "Journeyman Workshop",
+          "xpBonus": 0.15,
+          "yieldBonus": 0.15,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.06
+        },
+        {
+          "tier": 3,
+          "minScore": 16,
+          "title": "Master Workshop",
+          "xpBonus": 0.22,
+          "yieldBonus": 0.22,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.12
+        },
+        {
+          "tier": 4,
+          "minScore": 24,
+          "title": "Grandmaster Sanctum",
+          "xpBonus": 0.3,
+          "yieldBonus": 0.3,
+          "qualityBonusTiers": 2,
+          "catalystSaveChance": 0.2
+        }
+      ]
+    },
+    {
+      "id": "tavern_hearth",
+      "displayName": "Tavern Hearth",
+      "maxPossibleScore": 46,
+      "rules": [
+        {
+          "key": "campfire",
+          "displayName": "Campfire / Soul Campfire",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        },
+        {
+          "key": "smoker",
+          "displayName": "Smoker",
+          "pointsPerBlock": 5,
+          "maxCount": 2,
+          "maxPoints": 10
+        },
+        {
+          "key": "barrel",
+          "displayName": "Barrel",
+          "pointsPerBlock": 2,
+          "maxCount": 3,
+          "maxPoints": 6
+        },
+        {
+          "key": "hay_block",
+          "displayName": "Hay Bale",
+          "pointsPerBlock": 2,
+          "maxCount": 2,
+          "maxPoints": 4
+        },
+        {
+          "key": "water_cauldron",
+          "displayName": "Water Cauldron",
+          "pointsPerBlock": 3,
+          "maxCount": 1,
+          "maxPoints": 3
+        },
+        {
+          "key": "farmland_crop",
+          "displayName": "Farmland / Crops",
+          "pointsPerBlock": 1,
+          "maxCount": 4,
+          "maxPoints": 4
+        },
+        {
+          "key": "alchemy_greenhouse_planter",
+          "displayName": "Alchemy Greenhouse Planter",
+          "pointsPerBlock": 3,
+          "maxCount": 1,
+          "maxPoints": 3
+        },
+        {
+          "key": "companion_station",
+          "displayName": "Companion Station (Alchemy/Salvage)",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "minScore": 4,
+          "title": "Apprentice Workshop",
+          "xpBonus": 0.08,
+          "yieldBonus": 0.08,
+          "qualityBonusTiers": 0,
+          "catalystSaveChance": 0.0
+        },
+        {
+          "tier": 2,
+          "minScore": 9,
+          "title": "Journeyman Workshop",
+          "xpBonus": 0.15,
+          "yieldBonus": 0.15,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.06
+        },
+        {
+          "tier": 3,
+          "minScore": 16,
+          "title": "Master Workshop",
+          "xpBonus": 0.22,
+          "yieldBonus": 0.22,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.12
+        },
+        {
+          "tier": 4,
+          "minScore": 24,
+          "title": "Grandmaster Sanctum",
+          "xpBonus": 0.3,
+          "yieldBonus": 0.3,
+          "qualityBonusTiers": 2,
+          "catalystSaveChance": 0.2
+        }
+      ]
+    },
+    {
+      "id": "arcane_scriptorium",
+      "displayName": "Arcane Scriptorium",
+      "maxPossibleScore": 56,
+      "rules": [
+        {
+          "key": "bookshelf",
+          "displayName": "Bookshelf",
+          "pointsPerBlock": 2,
+          "maxCount": 6,
+          "maxPoints": 12
+        },
+        {
+          "key": "amethyst_block",
+          "displayName": "Amethyst Block",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        },
+        {
+          "key": "lectern",
+          "displayName": "Lectern",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        },
+        {
+          "key": "candle",
+          "displayName": "Candles",
+          "pointsPerBlock": 1,
+          "maxCount": 4,
+          "maxPoints": 4
+        },
+        {
+          "key": "amethyst",
+          "displayName": "Amethyst Cluster",
+          "pointsPerBlock": 2,
+          "maxCount": 2,
+          "maxPoints": 4
+        },
+        {
+          "key": "spellforge",
+          "displayName": "Spellforge",
+          "pointsPerBlock": 6,
+          "maxCount": 1,
+          "maxPoints": 6
+        },
+        {
+          "key": "boss_trophy_pedestal",
+          "displayName": "Boss Trophy Pedestal",
+          "pointsPerBlock": 3,
+          "maxCount": 2,
+          "maxPoints": 6
+        },
+        {
+          "key": "companion_station",
+          "displayName": "Companion Station (Alchemy/Smithing)",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "minScore": 4,
+          "title": "Apprentice Workshop",
+          "xpBonus": 0.08,
+          "yieldBonus": 0.08,
+          "qualityBonusTiers": 0,
+          "catalystSaveChance": 0.0
+        },
+        {
+          "tier": 2,
+          "minScore": 9,
+          "title": "Journeyman Workshop",
+          "xpBonus": 0.15,
+          "yieldBonus": 0.15,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.06
+        },
+        {
+          "tier": 3,
+          "minScore": 16,
+          "title": "Master Workshop",
+          "xpBonus": 0.22,
+          "yieldBonus": 0.22,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.12
+        },
+        {
+          "tier": 4,
+          "minScore": 24,
+          "title": "Grandmaster Sanctum",
+          "xpBonus": 0.3,
+          "yieldBonus": 0.3,
+          "qualityBonusTiers": 2,
+          "catalystSaveChance": 0.2
+        }
+      ]
+    },
+    {
+      "id": "tannery_salvage",
+      "displayName": "Tannery & Salvage Bay",
+      "maxPossibleScore": 41,
+      "rules": [
+        {
+          "key": "water_cauldron",
+          "displayName": "Water Cauldron",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        },
+        {
+          "key": "loom",
+          "displayName": "Loom",
+          "pointsPerBlock": 5,
+          "maxCount": 1,
+          "maxPoints": 5
+        },
+        {
+          "key": "barrel",
+          "displayName": "Barrel",
+          "pointsPerBlock": 2,
+          "maxCount": 3,
+          "maxPoints": 6
+        },
+        {
+          "key": "campfire",
+          "displayName": "Campfire",
+          "pointsPerBlock": 3,
+          "maxCount": 2,
+          "maxPoints": 6
+        },
+        {
+          "key": "grindstone",
+          "displayName": "Grindstone",
+          "pointsPerBlock": 4,
+          "maxCount": 1,
+          "maxPoints": 4
+        },
+        {
+          "key": "homestead_ranch_sanctuary",
+          "displayName": "Homestead Ranch Sanctuary",
+          "pointsPerBlock": 4,
+          "maxCount": 1,
+          "maxPoints": 4
+        },
+        {
+          "key": "companion_station",
+          "displayName": "Companion Station (Smithing/Alchemy)",
+          "pointsPerBlock": 4,
+          "maxCount": 2,
+          "maxPoints": 8
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "minScore": 4,
+          "title": "Apprentice Workshop",
+          "xpBonus": 0.08,
+          "yieldBonus": 0.08,
+          "qualityBonusTiers": 0,
+          "catalystSaveChance": 0.0
+        },
+        {
+          "tier": 2,
+          "minScore": 9,
+          "title": "Journeyman Workshop",
+          "xpBonus": 0.15,
+          "yieldBonus": 0.15,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.06
+        },
+        {
+          "tier": 3,
+          "minScore": 16,
+          "title": "Master Workshop",
+          "xpBonus": 0.22,
+          "yieldBonus": 0.22,
+          "qualityBonusTiers": 1,
+          "catalystSaveChance": 0.12
+        },
+        {
+          "tier": 4,
+          "minScore": 24,
+          "title": "Grandmaster Sanctum",
+          "xpBonus": 0.3,
+          "yieldBonus": 0.3,
+          "qualityBonusTiers": 2,
+          "catalystSaveChance": 0.2
+        }
+      ]
+    }
+  ],
+  "blueprints": [
+    {
+      "id": "disc_blacksmithing_b1_tempered_whetstone_bundle",
+      "displayName": "Tempered Whetstone Bundle",
+      "professionId": "blacksmithing",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "MERCHANT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Overworld Structure Chests, Artisan Contracts & Karsheim Smith",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "minecraft:grindstone",
+        "adventurepack_professions:alchemical_quench_oil",
+        "minecraft:iron_block"
+      ],
+      "inputItemNames": [
+        "Grindstone",
+        "Alchemical Quench Oil",
+        "Iron Block"
+      ],
+      "outputItemId": "adventurepack_professions:masterwork_whetstone",
+      "outputItemName": "Masterwork Whetstone",
+      "outputCount": 4,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_blacksmithing_b2_cinderforge_alloy",
+      "displayName": "Cinderforge Alloy Ingot",
+      "professionId": "blacksmithing",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "BIOME_DUNGEON",
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Nether Biome Dungeons, Fortresses & Tier II Contracts",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "minecraft:nether_brick",
+        "adventurepack_gear:ingot_1",
+        "minecraft:magma_cream"
+      ],
+      "inputItemNames": [
+        "Nether Brick",
+        "Tempered Steel Ingot",
+        "Magma Cream"
+      ],
+      "outputItemId": "adventurepack_gear:infused_ingot_2",
+      "outputItemName": "Infused Mythril Ingot",
+      "outputCount": 2,
+      "xpReward": 120
+    },
+    {
+      "id": "disc_blacksmithing_b3_sovereign_whetstone",
+      "displayName": "Sovereign's Soul-Whetstone",
+      "professionId": "blacksmithing",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Nether & End Biome Dungeon Bosses & Mega-Dungeon Layer 3",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_professions:masterwork_whetstone",
+        "adventurepack_gear:infused_ingot_2",
+        "minecraft:soul_lantern"
+      ],
+      "inputItemNames": [
+        "Masterwork Whetstone",
+        "Infused Mythril Ingot",
+        "Soul Lantern"
+      ],
+      "outputItemId": "adventurepack_professions:sovereign_whetstone",
+      "outputItemName": "Sovereign's Soul-Whetstone",
+      "outputCount": 1,
+      "xpReward": 190
+    },
+    {
+      "id": "disc_blacksmithing_b4_masterwork_socket_forge",
+      "displayName": "Masterwork Socket Punch Forge",
+      "professionId": "blacksmithing",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON",
+        "WORLD_BOSS"
+      ],
+      "sourceHint": "End & Ancient Biome Dungeons, Fracture Maps & Layer 4 Chests",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gear:infused_ingot_3",
+        "adventurepack_gemcraft:smithing_hammer_diamond",
+        "minecraft:amethyst_block"
+      ],
+      "inputItemNames": [
+        "Infused Adamantite Ingot",
+        "Diamond Smithing Hammer",
+        "Amethyst Block"
+      ],
+      "outputItemId": "adventurepack_gemcraft:socket_punch",
+      "outputItemName": "Artisan's Socket Punch",
+      "outputCount": 3,
+      "xpReward": 280
+    },
+    {
+      "id": "disc_blacksmithing_b5_wyrdforged_tempering_core",
+      "displayName": "Wyrdforged Tempering Core",
+      "professionId": "blacksmithing",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON",
+        "WORLD_BOSS"
+      ],
+      "sourceHint": "Wyrd Biome Dungeons, Apex World Bosses & Mega-Dungeon Layer 5",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gear:infused_ingot_4",
+        "adventurepack_gemcraft:smithing_hammer_netherite",
+        "minecraft:nether_star"
+      ],
+      "inputItemNames": [
+        "Infused Celestial Ingot",
+        "Netherite Smithing Hammer",
+        "Nether Star"
+      ],
+      "outputItemId": "adventurepack_gear:infused_ingot_4",
+      "outputItemName": "Infused Celestial Ingot",
+      "outputCount": 4,
+      "xpReward": 420
+    },
+    {
+      "id": "disc_engineering_b1_precision_brass_gearpack",
+      "displayName": "Precision Brass Gearpack",
+      "professionId": "engineering",
+      "bracketTier": 1,
+      "requiredLevel": 14,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "MERCHANT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Mineshaft Chests, Artisan Contracts & Karsheim Artificer",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "minecraft:copper_block",
+        "minecraft:redstone_block",
+        "minecraft:lever"
+      ],
+      "inputItemNames": [
+        "Copper Block",
+        "Redstone Block",
+        "Lever"
+      ],
+      "outputItemId": "adventurepack_professions:precision_clockwork_gear",
+      "outputItemName": "Precision Clockwork Gear",
+      "outputCount": 5,
+      "xpReward": 70
+    },
+    {
+      "id": "disc_engineering_b2_clockwork_repair_kit",
+      "displayName": "Clockwork Field Repair Kit",
+      "professionId": "engineering",
+      "bracketTier": 2,
+      "requiredLevel": 30,
+      "rarityTier": "RARE",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "BIOME_DUNGEON",
+        "SALVAGING",
+        "STRUCTURE_CHEST",
+        "MERCHANT"
+      ],
+      "sourceHint": "Overworld Biome Dungeons, Gear Salvaging & Karsheim Artificer",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_professions:precision_clockwork_gear",
+        "minecraft:anvil",
+        "minecraft:copper_ingot"
+      ],
+      "inputItemNames": [
+        "Precision Clockwork Gear",
+        "Anvil",
+        "Copper Ingot"
+      ],
+      "outputItemId": "adventurepack_professions:clockwork_repair_kit",
+      "outputItemName": "Clockwork Field Repair Kit",
+      "outputCount": 1,
+      "xpReward": 135
+    },
+    {
+      "id": "disc_engineering_b3_high_output_salvage_drone",
+      "displayName": "High-Output Salvage Drone",
+      "professionId": "engineering",
+      "bracketTier": 3,
+      "requiredLevel": 50,
+      "rarityTier": "EPIC",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "SALVAGING",
+        "CONTRACT"
+      ],
+      "sourceHint": "Nether Biome Dungeons, Mega-Dungeon Layer 3 & Salvage Furnace",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_professions:magnetic_salvage_drone",
+        "adventurepack_gear:ingot_2",
+        "minecraft:observer"
+      ],
+      "inputItemNames": [
+        "Magnetic Salvage Drone",
+        "Mythril Ingot",
+        "Observer"
+      ],
+      "outputItemId": "adventurepack_professions:magnetic_salvage_drone",
+      "outputItemName": "Magnetic Salvage Drone",
+      "outputCount": 2,
+      "xpReward": 205
+    },
+    {
+      "id": "disc_engineering_b4_aether_socket_punch",
+      "displayName": "Aether-Tuned Socket Punch",
+      "professionId": "engineering",
+      "bracketTier": 4,
+      "requiredLevel": 70,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "End Biome Dungeons, Fracture Maps & Tier IV Reward Chests",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_professions:precision_clockwork_gear",
+        "minecraft:end_rod",
+        "adventurepack_gear:magic_essence_3"
+      ],
+      "inputItemNames": [
+        "Precision Clockwork Gear",
+        "End Rod",
+        "Mystic Magic Essence"
+      ],
+      "outputItemId": "adventurepack_gemcraft:socket_punch",
+      "outputItemName": "Artisan's Socket Punch",
+      "outputCount": 3,
+      "xpReward": 290
+    },
+    {
+      "id": "disc_engineering_b5_wyrd_chronometric_catalyst",
+      "displayName": "Wyrd Chronometric Catalyst",
+      "professionId": "engineering",
+      "bracketTier": 5,
+      "requiredLevel": 90,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Wyrd Dungeons, Fracture Map Bosses & Mega-Dungeon Layer 5",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_professions:precision_clockwork_gear",
+        "minecraft:clock",
+        "adventurepack_realm:colossus_core"
+      ],
+      "inputItemNames": [
+        "Precision Clockwork Gear",
+        "Clock",
+        "Colossus Core"
+      ],
+      "outputItemId": "gear_affixes:orb_of_transmutation",
+      "outputItemName": "Orb of Transmutation",
+      "outputCount": 3,
+      "xpReward": 430
+    },
+    {
+      "id": "disc_alchemy_b1_gatherers_concentrated_brew",
+      "displayName": "Gatherer's Concentrated Brew",
+      "professionId": "alchemy",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "HERBALISM",
+        "STRUCTURE_CHEST",
+        "MERCHANT",
+        "CONTRACT"
+      ],
+      "sourceHint": "Wild Herbalism, Structure Chests & Karsheim Alchemist",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "alternative_harvesting:four_leaf_clover",
+        "minecraft:honey_bottle",
+        "minecraft:glowstone_dust"
+      ],
+      "inputItemNames": [
+        "Four-Leaf Clover",
+        "Honey Bottle",
+        "Glowstone Dust"
+      ],
+      "outputItemId": "adventurepack_professions:gatherers_fortune_tonic",
+      "outputItemName": "Gatherer's Fortune Tonic",
+      "outputCount": 3,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_alchemy_b2_netherflame_quench_reserve",
+      "displayName": "Netherflame Quench Reserve",
+      "professionId": "alchemy",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "BIOME_DUNGEON",
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Nether Biome Dungeons, Bastions & Tier II Reward Chests",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "minecraft:blaze_rod",
+        "alternative_harvesting:amber_resin",
+        "minecraft:magma_cream"
+      ],
+      "inputItemNames": [
+        "Blaze Rod",
+        "Amber Resin",
+        "Magma Cream"
+      ],
+      "outputItemId": "adventurepack_professions:alchemical_quench_oil",
+      "outputItemName": "Alchemical Quench Oil",
+      "outputCount": 8,
+      "xpReward": 120
+    },
+    {
+      "id": "disc_alchemy_b3_phoenix_rebirth_elixir",
+      "displayName": "Phoenix Rebirth Elixir",
+      "professionId": "alchemy",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON",
+        "HERBALISM"
+      ],
+      "sourceHint": "Nether & End Dungeon Bosses, World Elites & Greenhouse Hybrids",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "adventurepack_professions:nether_ward_elixir",
+        "minecraft:ghast_tear",
+        "adventurepack_professions:bloodthorn_briar"
+      ],
+      "inputItemNames": [
+        "Nether Ward Elixir",
+        "Ghast Tear",
+        "Bloodthorn Briar"
+      ],
+      "outputItemId": "adventurepack_professions:phoenix_rebirth_elixir",
+      "outputItemName": "Phoenix Rebirth Elixir",
+      "outputCount": 1,
+      "xpReward": 195
+    },
+    {
+      "id": "disc_alchemy_b4_astral_void_ward_draught",
+      "displayName": "Astral Void-Ward Draught",
+      "professionId": "alchemy",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "BIOME_DUNGEON",
+        "HERBALISM",
+        "FRACTURE_MAP",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "End Biome Dungeons, Greenhouse Blooms & Fracture Maps",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "adventurepack_professions:void_ward_elixir",
+        "adventurepack_professions:voidblossom_bulb",
+        "minecraft:dragon_breath"
+      ],
+      "inputItemNames": [
+        "Void Ward Elixir",
+        "Voidblossom Bulb",
+        "Dragon Breath"
+      ],
+      "outputItemId": "adventurepack_professions:void_ward_elixir",
+      "outputItemName": "Void Ward Elixir",
+      "outputCount": 4,
+      "xpReward": 280
+    },
+    {
+      "id": "disc_alchemy_b5_wyrd_singularity_panacea",
+      "displayName": "Wyrd Singularity Panacea",
+      "professionId": "alchemy",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Wyrd Biome Dungeons, Fracture Map Bosses & Layer 5 Chests",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "adventurepack_professions:wyrd_ward_elixir",
+        "adventurepack_professions:astral_nightshade",
+        "minecraft:nether_star"
+      ],
+      "inputItemNames": [
+        "Wyrd Ward Elixir",
+        "Astral Nightshade",
+        "Nether Star"
+      ],
+      "outputItemId": "adventurepack_professions:wyrd_ward_elixir",
+      "outputItemName": "Wyrd Ward Elixir",
+      "outputCount": 5,
+      "xpReward": 420
+    },
+    {
+      "id": "disc_cooking_b1_hearthfire_trail_feast",
+      "displayName": "Hearthfire Trail Feast",
+      "professionId": "cooking",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "STRUCTURE_CHEST",
+        "FISHING",
+        "MERCHANT",
+        "CONTRACT"
+      ],
+      "sourceHint": "Structure Chests, Fishing Crates & Karsheim Innkeeper",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "minecraft:cooked_beef",
+        "minecraft:baked_potato",
+        "minecraft:honey_bottle"
+      ],
+      "inputItemNames": [
+        "Cooked Beef",
+        "Baked Potato",
+        "Honey Bottle"
+      ],
+      "outputItemId": "adventurepack_professions:hunters_trail_rations",
+      "outputItemName": "Hunter's Trail Rations",
+      "outputCount": 4,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_cooking_b2_spiced_leviathan_chowder",
+      "displayName": "Spiced Leviathan Chowder",
+      "professionId": "cooking",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "FISHING",
+        "BIOME_DUNGEON",
+        "REWARD_CHEST",
+        "CONTRACT"
+      ],
+      "sourceHint": "Fishing Crates, Overworld Biome Dungeons & Tier II Contracts",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "alternative_harvesting:sunscale_salmon",
+        "minecraft:milk_bucket",
+        "minecraft:golden_carrot"
+      ],
+      "inputItemNames": [
+        "Sunscale Salmon",
+        "Milk Bucket",
+        "Golden Carrot"
+      ],
+      "outputItemId": "adventurepack_professions:anglers_sea_chowder",
+      "outputItemName": "Angler's Sea Chowder",
+      "outputCount": 3,
+      "xpReward": 120
+    },
+    {
+      "id": "disc_cooking_b3_crimson_spore_roast",
+      "displayName": "Crimson Spore-Glazed Roast",
+      "professionId": "cooking",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "BIOME_DUNGEON",
+        "CONTRACT",
+        "STRUCTURE_CHEST",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Nether Biome Dungeons, Bastion Kitchens & Tier III Contracts",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "minecraft:cooked_porkchop",
+        "minecraft:crimson_fungus",
+        "adventurepack_gear:jam_red"
+      ],
+      "inputItemNames": [
+        "Cooked Porkchop",
+        "Crimson Fungus",
+        "Firebloom Vigor Jam"
+      ],
+      "outputItemId": "adventurepack_gear:meal_red",
+      "outputItemName": "Warlord's Dragonfire Feast",
+      "outputCount": 2,
+      "xpReward": 190
+    },
+    {
+      "id": "disc_cooking_b4_karsheim_royal_banquet",
+      "displayName": "Karsheim Royal Banquet",
+      "professionId": "cooking",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "End Biome Dungeons, World Bosses & Tier IV Reward Chests",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "adventurepack_professions:boss_slayer_banquet",
+        "adventurepack_professions:gilded_ambrosia",
+        "minecraft:cake"
+      ],
+      "inputItemNames": [
+        "Boss Slayer Banquet",
+        "Gilded Ambrosia",
+        "Cake"
+      ],
+      "outputItemId": "adventurepack_professions:karsheim_royal_banquet",
+      "outputItemName": "Karsheim Royal Banquet",
+      "outputCount": 1,
+      "xpReward": 295
+    },
+    {
+      "id": "disc_cooking_b5_sovereigns_wyrd_ambrosia",
+      "displayName": "Sovereign's Wyrd Ambrosia",
+      "professionId": "cooking",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Wyrd Biome Dungeons, Apex World Bosses & Mega-Dungeon Layer 5",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "adventurepack_professions:gilded_ambrosia",
+        "alternative_harvesting:dragon_clam_feast",
+        "minecraft:enchanted_golden_apple"
+      ],
+      "inputItemNames": [
+        "Gilded Ambrosia",
+        "Dragon Clam Feast",
+        "Enchanted Golden Apple"
+      ],
+      "outputItemId": "adventurepack_professions:boss_slayer_banquet",
+      "outputItemName": "Boss Slayer Banquet",
+      "outputCount": 4,
+      "xpReward": 425
+    },
+    {
+      "id": "disc_inscribing_b1_runic_affix_folio",
+      "displayName": "Runic Affix-Orb Folio",
+      "professionId": "inscribing",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "MERCHANT",
+        "TRIAL"
+      ],
+      "sourceHint": "Stronghold Libraries, Artisan Contracts & Karsheim Scribe",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "minecraft:writable_book",
+        "minecraft:lapis_block",
+        "adventurepack_gear:magic_essence_0"
+      ],
+      "inputItemNames": [
+        "Writable Book",
+        "Lapis Block",
+        "Minor Magic Essence"
+      ],
+      "outputItemId": "gear_affixes:orb_of_reforging",
+      "outputItemName": "Orb of Reforging",
+      "outputCount": 2,
+      "xpReward": 70
+    },
+    {
+      "id": "disc_inscribing_b2_waystone_recall_scroll",
+      "displayName": "Scroll of Karsheim Recall",
+      "professionId": "inscribing",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "BIOME_DUNGEON",
+        "TRIAL",
+        "STRUCTURE_CHEST",
+        "MERCHANT"
+      ],
+      "sourceHint": "Overworld Biome Dungeons, Jump Puzzle Trials & Karsheim Scribe",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:arcane_vellum_binding",
+        "minecraft:ender_pearl",
+        "minecraft:compass"
+      ],
+      "inputItemNames": [
+        "Arcane Vellum Binding",
+        "Ender Pearl",
+        "Compass"
+      ],
+      "outputItemId": "adventurepack_professions:waystone_recall_scroll",
+      "outputItemName": "Scroll of Karsheim Recall",
+      "outputCount": 2,
+      "xpReward": 130
+    },
+    {
+      "id": "disc_inscribing_b3_empowered_spellforge_scroll",
+      "displayName": "Empowered Spellforge Catalyst",
+      "professionId": "inscribing",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "FRACTURE_MAP",
+        "CONTRACT"
+      ],
+      "sourceHint": "Nether Biome Dungeons, Mega-Dungeon Layer 3 & Fracture Maps",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:arcane_vellum_binding",
+        "adventurepack_gear:magic_essence_2",
+        "minecraft:blaze_rod"
+      ],
+      "inputItemNames": [
+        "Arcane Vellum Binding",
+        "Greater Magic Essence",
+        "Blaze Rod"
+      ],
+      "outputItemId": "adventurepack_magic:support_gem_multishot",
+      "outputItemName": "Multishot Volley Support",
+      "outputCount": 1,
+      "xpReward": 195
+    },
+    {
+      "id": "disc_inscribing_b4_astral_cleansing_crystal",
+      "displayName": "Astral Crystal of Cleansing",
+      "professionId": "inscribing",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "End Biome Dungeons, Fracture Maps & Mega-Dungeon Layer 4",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:arcane_vellum_binding",
+        "minecraft:quartz_block",
+        "minecraft:dragon_breath"
+      ],
+      "inputItemNames": [
+        "Arcane Vellum Binding",
+        "Quartz Block",
+        "Dragon Breath"
+      ],
+      "outputItemId": "gear_affixes:crystal_of_cleansing",
+      "outputItemName": "Crystal of Cleansing",
+      "outputCount": 2,
+      "xpReward": 285
+    },
+    {
+      "id": "disc_inscribing_b5_elder_wyrm_infinity_rite",
+      "displayName": "Elder Wyrm's Infinity Rite",
+      "professionId": "inscribing",
+      "bracketTier": 5,
+      "requiredLevel": 92,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Wyrd Biome Dungeons, Apex World Bosses & Mega-Dungeon Layer 5",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:arcane_vellum_binding",
+        "ancient_maps:awakened_rune",
+        "minecraft:nether_star"
+      ],
+      "inputItemNames": [
+        "Arcane Vellum Binding",
+        "Awakened Rune",
+        "Nether Star"
+      ],
+      "outputItemId": "gear_affixes:orb_of_infinity",
+      "outputItemName": "Orb of Infinity",
+      "outputCount": 1,
+      "xpReward": 460
+    },
+    {
+      "id": "disc_leatherworking_b1_reinforced_hunters_kit",
+      "displayName": "Reinforced Hunter's Kit",
+      "professionId": "leatherworking",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "SKINNING",
+        "STRUCTURE_CHEST",
+        "MERCHANT",
+        "CONTRACT"
+      ],
+      "sourceHint": "Corpse Skinning, Structure Chests & Karsheim Outfitter",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:cured_leather",
+        "minecraft:iron_ingot",
+        "minecraft:rabbit_hide"
+      ],
+      "inputItemNames": [
+        "Cured Leather",
+        "Iron Ingot",
+        "Rabbit Hide"
+      ],
+      "outputItemId": "adventurepack_professions:sturdy_armor_kit",
+      "outputItemName": "Sturdy Armor Kit",
+      "outputCount": 2,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_leatherworking_b2_supple_chitin_lining",
+      "displayName": "Supple Chitin-Stitched Lining",
+      "professionId": "leatherworking",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "BIOME_DUNGEON",
+        "SKINNING",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Overworld Biome Dungeons, Masterwork Skinning & Tier II Chests",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:reinforced_hide",
+        "minecraft:scute",
+        "adventurepack_professions:botanical_tanning_oil"
+      ],
+      "inputItemNames": [
+        "Reinforced Hide",
+        "Scute",
+        "Botanical Tanning Oil"
+      ],
+      "outputItemId": "adventurepack_professions:agile_armor_kit",
+      "outputItemName": "Agile Armor Kit",
+      "outputCount": 2,
+      "xpReward": 125
+    },
+    {
+      "id": "disc_leatherworking_b3_flameproof_dragonscale_lining",
+      "displayName": "Flameproof Dragonscale Lining",
+      "professionId": "leatherworking",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "BIOME_DUNGEON",
+        "SKINNING",
+        "MEGA_DUNGEON",
+        "WORLD_BOSS"
+      ],
+      "sourceHint": "Nether Biome Dungeons, Drake Skinning & Mega-Dungeon Layer 3",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:dragonscale_leather",
+        "minecraft:blaze_rod",
+        "adventurepack_professions:botanical_tanning_oil"
+      ],
+      "inputItemNames": [
+        "Dragonscale Leather",
+        "Blaze Rod",
+        "Botanical Tanning Oil"
+      ],
+      "outputItemId": "adventurepack_professions:dragonscale_lining",
+      "outputItemName": "Dragonscale Lining",
+      "outputCount": 2,
+      "xpReward": 195
+    },
+    {
+      "id": "disc_leatherworking_b4_shadow_astral_leather_bundle",
+      "displayName": "Shadow-Woven Astral Bundle",
+      "professionId": "leatherworking",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "BIOME_DUNGEON",
+        "SKINNING",
+        "FRACTURE_MAP",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "End Biome Dungeons, Masterwork Skinning & Fracture Maps",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:wyrd_voidhide",
+        "minecraft:shulker_shell",
+        "adventurepack_professions:botanical_tanning_oil"
+      ],
+      "inputItemNames": [
+        "Wyrd Voidhide",
+        "Shulker Shell",
+        "Botanical Tanning Oil"
+      ],
+      "outputItemId": "adventurepack_professions:astral_leather",
+      "outputItemName": "Astral Leather",
+      "outputCount": 4,
+      "xpReward": 280
+    },
+    {
+      "id": "disc_leatherworking_b5_wyrdscale_armor_kit",
+      "displayName": "Wyrdscale Mythic Armor Kit",
+      "professionId": "leatherworking",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "BIOME_DUNGEON",
+        "SKINNING",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Wyrd Biome Dungeons, Masterwork Wyrd Skinning & Layer 5 Bosses",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:wyrdhide_lining",
+        "adventurepack_professions:dragonscale_lining",
+        "minecraft:netherite_ingot"
+      ],
+      "inputItemNames": [
+        "Wyrdhide Lining",
+        "Dragonscale Lining",
+        "Netherite Ingot"
+      ],
+      "outputItemId": "adventurepack_professions:wyrdscale_armor_kit",
+      "outputItemName": "Wyrdscale Mythic Armor Kit",
+      "outputCount": 1,
+      "xpReward": 440
+    },
+    {
+      "id": "disc_mining_b1_prospectors_resonator_kit",
+      "displayName": "Prospector's Ore-Resonator Kit",
+      "professionId": "mining",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "MINING",
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Overworld Ore Veins, Mineshafts & Mining Contracts",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "minecraft:raw_copper",
+        "minecraft:raw_iron",
+        "minecraft:amethyst_shard"
+      ],
+      "inputItemNames": [
+        "Raw Copper",
+        "Raw Iron",
+        "Amethyst Shard"
+      ],
+      "outputItemId": "adventurepack_professions:seismic_ore_resonator",
+      "outputItemName": "Seismic Ore Resonator",
+      "outputCount": 1,
+      "xpReward": 70
+    },
+    {
+      "id": "disc_mining_b2_deepvein_geode_charge",
+      "displayName": "Deepvein Prospector's Pulse",
+      "professionId": "mining",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "MINING",
+        "BIOME_DUNGEON",
+        "STRUCTURE_CHEST",
+        "CONTRACT"
+      ],
+      "sourceHint": "Deep Ore Veins, Overworld Biome Dungeons & Mineshaft Chests",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gemcraft:earth_geode",
+        "minecraft:tnt",
+        "minecraft:redstone"
+      ],
+      "inputItemNames": [
+        "Earth Geode",
+        "Tnt",
+        "Redstone"
+      ],
+      "outputItemId": "adventurepack_professions:deepvein_geode_charge",
+      "outputItemName": "Deepvein Geode Charge",
+      "outputCount": 2,
+      "xpReward": 130
+    },
+    {
+      "id": "disc_mining_b3_brimstone_vein_geode",
+      "displayName": "Brimstone Vein Geode Core",
+      "professionId": "mining",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "MINING",
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Nether Ore Veins, Nether Biome Dungeons & Mega-Dungeon Layer 3",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "minecraft:raw_gold",
+        "minecraft:quartz",
+        "minecraft:blaze_powder"
+      ],
+      "inputItemNames": [
+        "Raw Gold",
+        "Quartz",
+        "Blaze Powder"
+      ],
+      "outputItemId": "adventurepack_gemcraft:nether_geode",
+      "outputItemName": "Nether Geode",
+      "outputCount": 3,
+      "xpReward": 190
+    },
+    {
+      "id": "disc_mining_b4_astral_geode_cracker",
+      "displayName": "Astral Geode Core Synthesis",
+      "professionId": "mining",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "MINING",
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "FRACTURE_MAP"
+      ],
+      "sourceHint": "End & Ancient Ore Veins, Mega-Dungeon Layer 4 & Fracture Maps",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gemcraft:crystal_geode",
+        "minecraft:chorus_fruit",
+        "minecraft:diamond"
+      ],
+      "inputItemNames": [
+        "Crystal Geode",
+        "Chorus Fruit",
+        "Diamond"
+      ],
+      "outputItemId": "adventurepack_gemcraft:astral_geode",
+      "outputItemName": "Astral Geode",
+      "outputCount": 3,
+      "xpReward": 280
+    },
+    {
+      "id": "disc_mining_b5_wyrd_adamantine_core_tap",
+      "displayName": "Wyrd Adamantine Core-Tap",
+      "professionId": "mining",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "MINING",
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "WORLD_BOSS"
+      ],
+      "sourceHint": "Wyrd Ore Veins, Wyrd Biome Dungeons & Apex World Bosses",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gemcraft:astral_geode",
+        "minecraft:ancient_debris",
+        "minecraft:echo_shard"
+      ],
+      "inputItemNames": [
+        "Astral Geode",
+        "Ancient Debris",
+        "Echo Shard"
+      ],
+      "outputItemId": "adventurepack_gear:ingot_4",
+      "outputItemName": "Celestial Ingot",
+      "outputCount": 3,
+      "xpReward": 420
+    },
+    {
+      "id": "disc_farming_b1_verdant_bloom_flask",
+      "displayName": "Verdant Bloom Flask",
+      "professionId": "farming",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "HERBALISM",
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "MERCHANT"
+      ],
+      "sourceHint": "Wild Flora Harvesting, Crop Harvests & Karsheim Herbalist",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "minecraft:bone_meal",
+        "alternative_harvesting:vibrant_pollen",
+        "minecraft:glass_bottle"
+      ],
+      "inputItemNames": [
+        "Bone Meal",
+        "Vibrant Pollen",
+        "Glass Bottle"
+      ],
+      "outputItemId": "adventurepack_professions:verdant_bloom_flask",
+      "outputItemName": "Verdant Bloom Flask",
+      "outputCount": 2,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_farming_b2_sunfrost_hybrid_starter",
+      "displayName": "Sunfrost Hybrid Seed-Starter",
+      "professionId": "farming",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "HERBALISM",
+        "BIOME_DUNGEON",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Alchemy Greenhouse Blooms, Overworld Dungeons & Tier II Chests",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "alternative_harvesting:sundrop_orchid",
+        "alternative_harvesting:everfrost_bloom",
+        "minecraft:bone_meal"
+      ],
+      "inputItemNames": [
+        "Sun-Drop Orchid",
+        "Everfrost Bloom",
+        "Bone Meal"
+      ],
+      "outputItemId": "adventurepack_professions:sunfrost_lotus",
+      "outputItemName": "Sunfrost Lotus",
+      "outputCount": 2,
+      "xpReward": 125
+    },
+    {
+      "id": "disc_farming_b3_bloodthorn_alchemical_sap",
+      "displayName": "Bloodthorn Alchemical Sap",
+      "professionId": "farming",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "HERBALISM",
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "CONTRACT"
+      ],
+      "sourceHint": "Alchemy Greenhouse Hybrids, Nether Dungeons & Layer 3 Chests",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "alternative_harvesting:dry_thorns",
+        "minecraft:nether_wart",
+        "minecraft:blaze_powder"
+      ],
+      "inputItemNames": [
+        "Dry Thorns",
+        "Nether Wart",
+        "Blaze Powder"
+      ],
+      "outputItemId": "adventurepack_professions:bloodthorn_briar",
+      "outputItemName": "Bloodthorn Briar",
+      "outputCount": 2,
+      "xpReward": 190
+    },
+    {
+      "id": "disc_farming_b4_voidblossom_arcane_nectar",
+      "displayName": "Voidblossom Arcane Nectar",
+      "professionId": "farming",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "ALCHEMICAL_FORMULA",
+      "sources": [
+        "HERBALISM",
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Alchemy Greenhouse Hybrids, End Dungeons & Fracture Maps",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "alternative_harvesting:witchs_bloom",
+        "minecraft:ender_eye",
+        "minecraft:chorus_fruit"
+      ],
+      "inputItemNames": [
+        "Witch's Bloom",
+        "Ender Eye",
+        "Chorus Fruit"
+      ],
+      "outputItemId": "adventurepack_professions:voidblossom_bulb",
+      "outputItemName": "Voidblossom Bulb",
+      "outputCount": 2,
+      "xpReward": 280
+    },
+    {
+      "id": "disc_farming_b5_astral_nightshade_essence",
+      "displayName": "Astral Nightshade Essence",
+      "professionId": "farming",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "HERBALISM",
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "WORLD_BOSS"
+      ],
+      "sourceHint": "Alchemy Greenhouse Peak Hybrids, Wyrd Dungeons & World Bosses",
+      "stationName": "Alchemy Station",
+      "inputItemIds": [
+        "adventurepack_professions:voidblossom_bulb",
+        "adventurepack_professions:gilded_ambrosia",
+        "minecraft:dragon_breath"
+      ],
+      "inputItemNames": [
+        "Voidblossom Bulb",
+        "Gilded Ambrosia",
+        "Dragon Breath"
+      ],
+      "outputItemId": "adventurepack_professions:astral_nightshade",
+      "outputItemName": "Astral Nightshade",
+      "outputCount": 2,
+      "xpReward": 420
+    },
+    {
+      "id": "disc_fishing_b1_sunlit_driftwood_bait",
+      "displayName": "Sunlit Driftwood Bait Pack",
+      "professionId": "fishing",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "FISHING",
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Fishing Pools, Sunken Driftwood Crates & Fishing Contracts",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "alternative_harvesting:oily_blackmouth",
+        "minecraft:kelp",
+        "minecraft:string"
+      ],
+      "inputItemNames": [
+        "Oily Blackmouth",
+        "Kelp",
+        "String"
+      ],
+      "outputItemId": "alternative_harvesting:sunken_driftwood_crate",
+      "outputItemName": "Sunken Driftwood Crate",
+      "outputCount": 1,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_fishing_b2_leviathan_lure_chum",
+      "displayName": "Leviathan Lure Chum",
+      "professionId": "fishing",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "FISHING",
+        "BIOME_DUNGEON",
+        "STRUCTURE_CHEST",
+        "CONTRACT"
+      ],
+      "sourceHint": "Pirate & Frozen Fishing Crates, Shipwrecks & Overworld Dungeons",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "alternative_harvesting:icefin_halibut",
+        "minecraft:prismarine_shard",
+        "minecraft:honey_bottle"
+      ],
+      "inputItemNames": [
+        "Icefin Halibut",
+        "Prismarine Shard",
+        "Honey Bottle"
+      ],
+      "outputItemId": "adventurepack_professions:leviathan_lure_chum",
+      "outputItemName": "Leviathan Lure Chum",
+      "outputCount": 2,
+      "xpReward": 130
+    },
+    {
+      "id": "disc_fishing_b3_abyssal_trench_stew",
+      "displayName": "Abyssal Trench-Diver Stew",
+      "professionId": "fishing",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "FISHING",
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Electric Ocean Crates, Nether Biome Dungeons & Layer 3 Chests",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "alternative_harvesting:thunderfin_tuna",
+        "minecraft:heart_of_the_sea",
+        "minecraft:bowl"
+      ],
+      "inputItemNames": [
+        "Thunderfin Tuna",
+        "Heart of the Sea",
+        "Bowl"
+      ],
+      "outputItemId": "alternative_harvesting:thunderfin_platter",
+      "outputItemName": "Thunderfin Platter",
+      "outputCount": 3,
+      "xpReward": 195
+    },
+    {
+      "id": "disc_fishing_b4_void_current_elixir",
+      "displayName": "Void-Current Angler's Sashimi",
+      "professionId": "fishing",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "CULINARY_RECIPE_SCROLL",
+      "sources": [
+        "FISHING",
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Cosmic Driftwood Crates, End Biome Dungeons & Fracture Maps",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "alternative_harvesting:voidtail_minnow",
+        "alternative_harvesting:luminous_pearl",
+        "minecraft:ender_pearl"
+      ],
+      "inputItemNames": [
+        "Voidtail Minnow",
+        "Luminous Pearl",
+        "Ender Pearl"
+      ],
+      "outputItemId": "alternative_harvesting:voidtail_sashimi",
+      "outputItemName": "Voidtail Sashimi",
+      "outputCount": 4,
+      "xpReward": 280
+    },
+    {
+      "id": "disc_fishing_b5_leviathan_sovereigns_banquet",
+      "displayName": "Leviathan Sovereign's Banquet",
+      "professionId": "fishing",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "FISHING",
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Abyssal Fishing, Leviathan World Bosses & Wyrd Biome Dungeons",
+      "stationName": "Cooking Station",
+      "inputItemIds": [
+        "alternative_harvesting:abyssal_angler",
+        "alternative_harvesting:darkvoid_shell",
+        "minecraft:golden_apple"
+      ],
+      "inputItemNames": [
+        "Abyssal Angler",
+        "Darkvoid Shell",
+        "Golden Apple"
+      ],
+      "outputItemId": "alternative_harvesting:dragon_clam_feast",
+      "outputItemName": "Dragon Clam Feast",
+      "outputCount": 3,
+      "xpReward": 425
+    },
+    {
+      "id": "disc_skinning_b1_honed_flensers_wrap",
+      "displayName": "Honed Flenser's Hide Wrap",
+      "professionId": "skinning",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "SKINNING",
+        "CONTRACT",
+        "STRUCTURE_CHEST",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Beast Corpse Skinning, Skinning Contracts & Overworld Chests",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:rugged_hide",
+        "minecraft:flint",
+        "minecraft:bone"
+      ],
+      "inputItemNames": [
+        "Rugged Hide",
+        "Flint",
+        "Bone"
+      ],
+      "outputItemId": "adventurepack_professions:primal_sinew",
+      "outputItemName": "Primal Sinew",
+      "outputCount": 3,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_skinning_b2_master_flensing_oil",
+      "displayName": "Master Flensing Oil",
+      "professionId": "skinning",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "SKINNING",
+        "BIOME_DUNGEON",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Masterwork Corpse Flensing & Overworld Biome Dungeons",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:thick_pelt",
+        "adventurepack_professions:botanical_tanning_oil",
+        "minecraft:honeycomb"
+      ],
+      "inputItemNames": [
+        "Thick Pelt",
+        "Botanical Tanning Oil",
+        "Honeycomb"
+      ],
+      "outputItemId": "adventurepack_professions:master_flensing_oil",
+      "outputItemName": "Master Flensing Oil",
+      "outputCount": 2,
+      "xpReward": 130
+    },
+    {
+      "id": "disc_skinning_b3_carapace_splitting_solvent",
+      "displayName": "Carapace-Splitting Solvent",
+      "professionId": "skinning",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "SKINNING",
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "CONTRACT"
+      ],
+      "sourceHint": "Masterwork Flensing, Nether Biome Dungeons & Layer 3 Chests",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:chitinous_carapace",
+        "minecraft:magma_cream",
+        "minecraft:glass_bottle"
+      ],
+      "inputItemNames": [
+        "Chitinous Carapace",
+        "Magma Cream",
+        "Glass Bottle"
+      ],
+      "outputItemId": "adventurepack_professions:plated_chitin",
+      "outputItemName": "Plated Chitin",
+      "outputCount": 3,
+      "xpReward": 190
+    },
+    {
+      "id": "disc_skinning_b4_drake_scale_salt",
+      "displayName": "Drake-Scale Preservation Salt",
+      "professionId": "skinning",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "TANNERY_PATTERN",
+      "sources": [
+        "SKINNING",
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "FRACTURE_MAP"
+      ],
+      "sourceHint": "Drake & Boss Skinning, End Biome Dungeons & Fracture Maps",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:drake_scale",
+        "minecraft:quartz",
+        "minecraft:ghast_tear"
+      ],
+      "inputItemNames": [
+        "Drake Scale",
+        "Quartz",
+        "Ghast Tear"
+      ],
+      "outputItemId": "adventurepack_professions:dragonscale_leather",
+      "outputItemName": "Dragonscale Leather",
+      "outputCount": 3,
+      "xpReward": 280
+    },
+    {
+      "id": "disc_skinning_b5_wyrdhide_sovereign_charm",
+      "displayName": "Wyrdhide Sovereign Flensing Blade",
+      "professionId": "skinning",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "SKINNING",
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Masterwork Wyrd Skinning, Wyrd Dungeons & Mega-Dungeon Layer 5",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:wyrd_voidhide",
+        "adventurepack_professions:astral_leather",
+        "minecraft:echo_shard"
+      ],
+      "inputItemNames": [
+        "Wyrd Voidhide",
+        "Astral Leather",
+        "Echo Shard"
+      ],
+      "outputItemId": "adventurepack_professions:astral_flensing_blade",
+      "outputItemName": "Astral Flensing Blade",
+      "outputCount": 1,
+      "xpReward": 425
+    },
+    {
+      "id": "disc_exploration_b1_cartographers_rubbing_kit",
+      "displayName": "Cartographer's Field Rubbing Kit",
+      "professionId": "exploration",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "TRIAL",
+        "STRUCTURE_CHEST",
+        "MERCHANT",
+        "CONTRACT"
+      ],
+      "sourceHint": "Jump Puzzle Trials #1–4, Structure Chests & Karsheim Cartographer",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "minecraft:map",
+        "minecraft:ink_sac",
+        "minecraft:feather"
+      ],
+      "inputItemNames": [
+        "Map",
+        "Ink Sac",
+        "Feather"
+      ],
+      "outputItemId": "adventurepack_professions:cartographer_rubbing",
+      "outputItemName": "Cartographer's Rubbing",
+      "outputCount": 4,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_exploration_b2_wayfarer_expedition_tonic",
+      "displayName": "Wayfarer's Expedition Tonic",
+      "professionId": "exploration",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "TRIAL",
+        "BIOME_DUNGEON",
+        "STRUCTURE_CHEST",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Jump Puzzle Trials #5–8, Overworld Dungeons & Tier II Chests",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:cartographer_rubbing",
+        "minecraft:sugar",
+        "minecraft:phantom_membrane"
+      ],
+      "inputItemNames": [
+        "Cartographer's Rubbing",
+        "Sugar",
+        "Phantom Membrane"
+      ],
+      "outputItemId": "adventurepack_professions:wayfarer_expedition_tonic",
+      "outputItemName": "Wayfarer's Expedition Tonic",
+      "outputCount": 2,
+      "xpReward": 130
+    },
+    {
+      "id": "disc_exploration_b3_nether_rift_surveyor",
+      "displayName": "Nether Rift-Surveyor's Relic",
+      "professionId": "exploration",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "TRIAL",
+        "BIOME_DUNGEON",
+        "MEGA_DUNGEON",
+        "FRACTURE_MAP"
+      ],
+      "sourceHint": "Jump Puzzle Trials #9–12, Nether Dungeons & Mega-Dungeon Layer 3",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:cartographer_rubbing",
+        "minecraft:nether_brick",
+        "minecraft:ender_eye"
+      ],
+      "inputItemNames": [
+        "Cartographer's Rubbing",
+        "Nether Brick",
+        "Ender Eye"
+      ],
+      "outputItemId": "adventurepack_realm:nether_rift_relic",
+      "outputItemName": "Nether Rift Relic",
+      "outputCount": 1,
+      "xpReward": 200
+    },
+    {
+      "id": "disc_exploration_b4_end_astrolabe_relic",
+      "displayName": "End Astrolabe Rift-Relic",
+      "professionId": "exploration",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "RUNIC_GRIMOIRE_PAGE",
+      "sources": [
+        "TRIAL",
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON"
+      ],
+      "sourceHint": "Jump Puzzle Trials #13–16, End Dungeons & Fracture Maps",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:cartographer_rubbing",
+        "minecraft:chorus_fruit",
+        "minecraft:end_crystal"
+      ],
+      "inputItemNames": [
+        "Cartographer's Rubbing",
+        "Chorus Fruit",
+        "End Crystal"
+      ],
+      "outputItemId": "adventurepack_realm:end_rift_relic",
+      "outputItemName": "End Rift Relic",
+      "outputCount": 1,
+      "xpReward": 290
+    },
+    {
+      "id": "disc_exploration_b5_wyrd_horizon_relic",
+      "displayName": "Wyrd Horizon Rift-Relic",
+      "professionId": "exploration",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "TRIAL",
+        "BIOME_DUNGEON",
+        "WORLD_BOSS",
+        "FRACTURE_MAP"
+      ],
+      "sourceHint": "Jump Puzzle Trials #17–20, Wyrd Dungeons & Apex World Bosses",
+      "stationName": "Inscribing Station",
+      "inputItemIds": [
+        "adventurepack_professions:cartographer_rubbing",
+        "adventurepack_realm:colossus_core",
+        "minecraft:echo_shard"
+      ],
+      "inputItemNames": [
+        "Cartographer's Rubbing",
+        "Colossus Core",
+        "Echo Shard"
+      ],
+      "outputItemId": "adventurepack_realm:wyrd_rift_relic",
+      "outputItemName": "Wyrd Rift Relic",
+      "outputCount": 1,
+      "xpReward": 440
+    },
+    {
+      "id": "disc_salvaging_b1_gear_disassembly_kit",
+      "displayName": "Salvager's Gear-Disassembly Kit",
+      "professionId": "salvaging",
+      "bracketTier": 1,
+      "requiredLevel": 12,
+      "rarityTier": "UNCOMMON",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "SALVAGING",
+        "STRUCTURE_CHEST",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Salvage Furnace, Structure Chests & Salvaging Contracts",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gear:salvage_scrap_0",
+        "minecraft:shears",
+        "minecraft:coal"
+      ],
+      "inputItemNames": [
+        "Novice Salvage Scrap",
+        "Shears",
+        "Coal"
+      ],
+      "outputItemId": "adventurepack_gear:magic_essence_1",
+      "outputItemName": "Lesser Magic Essence",
+      "outputCount": 2,
+      "xpReward": 65
+    },
+    {
+      "id": "disc_salvaging_b2_jeweled_extraction_flux",
+      "displayName": "Jeweled Gem-Extraction Flux",
+      "professionId": "salvaging",
+      "bracketTier": 2,
+      "requiredLevel": 28,
+      "rarityTier": "RARE",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "SALVAGING",
+        "BIOME_DUNGEON",
+        "CONTRACT",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Rare+ Gear Salvaging, Overworld Dungeons & Tier II Contracts",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gear:salvage_scrap_1",
+        "adventurepack_gemcraft:tongs",
+        "minecraft:lapis_lazuli"
+      ],
+      "inputItemNames": [
+        "Apprentice Salvage Scrap",
+        "Lapidary Tongs",
+        "Lapis Lazuli"
+      ],
+      "outputItemId": "gear_affixes:orb_of_reforging",
+      "outputItemName": "Orb of Reforging",
+      "outputCount": 2,
+      "xpReward": 125
+    },
+    {
+      "id": "disc_salvaging_b3_arcane_reclamation_flux",
+      "displayName": "Arcane Reclamation Flux",
+      "professionId": "salvaging",
+      "bracketTier": 3,
+      "requiredLevel": 48,
+      "rarityTier": "EPIC",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "SALVAGING",
+        "MEGA_DUNGEON",
+        "BIOME_DUNGEON",
+        "CONTRACT"
+      ],
+      "sourceHint": "Epic+ Gear Salvaging, Mega-Dungeon Layer 3 & Nether Dungeons",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gear:salvage_scrap_2",
+        "adventurepack_gear:magic_essence_2",
+        "minecraft:glowstone"
+      ],
+      "inputItemNames": [
+        "Journeyman Salvage Scrap",
+        "Greater Magic Essence",
+        "Glowstone"
+      ],
+      "outputItemId": "adventurepack_professions:arcane_reclamation_flux",
+      "outputItemName": "Arcane Reclamation Flux",
+      "outputCount": 2,
+      "xpReward": 195
+    },
+    {
+      "id": "disc_salvaging_b4_crystallized_essence_concentrator",
+      "displayName": "Crystallized Essence Concentrator",
+      "professionId": "salvaging",
+      "bracketTier": 4,
+      "requiredLevel": 68,
+      "rarityTier": "LEGENDARY",
+      "scrollKind": "FORGING_SCHEMATIC",
+      "sources": [
+        "SALVAGING",
+        "FRACTURE_MAP",
+        "MEGA_DUNGEON",
+        "REWARD_CHEST"
+      ],
+      "sourceHint": "Legendary Gear Salvaging, Fracture Maps & Mega-Dungeon Layer 4",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gear:salvage_scrap_3",
+        "adventurepack_gear:magic_essence_3",
+        "minecraft:crying_obsidian"
+      ],
+      "inputItemNames": [
+        "Master Salvage Scrap",
+        "Mystic Magic Essence",
+        "Crying Obsidian"
+      ],
+      "outputItemId": "adventurepack_gear:magic_essence_4",
+      "outputItemName": "Celestial Magic Essence",
+      "outputCount": 3,
+      "xpReward": 285
+    },
+    {
+      "id": "disc_salvaging_b5_mythic_socket_reclaimer",
+      "displayName": "Mythic Socket-Core Reclaimer",
+      "professionId": "salvaging",
+      "bracketTier": 5,
+      "requiredLevel": 88,
+      "rarityTier": "MYTHIC",
+      "scrollKind": "MYTHIC_ARTISAN_CODEX",
+      "sources": [
+        "SALVAGING",
+        "BIOME_DUNGEON",
+        "FRACTURE_MAP",
+        "WORLD_BOSS"
+      ],
+      "sourceHint": "Mythic Gear Salvaging, Wyrd Biome Dungeons & Fracture Map Bosses",
+      "stationName": "Smithing Station",
+      "inputItemIds": [
+        "adventurepack_gear:salvage_scrap_4",
+        "adventurepack_gear:magic_essence_4",
+        "minecraft:netherite_scrap"
+      ],
+      "inputItemNames": [
+        "Celestial Salvage Scrap",
+        "Celestial Magic Essence",
+        "Netherite Scrap"
+      ],
+      "outputItemId": "adventurepack_gemcraft:socket_punch",
+      "outputItemName": "Artisan's Socket Punch",
+      "outputCount": 4,
+      "xpReward": 430
+    }
+  ],
+  "hybrids": [
+    {
+      "id": "sunfrost_lotus",
+      "itemId": "adventurepack_professions:sunfrost_lotus",
+      "displayName": "Sunfrost Lotus",
+      "baseCount": 1,
+      "hybridChance": 0.7,
+      "accentColor": "#7CE8FF",
+      "pairings": [
+        {
+          "parentAId": "alternative_harvesting:sundrop_orchid",
+          "parentAName": "Sun-Drop Orchid",
+          "parentBId": "alternative_harvesting:everfrost_bloom",
+          "parentBName": "Everfrost Bloom"
+        },
+        {
+          "parentAId": "alternative_harvesting:sundrop_orchid",
+          "parentAName": "Sun-Drop Orchid",
+          "parentBId": "alternative_harvesting:winterbell_bulb",
+          "parentBName": "Winterbell Bulb"
+        },
+        {
+          "parentAId": "alternative_harvesting:frost_berries",
+          "parentAName": "Frost Berries",
+          "parentBId": "alternative_harvesting:desert_mirage_petal",
+          "parentBName": "Desert Mirage Petal"
+        },
+        {
+          "parentAId": "alternative_harvesting:frost_berries",
+          "parentAName": "Frost Berries",
+          "parentBId": "alternative_harvesting:sundrop_orchid",
+          "parentBName": "Sun-Drop Orchid"
+        },
+        {
+          "parentAId": "alternative_harvesting:everfrost_bloom",
+          "parentAName": "Everfrost Bloom",
+          "parentBId": "alternative_harvesting:amber_resin",
+          "parentBName": "Amber Resin"
+        },
+        {
+          "parentAId": "adventurepack_gear:plant_life",
+          "parentAName": "Life Essence Herb",
+          "parentBId": "alternative_harvesting:winterbell_bulb",
+          "parentBName": "Winterbell Bulb"
+        }
+      ]
+    },
+    {
+      "id": "bloodthorn_briar",
+      "itemId": "adventurepack_professions:bloodthorn_briar",
+      "displayName": "Bloodthorn Briar",
+      "baseCount": 1,
+      "hybridChance": 0.7,
+      "accentColor": "#E85555",
+      "pairings": [
+        {
+          "parentAId": "alternative_harvesting:dry_thorns",
+          "parentAName": "Dry Thorns",
+          "parentBId": "alternative_harvesting:witchs_bloom",
+          "parentBName": "Witch's Bloom"
+        },
+        {
+          "parentAId": "alternative_harvesting:dry_thorns",
+          "parentAName": "Dry Thorns",
+          "parentBId": "alternative_harvesting:cacti_pulp",
+          "parentBName": "Cacti Pulp"
+        },
+        {
+          "parentAId": "alternative_harvesting:bog_root",
+          "parentAName": "Bog Root",
+          "parentBId": "alternative_harvesting:dry_thorns",
+          "parentBName": "Dry Thorns"
+        },
+        {
+          "parentAId": "alternative_harvesting:cacti_pulp",
+          "parentAName": "Cacti Pulp",
+          "parentBId": "alternative_harvesting:witchs_bloom",
+          "parentBName": "Witch's Bloom"
+        },
+        {
+          "parentAId": "adventurepack_gear:plant_plant2",
+          "parentAName": "Verdant Herbal Bloom",
+          "parentBId": "alternative_harvesting:dry_thorns",
+          "parentBName": "Dry Thorns"
+        },
+        {
+          "parentAId": "alternative_harvesting:dry_thorns",
+          "parentAName": "Dry Thorns",
+          "parentBId": "alternative_harvesting:desert_mirage_petal",
+          "parentBName": "Desert Mirage Petal"
+        }
+      ]
+    },
+    {
+      "id": "voidblossom_bulb",
+      "itemId": "adventurepack_professions:voidblossom_bulb",
+      "displayName": "Voidblossom Bulb",
+      "baseCount": 1,
+      "hybridChance": 0.65,
+      "accentColor": "#B37CFF",
+      "pairings": [
+        {
+          "parentAId": "alternative_harvesting:witchs_bloom",
+          "parentAName": "Witch's Bloom",
+          "parentBId": "alternative_harvesting:mana_vine",
+          "parentBName": "Mana Vine"
+        },
+        {
+          "parentAId": "alternative_harvesting:winterbell_bulb",
+          "parentAName": "Winterbell Bulb",
+          "parentBId": "alternative_harvesting:mana_vine",
+          "parentBName": "Mana Vine"
+        },
+        {
+          "parentAId": "adventurepack_gear:plant_mana",
+          "parentAName": "Mana Essence Herb",
+          "parentBId": "alternative_harvesting:witchs_bloom",
+          "parentBName": "Witch's Bloom"
+        },
+        {
+          "parentAId": "adventurepack_gear:seed_mana",
+          "parentAName": "Mana Seed",
+          "parentBId": "alternative_harvesting:bog_root",
+          "parentBName": "Bog Root"
+        },
+        {
+          "parentAId": "alternative_harvesting:bog_root",
+          "parentAName": "Bog Root",
+          "parentBId": "alternative_harvesting:mana_vine",
+          "parentBName": "Mana Vine"
+        },
+        {
+          "parentAId": "alternative_harvesting:peat_moss",
+          "parentAName": "Peat Moss",
+          "parentBId": "alternative_harvesting:mana_vine",
+          "parentBName": "Mana Vine"
+        }
+      ]
+    },
+    {
+      "id": "gilded_ambrosia",
+      "itemId": "adventurepack_professions:gilded_ambrosia",
+      "displayName": "Gilded Ambrosia",
+      "baseCount": 1,
+      "hybridChance": 0.7,
+      "accentColor": "#F5C85B",
+      "pairings": [
+        {
+          "parentAId": "alternative_harvesting:jungle_nectar",
+          "parentAName": "Jungle Nectar",
+          "parentBId": "alternative_harvesting:amber_resin",
+          "parentBName": "Amber Resin"
+        },
+        {
+          "parentAId": "alternative_harvesting:vibrant_pollen",
+          "parentAName": "Vibrant Pollen",
+          "parentBId": "alternative_harvesting:four_leaf_clover",
+          "parentBName": "Four-Leaf Clover"
+        },
+        {
+          "parentAId": "alternative_harvesting:sylvan_dew",
+          "parentAName": "Sylvan Dew",
+          "parentBId": "alternative_harvesting:jungle_nectar",
+          "parentBName": "Jungle Nectar"
+        },
+        {
+          "parentAId": "alternative_harvesting:four_leaf_clover",
+          "parentAName": "Four-Leaf Clover",
+          "parentBId": "alternative_harvesting:amber_resin",
+          "parentBName": "Amber Resin"
+        },
+        {
+          "parentAId": "adventurepack_gear:plant_life",
+          "parentAName": "Life Essence Herb",
+          "parentBId": "alternative_harvesting:jungle_nectar",
+          "parentBName": "Jungle Nectar"
+        },
+        {
+          "parentAId": "alternative_harvesting:meadow_fibers",
+          "parentAName": "Meadow Fibers",
+          "parentBId": "alternative_harvesting:vibrant_pollen",
+          "parentBName": "Vibrant Pollen"
+        },
+        {
+          "parentAId": "alternative_harvesting:sundrop_orchid",
+          "parentAName": "Sun-Drop Orchid",
+          "parentBId": "alternative_harvesting:jungle_nectar",
+          "parentBName": "Jungle Nectar"
+        }
+      ]
+    },
+    {
+      "id": "stormleaf_frond",
+      "itemId": "adventurepack_professions:stormleaf_frond",
+      "displayName": "Stormleaf Frond",
+      "baseCount": 1,
+      "hybridChance": 0.7,
+      "accentColor": "#FFE866",
+      "pairings": [
+        {
+          "parentAId": "alternative_harvesting:pine_resins",
+          "parentAName": "Pine Resin",
+          "parentBId": "alternative_harvesting:algae_spores",
+          "parentBName": "Algae Spores"
+        },
+        {
+          "parentAId": "alternative_harvesting:algae_spores",
+          "parentAName": "Algae Spores",
+          "parentBId": "alternative_harvesting:vibrant_pollen",
+          "parentBName": "Vibrant Pollen"
+        },
+        {
+          "parentAId": "alternative_harvesting:pine_resins",
+          "parentAName": "Pine Resin",
+          "parentBId": "alternative_harvesting:desert_mirage_petal",
+          "parentBName": "Desert Mirage Petal"
+        },
+        {
+          "parentAId": "alternative_harvesting:meadow_fibers",
+          "parentAName": "Meadow Fibers",
+          "parentBId": "alternative_harvesting:algae_spores",
+          "parentBName": "Algae Spores"
+        },
+        {
+          "parentAId": "alternative_harvesting:wild_seeds",
+          "parentAName": "Wild Herbal Seeds",
+          "parentBId": "alternative_harvesting:pine_resins",
+          "parentBName": "Pine Resin"
+        },
+        {
+          "parentAId": "adventurepack_gear:plant_plant3",
+          "parentAName": "Mystic Herbal Bloom",
+          "parentBId": "alternative_harvesting:algae_spores",
+          "parentBName": "Algae Spores"
+        }
+      ]
+    },
+    {
+      "id": "astral_nightshade",
+      "itemId": "adventurepack_professions:astral_nightshade",
+      "displayName": "Astral Nightshade",
+      "baseCount": 1,
+      "hybridChance": 0.6,
+      "accentColor": "#D98BFF",
+      "pairings": [
+        {
+          "parentAId": "adventurepack_professions:voidblossom_bulb",
+          "parentAName": "Voidblossom Bulb",
+          "parentBId": "adventurepack_professions:sunfrost_lotus",
+          "parentBName": "Sunfrost Lotus"
+        },
+        {
+          "parentAId": "adventurepack_professions:bloodthorn_briar",
+          "parentAName": "Bloodthorn Briar",
+          "parentBId": "adventurepack_professions:stormleaf_frond",
+          "parentBName": "Stormleaf Frond"
+        },
+        {
+          "parentAId": "adventurepack_professions:gilded_ambrosia",
+          "parentAName": "Gilded Ambrosia",
+          "parentBId": "adventurepack_professions:voidblossom_bulb",
+          "parentBName": "Voidblossom Bulb"
+        },
+        {
+          "parentAId": "adventurepack_professions:sunfrost_lotus",
+          "parentAName": "Sunfrost Lotus",
+          "parentBId": "adventurepack_professions:stormleaf_frond",
+          "parentBName": "Stormleaf Frond"
+        },
+        {
+          "parentAId": "adventurepack_gear:plant_plant5",
+          "parentAName": "Celestial Herbal Bloom",
+          "parentBId": "alternative_harvesting:witchs_bloom",
+          "parentBName": "Witch's Bloom"
+        },
+        {
+          "parentAId": "adventurepack_gear:seed_plant5",
+          "parentAName": "Celestial Flora Seed (T5)",
+          "parentBId": "alternative_harvesting:mana_vine",
+          "parentBName": "Mana Vine"
+        },
+        {
+          "parentAId": "adventurepack_gear:plant_plant4",
+          "parentAName": "Primal Herbal Bloom",
+          "parentBId": "alternative_harvesting:everfrost_bloom",
+          "parentBName": "Everfrost Bloom"
+        },
+        {
+          "parentAId": "alternative_harvesting:sylvan_dew",
+          "parentAName": "Sylvan Dew",
+          "parentBId": "alternative_harvesting:witchs_bloom",
+          "parentBName": "Witch's Bloom"
+        }
+      ]
+    }
+  ]
+}

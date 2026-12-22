@@ -1,0 +1,156 @@
+---
+title: Discoverable Blueprints
+description: Complete searchable database of all 60 Discoverable Blueprints in AdventurePack v2.0.2 — 6 Scroll Kinds, 14 Discovery Sources, Lootr-native drop rates, and full ingredient & XP tables.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import profData from '../../../data/professions.json';
+
+export const profNameMap = Object.fromEntries(
+  profData.professions.map((p) => [p.id, p.name])
+);
+
+export const romanBrackets = {
+  1: 'Bracket I',
+  2: 'Bracket II',
+  3: 'Bracket III',
+  4: 'Bracket IV',
+  5: 'Bracket V',
+};
+
+export const formatEnum = (raw) =>
+  String(raw || '')
+    .split('_')
+    .map((w) => (w ? w[0] + w.slice(1).toLowerCase() : ''))
+    .join(' ');
+
+export const blueprintRows = profData.blueprints.map((bp) => ({
+  id: bp.id,
+  displayName: bp.displayName,
+  professionName: profNameMap[bp.professionId] || bp.professionId,
+  bracketLabel: romanBrackets[bp.bracketTier] || `Bracket ${bp.bracketTier}`,
+  requiredLevel: bp.requiredLevel,
+  rarityTier: bp.rarityTier,
+  scrollKindLabel: formatEnum(bp.scrollKind),
+  stationName: bp.stationName,
+  sourceLabels: (bp.sources || []).map(formatEnum),
+  sourceHint: bp.sourceHint,
+  inputItemNames: bp.inputItemNames || [],
+  outputSummary: `${bp.outputCount}× ${bp.outputItemName} (${bp.outputItemId})`,
+  xpReward: bp.xpReward,
+}));
+
+<BannerHeader
+  banner="images/banner_05_professions_crafting.png"
+  title="Discoverable Blueprints"
+  subtitle="60 Rare Artisan Scrolls Found Across Dungeons, Crates, Minigames & Guild Contracts"
+  stats={[
+    { label: 'Blueprints', value: '60' },
+    { label: 'Scroll Kinds', value: '6' },
+    { label: 'Discovery Sources', value: '14' },
+    { label: 'Brackets', value: 'I – V' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Biome Dungeons" value="8% / 18% / 30%" tone="gold" />
+  <StatPill label="Mega-Dungeons" value="10% – 24%" tone="crimson" />
+  <StatPill label="Fishing Crates" value="12% – 20%" tone="frost" />
+  <StatPill label="Wyrd Secret Cache" value="16%" tone="amethyst" />
+</div>
+
+Beyond baseline profession unlocks, **60 Discoverable Blueprints** are hidden across the world as physical collectible scrolls. Right-clicking a Blueprint Scroll permanently binds the recipe to your character's Artisan Codex, allowing you to craft specialized whetstones, alchemical tinctures, gourmet feasts, runic sigils, and Mythic endgame supplies at your [Workshop Resonance](/Adventure-Pack/professions/overview-and-supply-web/) stations.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/21_discoverable_blueprints.webp',
+      caption: 'Discoverable Blueprints archive showing unlocked artisan scrolls, brackets, and sources',
+    },
+    {
+      src: 'images/screenshots/19_professions_artisan_codex.webp',
+      caption: 'Artisan Codex progress view tracking profession mastery and recipe unlocks',
+    },
+  ]}
+/>
+
+## The 6 Scroll Kinds & 14 Discovery Sources
+
+Every blueprint drops as one of **6 thematic Scroll Kinds**:
+- **Forging Schematic** (`FORGING_SCHEMATIC`)
+- **Alchemical Formula** (`ALCHEMICAL_FORMULA`)
+- **Culinary Recipe Scroll** (`CULINARY_RECIPE_SCROLL`)
+- **Runic Grimoire Page** (`RUNIC_GRIMOIRE_PAGE`)
+- **Tannery Pattern** (`TANNERY_PATTERN`)
+- **Mythic Artisan Codex** (`MYTHIC_ARTISAN_CODEX`)
+
+Scrolls are distributed across **14 Discovery Sources** — **Biome Dungeon**, **Mega-Dungeon**, **Trial**, **Fracture Map**, **World Boss**, **Structure Chest**, **Reward Chest**, **Contract**, **Merchant**, **Mining**, **Herbalism**, **Fishing**, **Skinning**, and **Salvaging**.
+
+### Lootr-Native Drop Rates
+
+Because AdventurePack's dungeon and structure loot tables are **Lootr-native**, every player in a party receives their own independent blueprint roll when opening chests:
+
+| Content Source | Blueprint Drop Rate | Notes |
+| :--- | :---: | :--- |
+| **Enclosed Biome Dungeons** | **8% / 18% / 30%** | Wing chests (8%), Locked Wing vaults (18%), Colossal Boss Treasury (30%) |
+| **Mega-Dungeons** | **10% – 24%** | Scales upward from outer wing coffers to inner boss chests |
+| **Fishing Crates** | **12% – 20%** | Rolled across the 7 [Dimensional Fishing Crates](/Adventure-Pack/professions/minigames/) |
+| **Wyrd Secret Caches** | **16%** | Hidden caches tucked across [The Wyrd](/Adventure-Pack/realms/the-wyrd/)'s 15 biomes |
+| **Vanilla & World Structures** | **7% – 14%** | Villages, fortresses, temples, shipwrecks, and bastion chests |
+| **Trial Gauntlet (First Clear)** | **100% Guaranteed** | Every first clear of the [20 Jumping Puzzle Trials](/Adventure-Pack/dungeons/jumping-puzzles/) awards a Trial Blueprint Scroll |
+| **Karsheim Guild Academy & Merchants** | **Deterministic** | Awarded directly by [Quest Codex](/Adventure-Pack/quests/codex/) chains (including the Royal Bridle saga) and sold by Karsheim artisan merchants |
+
+<Aside type="tip" title="Filter by Discovery Source to Target-Farm Scrolls">
+  Use the **Discovery Source** dropdown below to see every blueprint obtainable from `Fishing`, `Trial`, `Biome Dungeon`, or `Merchant` — then click any row to view its exact station, required materials, output yield, and XP reward!
+</Aside>
+
+## Complete Discoverable Blueprints Codex (60 Blueprints)
+
+<CodexDatabase
+  id="discoverable-blueprints-db"
+  items={blueprintRows}
+  pageSize={30}
+  placeholder="Search blueprint name, output item, ingredient, or source hint..."
+  columns={[
+    { key: 'displayName', label: 'Blueprint', type: 'text' },
+    { key: 'professionName', label: 'Profession', type: 'badge' },
+    { key: 'bracketLabel', label: 'Bracket', type: 'code' },
+    { key: 'requiredLevel', label: 'Req. Lv', type: 'number' },
+    { key: 'rarityTier', label: 'Rarity', type: 'badge' },
+    { key: 'scrollKindLabel', label: 'Scroll Kind', type: 'text' },
+    { key: 'stationName', label: 'Station', type: 'text' },
+    { key: 'xpReward', label: 'Craft XP', type: 'number' },
+  ]}
+  filters={[
+    { key: 'professionName', label: 'Profession' },
+    { key: 'bracketLabel', label: 'Bracket', options: ['Bracket I', 'Bracket II', 'Bracket III', 'Bracket IV', 'Bracket V'] },
+    { key: 'rarityTier', label: 'Rarity', options: ['UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC'] },
+    { key: 'scrollKindLabel', label: 'Scroll Kind' },
+    { key: 'stationName', label: 'Station' },
+    { key: 'sourceLabels', label: 'Discovery Source' },
+  ]}
+  searchKeys={[
+    'displayName',
+    'professionName',
+    'bracketLabel',
+    'rarityTier',
+    'scrollKindLabel',
+    'stationName',
+    'sourceLabels',
+    'sourceHint',
+    'inputItemNames',
+    'outputSummary',
+  ]}
+  detailKeys={[
+    { key: 'sourceHint', label: 'Where to Find' },
+    { key: 'sourceLabels', label: 'Eligible Discovery Sources' },
+    { key: 'outputSummary', label: 'Crafted Output' },
+    { key: 'inputItemNames', label: 'Required Materials' },
+    { key: 'stationName', label: 'Crafting Station' },
+  ]}
+/>

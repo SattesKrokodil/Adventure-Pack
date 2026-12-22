@@ -1,0 +1,976 @@
+---
+export interface ColumnDef {
+  key: string;
+  label: string;
+  type?: 'text' | 'icon' | 'badge' | 'code' | 'list' | 'number';
+  width?: string;
+}
+
+export interface FilterDef {
+  key: string;
+  label: string;
+  options?: string[];
+}
+
+export interface DetailKeyDef {
+  key: string;
+  label: string;
+}
+
+export interface Props {
+  id: string;
+  items: Record<string, any>[];
+  columns: ColumnDef[];
+  filters?: FilterDef[];
+  searchKeys?: string[];
+  detailKeys?: DetailKeyDef[];
+  pageSize?: number;
+  placeholder?: string;
+}
+
+const {
+  id,
+  items = [],
+  columns = [],
+  filters = [],
+  searchKeys,
+  detailKeys = [],
+  pageSize = 50,
+  placeholder = 'Search codex entries...',
+} = Astro.props;
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+
+const resolveAsset = (path: unknown): string => {
+  if (typeof path !== 'string' || !path.trim()) return '';
+  if (/^(https?:|data:|\/\/)/i.test(path)) return path;
+  const cleaned = path.trim().replace(/^\/+/, '');
+  const baseNoLead = base.replace(/^\/+/, '');
+  if (baseNoLead && cleaned.startsWith(baseNoLead)) {
+    return '/' + cleaned;
+  }
+  return base + cleaned;
+};
+
+const getField = (obj: Record<string, any>, key: string): any => {
+  if (!obj || !key) return undefined;
+  if (key in obj) return obj[key];
+  return key.split('.').reduce((acc: any, part) => (acc != null ? acc[part] : undefined), obj);
+};
+
+const normalizeBadge = (val: unknown): string =>
+  String(val ?? '')
+    .trim()
+    .toLowerCase();
+
+const formatNumberCell = (raw: unknown): string => {
+  if (raw === null || raw === undefined || raw === '') return '—';
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    return raw.toLocaleString('en-US');
+  }
+  const str = String(raw).trim();
+  if (!str) return '—';
+  if (/^-?\d+(?:\.\d+)?$/.test(str)) {
+    const num = Number(str);
+    if (Number.isFinite(num)) return num.toLocaleString('en-US');
+  }
+  return str;
+};
+
+const resolvedFilters = filters.map((f) => {
+  if (f.options && f.options.length > 0) {
+    return { key: f.key, label: f.label, options: f.options };
+  }
+  const distinct = new Set<string>();
+  for (const item of items) {
+    const val = getField(item, f.key);
+    if (Array.isArray(val)) {
+      for (const entry of val) {
+        if (entry !== null && entry !== undefined && String(entry).trim() !== '') {
+          distinct.add(String(entry).trim());
+        }
+      }
+    } else if (val !== null && val !== undefined && String(val).trim() !== '') {
+      distinct.add(String(val).trim());
+    }
+  }
+  const sorted = Array.from(distinct).sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+  );
+  return { key: f.key, label: f.label, options: sorted };
+});
+
+const effectiveSearchKeys =
+  searchKeys && searchKeys.length > 0
+    ? searchKeys
+    : Array.from(
+        new Set([
+          ...columns.filter((c) => c.type !== 'icon').map((c) => c.key),
+          ...detailKeys.map((d) => d.key),
+        ])
+      );
+
+const hasDetails = detailKeys.length > 0;
+const initialSlice = items.slice(0, pageSize);
+
+// Compact Pagefind index string for entries beyond page 1 (zero heavy DOM nodes)
+const primaryKey =
+  columns.find((c) => c.type !== 'icon')?.key || effectiveSearchKeys[0] || 'name';
+const overflowIndexText =
+  items.length > pageSize
+    ? items
+        .slice(pageSize)
+        .map((item) => {
+          const val = getField(item, primaryKey);
+          return val != null ? String(val) : '';
+        })
+        .filter(Boolean)
+        .join(' · ')
+    : '';
+
+const payload = {
+  id,
+  baseUrl: base,
+  columns,
+  filters: resolvedFilters,
+  searchKeys: effectiveSearchKeys,
+  detailKeys,
+  pageSize,
+  items,
+};
+const safePayloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<section
+  class="ap-codex-db not-content"
+  id={`codex-db-${id}`}
+  data-codex-db={id}
+  aria-label={`Codex database ${id}`}
+>
+  <div class="ap-codex-toolbar">
+    <div class="ap-codex-search-wrap">
+      <input
+        type="search"
+        class="ap-codex-search"
+        data-codex-search
+        placeholder={placeholder}
+        aria-label={placeholder}
+        autocomplete="off"
+      />
+    </div>
+
+    {resolvedFilters.map((f) => (
+      <select
+        class="ap-codex-filter"
+        data-codex-filter={f.key}
+        aria-label={`Filter by ${f.label}`}
+      >
+        <option value="">All {f.label}</option>
+        {f.options.map((opt) => (
+          <option value={opt}>{opt}</option>
+        ))}
+      </select>
+    ))}
+
+    <button type="button" class="ap-codex-reset" data-codex-reset>
+      Reset
+    </button>
+  </div>
+
+  <div class="ap-codex-meta">
+    <span class="ap-codex-count" data-codex-count>
+      Showing {initialSlice.length.toLocaleString('en-US')} of {items.length.toLocaleString('en-US')}
+    </span>
+    {hasDetails && <span>Click any row to expand full details</span>}
+  </div>
+
+  <div class="ap-codex-table-wrap">
+    <table class="ap-codex-table">
+      <thead>
+        <tr>
+          {hasDetails && <th class="ap-codex-cell-toggle" aria-label="Expand"></th>}
+          {columns.map((col) => (
+            <th style={col.width ? `width: ${col.width};` : undefined}>
+              {col.type === 'icon' || col.type === 'list' ? (
+                col.label
+              ) : (
+                <button
+                  type="button"
+                  class="ap-codex-th-sort"
+                  data-codex-sort={col.key}
+                  data-codex-sort-type={col.type || 'text'}
+                >
+                  <span>{col.label}</span>
+                  <span class="ap-codex-sort-arrow" aria-hidden="true">⇅</span>
+                </button>
+              )}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody data-codex-tbody>
+        {initialSlice.length === 0 ? (
+          <tr>
+            <td colspan={columns.length + (hasDetails ? 1 : 0)} class="ap-codex-empty">
+              No codex entries available.
+            </td>
+          </tr>
+        ) : (
+          initialSlice.map((item, rowIdx) => (
+            <tr
+              class={`ap-codex-row${hasDetails ? ' ap-codex-row--expandable' : ''}`}
+              data-codex-row={String(rowIdx)}
+            >
+              {hasDetails && (
+                <td class="ap-codex-cell-toggle">
+                  <button
+                    type="button"
+                    class="ap-codex-toggle-btn"
+                    aria-expanded="false"
+                    aria-label="Toggle row details"
+                  >
+                    <svg
+                      class="ap-codex-chevron"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4.25 2.25L8 6L4.25 9.75"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </td>
+              )}
+              {columns.map((col) => {
+                const raw = getField(item, col.key);
+                if (col.type === 'icon') {
+                  const src = resolveAsset(raw);
+                  return (
+                    <td class="ap-codex-cell-icon">
+                      <span class="ap-icon-frame">
+                        {src ? (
+                          <img
+                            src={src}
+                            alt=""
+                            class="ap-pixel-icon"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          <span class="ap-icon-fallback" aria-hidden="true">✦</span>
+                        )}
+                      </span>
+                    </td>
+                  );
+                }
+                if (col.type === 'badge') {
+                  const vals = Array.isArray(raw)
+                    ? raw.filter((v) => v != null && String(v).trim() !== '')
+                    : raw != null && String(raw).trim() !== ''
+                      ? [raw]
+                      : [];
+                  return (
+                    <td class="ap-codex-cell-badge">
+                      <div class="ap-codex-badge-group">
+                        {vals.length > 0 ? (
+                          vals.map((v) => (
+                            <span class="ap-badge" data-badge={normalizeBadge(v)}>
+                              {String(v)}
+                            </span>
+                          ))
+                        ) : (
+                          <span>—</span>
+                        )}
+                      </div>
+                    </td>
+                  );
+                }
+                if (col.type === 'code') {
+                  return (
+                    <td>
+                      {raw != null && String(raw).trim() !== '' ? (
+                        <code class="ap-codex-code">{String(raw)}</code>
+                      ) : (
+                        <span>—</span>
+                      )}
+                    </td>
+                  );
+                }
+                if (col.type === 'list') {
+                  const arr = Array.isArray(raw)
+                    ? raw
+                    : raw != null && String(raw).trim() !== ''
+                      ? [raw]
+                      : [];
+                  return (
+                    <td>
+                      {arr.length > 0 ? (
+                        <div class="ap-codex-list">
+                          {arr.map((entry) => (
+                            <span class="ap-codex-chip">{String(entry)}</span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span>—</span>
+                      )}
+                    </td>
+                  );
+                }
+                if (col.type === 'number') {
+                  return (
+                    <td class="ap-codex-cell-num">
+                      {formatNumberCell(raw)}
+                    </td>
+                  );
+                }
+                return (
+                  <td class="ap-codex-cell-text">
+                    {raw != null && String(raw).trim() !== '' ? String(raw) : '—'}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        )}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ap-codex-pagination" data-codex-pagination hidden={items.length <= pageSize}>
+    <span data-codex-page-info>
+      Page 1 of {Math.max(1, Math.ceil(items.length / pageSize))}
+    </span>
+    <div class="ap-codex-page-btns" data-codex-page-btns></div>
+  </div>
+
+  {overflowIndexText && (
+    <p class="ap-sr-only" aria-hidden="true">
+      {overflowIndexText}
+    </p>
+  )}
+
+  <script type="application/json" data-codex-payload set:html={safePayloadJson} />
+</section>
+
+<script>
+  interface ColDef {
+    key: string;
+    label: string;
+    type?: 'text' | 'icon' | 'badge' | 'code' | 'list' | 'number';
+    width?: string;
+  }
+  interface DetailDef {
+    key: string;
+    label: string;
+  }
+  interface CodexPayload {
+    id: string;
+    baseUrl: string;
+    columns: ColDef[];
+    filters: { key: string; label: string; options: string[] }[];
+    searchKeys: string[];
+    detailKeys: DetailDef[];
+    pageSize: number;
+    items: Record<string, any>[];
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function getField(obj: Record<string, any>, key: string): any {
+    if (!obj || !key) return undefined;
+    if (key in obj) return obj[key];
+    return key.split('.').reduce((acc: any, part) => (acc != null ? acc[part] : undefined), obj);
+  }
+
+  function resolveAsset(baseUrl: string, path: unknown): string {
+    if (typeof path !== 'string' || !path.trim()) return '';
+    if (/^(https?:|data:|\/\/)/i.test(path)) return path;
+    const cleaned = path.trim().replace(/^\/+/, '');
+    const baseNoLead = baseUrl.replace(/^\/+/, '');
+    if (baseNoLead && cleaned.startsWith(baseNoLead)) {
+      return '/' + cleaned;
+    }
+    return baseUrl + cleaned;
+  }
+
+  function formatNumberCell(raw: unknown): string {
+    if (raw === null || raw === undefined || raw === '') return '—';
+    if (typeof raw === 'number' && Number.isFinite(raw)) {
+      return raw.toLocaleString('en-US');
+    }
+    const str = String(raw).trim();
+    if (!str) return '—';
+    if (/^-?\d+(?:\.\d+)?$/.test(str)) {
+      const num = Number(str);
+      if (Number.isFinite(num)) return num.toLocaleString('en-US');
+    }
+    return str;
+  }
+
+  function parseNumericForSort(raw: unknown): number {
+    if (typeof raw === 'number') return raw;
+    if (typeof raw === 'string') {
+      const cleaned = raw.replace(/,/g, '').trim();
+      if (/^-?\d+(?:\.\d+)?$/.test(cleaned)) return Number(cleaned);
+    }
+    return Number.NaN;
+  }
+
+  function createChevronSvg(): SVGSVGElement {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'ap-codex-chevron');
+    svg.setAttribute('width', '12');
+    svg.setAttribute('height', '12');
+    svg.setAttribute('viewBox', '0 0 12 12');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('d', 'M4.25 2.25L8 6L4.25 9.75');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.75');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.append(path);
+    return svg;
+  }
+
+  function flattenText(val: unknown): string {
+    if (val === null || val === undefined) return '';
+    if (Array.isArray(val)) return val.map(flattenText).join(' ');
+    if (typeof val === 'object') return Object.values(val as Record<string, unknown>).map(flattenText).join(' ');
+    return String(val);
+  }
+
+  function mountCodexDatabase(root: HTMLElement) {
+    if (root.dataset.codexBound === '1') return;
+    root.dataset.codexBound = '1';
+
+    const payloadEl = root.querySelector<HTMLScriptElement>('[data-codex-payload]');
+    const searchInput = root.querySelector<HTMLInputElement>('[data-codex-search]');
+    const filterSelects = Array.from(root.querySelectorAll<HTMLSelectElement>('[data-codex-filter]'));
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-codex-reset]');
+    const countEl = root.querySelector<HTMLElement>('[data-codex-count]');
+    const tbody = root.querySelector<HTMLTableSectionElement>('[data-codex-tbody]');
+    const paginationEl = root.querySelector<HTMLElement>('[data-codex-pagination]');
+    const pageInfoEl = root.querySelector<HTMLElement>('[data-codex-page-info]');
+    const pageBtnsEl = root.querySelector<HTMLElement>('[data-codex-page-btns]');
+    const sortButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-codex-sort]'));
+
+    if (!payloadEl || !tbody) return;
+
+    let data: CodexPayload;
+    try {
+      data = JSON.parse(payloadEl.textContent || '{}');
+    } catch {
+      return;
+    }
+
+    const items = Array.isArray(data.items) ? data.items : [];
+    const columns = data.columns || [];
+    const detailKeys = data.detailKeys || [];
+    const hasDetails = detailKeys.length > 0;
+    const pageSize = Math.max(1, data.pageSize || 50);
+    const totalColspan = columns.length + (hasDetails ? 1 : 0);
+
+    // Precompute lowercase search blobs for instant filtering even on 1000+ rows
+    const indexed = items.map((item, idx) => ({
+      idx,
+      item,
+      searchBlob: (data.searchKeys || [])
+        .map((k) => flattenText(getField(item, k)))
+        .join(' ')
+        .toLowerCase(),
+    }));
+
+    let query = '';
+    const activeFilters = new Map<string, string>();
+    let sortKey = '';
+    let sortType = 'text';
+    let sortDir: 1 | -1 = 1;
+    let currentPage = 1;
+    const openRows = new Set<number>();
+
+    const buildFallbackIcon = (): HTMLSpanElement => {
+      const span = document.createElement('span');
+      span.className = 'ap-icon-fallback';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = '✦';
+      return span;
+    };
+
+    const renderDetailValue = (val: any, container: HTMLElement) => {
+      if (Array.isArray(val)) {
+        const isLoreObjects =
+          val.length > 0 &&
+          val.every(
+            (entry) =>
+              entry &&
+              typeof entry === 'object' &&
+              ('text' in entry || 'content' in entry || 'body' in entry || 'lines' in entry)
+          );
+        const isLongLorePages =
+          val.length >= 2 &&
+          val.every((entry) => typeof entry === 'string' && (entry.length > 110 || entry.includes('\n')));
+
+        if (isLoreObjects || isLongLorePages) {
+          const grid = document.createElement('div');
+          grid.className = 'ap-codex-lore-pages';
+          val.forEach((entry, i) => {
+            const card = document.createElement('div');
+            card.className = 'ap-codex-lore-page';
+            const title = document.createElement('div');
+            title.className = 'ap-codex-lore-page-title';
+            const body = document.createElement('div');
+            body.className = 'ap-codex-lore-page-body';
+
+            if (typeof entry === 'string') {
+              title.textContent = `Page ${i + 1}`;
+              body.textContent = entry;
+            } else {
+              title.textContent =
+                entry.title || (entry.page != null ? `Page ${entry.page}` : `Page ${i + 1}`);
+              const rawText = entry.text ?? entry.content ?? entry.body ?? entry.lines ?? '';
+              body.textContent = Array.isArray(rawText) ? rawText.join('\n') : String(rawText);
+            }
+            card.append(title, body);
+            grid.append(card);
+          });
+          container.append(grid);
+          return;
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'ap-codex-detail-list';
+        val.forEach((entry) => {
+          const li = document.createElement('li');
+          if (entry && typeof entry === 'object') {
+            li.textContent = Object.entries(entry)
+              .filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '')
+              .map(([k, v]) => `${k}: ${flattenText(v)}`)
+              .join(' | ');
+          } else {
+            li.textContent = String(entry);
+          }
+          ul.append(li);
+        });
+        container.append(ul);
+        return;
+      }
+
+      if (val && typeof val === 'object') {
+        const ul = document.createElement('ul');
+        ul.className = 'ap-codex-detail-list';
+        Object.entries(val).forEach(([k, v]) => {
+          if (v === null || v === undefined || String(v).trim() === '') return;
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = `${k}: `;
+          li.append(strong, document.createTextNode(flattenText(v)));
+          ul.append(li);
+        });
+        container.append(ul);
+        return;
+      }
+
+      const p = document.createElement('p');
+      p.className = 'ap-codex-detail-text';
+      p.textContent = String(val);
+      container.append(p);
+    };
+
+    const buildDetailRow = (item: Record<string, any>): HTMLTableRowElement => {
+      const tr = document.createElement('tr');
+      tr.className = 'ap-codex-detail-row';
+      const td = document.createElement('td');
+      td.colSpan = totalColspan;
+
+      const stickyInner = document.createElement('div');
+      stickyInner.className = 'ap-codex-detail-inner';
+
+      const panel = document.createElement('div');
+      panel.className = 'ap-codex-detail-panel';
+
+      let renderedAny = false;
+      for (const dk of detailKeys) {
+        const val = getField(item, dk.key);
+        const isEmpty =
+          val === null ||
+          val === undefined ||
+          (typeof val === 'string' && val.trim() === '') ||
+          (Array.isArray(val) && val.length === 0) ||
+          (typeof val === 'object' && !Array.isArray(val) && Object.keys(val).length === 0);
+        if (isEmpty) continue;
+
+        renderedAny = true;
+        const entry = document.createElement('div');
+        entry.className = 'ap-codex-detail-entry';
+
+        const label = document.createElement('div');
+        label.className = 'ap-codex-detail-label';
+        label.textContent = dk.label;
+
+        entry.append(label);
+        renderDetailValue(val, entry);
+        panel.append(entry);
+      }
+
+      if (!renderedAny) {
+        const empty = document.createElement('p');
+        empty.className = 'ap-codex-detail-text';
+        empty.textContent = 'No additional details recorded for this entry.';
+        panel.append(empty);
+      }
+
+      stickyInner.append(panel);
+      td.append(stickyInner);
+      tr.append(td);
+      return tr;
+    };
+
+    const buildCell = (item: Record<string, any>, col: ColDef): HTMLTableCellElement => {
+      const td = document.createElement('td');
+      const raw = getField(item, col.key);
+
+      if (col.type === 'icon') {
+        td.className = 'ap-codex-cell-icon';
+        const frame = document.createElement('span');
+        frame.className = 'ap-icon-frame';
+        const src = resolveAsset(data.baseUrl, raw);
+        if (src) {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          img.className = 'ap-pixel-icon';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', () => {
+            frame.replaceChildren(buildFallbackIcon());
+          });
+          frame.append(img);
+        } else {
+          frame.append(buildFallbackIcon());
+        }
+        td.append(frame);
+        return td;
+      }
+
+      if (col.type === 'badge') {
+        td.className = 'ap-codex-cell-badge';
+        const vals = Array.isArray(raw)
+          ? raw.filter((v) => v != null && String(v).trim() !== '')
+          : raw != null && String(raw).trim() !== ''
+            ? [raw]
+            : [];
+        const wrap = document.createElement('div');
+        wrap.className = 'ap-codex-badge-group';
+        if (vals.length === 0) {
+          wrap.textContent = '—';
+        } else {
+          for (const v of vals) {
+            const span = document.createElement('span');
+            span.className = 'ap-badge';
+            span.dataset.badge = String(v).trim().toLowerCase();
+            span.textContent = String(v);
+            wrap.append(span);
+          }
+        }
+        td.append(wrap);
+        return td;
+      }
+
+      if (col.type === 'code') {
+        if (raw != null && String(raw).trim() !== '') {
+          const code = document.createElement('code');
+          code.className = 'ap-codex-code';
+          code.textContent = String(raw);
+          td.append(code);
+        } else {
+          td.textContent = '—';
+        }
+        return td;
+      }
+
+      if (col.type === 'list') {
+        const arr = Array.isArray(raw)
+          ? raw
+          : raw != null && String(raw).trim() !== ''
+            ? [raw]
+            : [];
+        if (arr.length > 0) {
+          const wrap = document.createElement('div');
+          wrap.className = 'ap-codex-list';
+          for (const entry of arr) {
+            const chip = document.createElement('span');
+            chip.className = 'ap-codex-chip';
+            chip.textContent = String(entry);
+            wrap.append(chip);
+          }
+          td.append(wrap);
+        } else {
+          td.textContent = '—';
+        }
+        return td;
+      }
+
+      if (col.type === 'number') {
+        td.className = 'ap-codex-cell-num';
+        td.textContent = formatNumberCell(raw);
+        return td;
+      }
+
+      td.className = 'ap-codex-cell-text';
+      td.textContent = raw != null && String(raw).trim() !== '' ? String(raw) : '—';
+      return td;
+    };
+
+    const getFiltered = () => {
+      const q = query.trim().toLowerCase();
+      let list = indexed.filter((entry) => {
+        if (q && !entry.searchBlob.includes(q)) return false;
+        for (const [fKey, fVal] of activeFilters.entries()) {
+          if (!fVal) continue;
+          const actual = getField(entry.item, fKey);
+          if (Array.isArray(actual)) {
+            if (!actual.some((v) => String(v).trim() === fVal)) return false;
+          } else {
+            if (String(actual ?? '').trim() !== fVal) return false;
+          }
+        }
+        return true;
+      });
+
+      if (sortKey) {
+        list = [...list].sort((a, b) => {
+          const av = getField(a.item, sortKey);
+          const bv = getField(b.item, sortKey);
+          if (sortType === 'number') {
+            const an = parseNumericForSort(av);
+            const bn = parseNumericForSort(bv);
+            if (!Number.isNaN(an) && !Number.isNaN(bn)) return (an - bn) * sortDir;
+          }
+          return (
+            String(av ?? '').localeCompare(String(bv ?? ''), undefined, {
+              numeric: true,
+              sensitivity: 'base',
+            }) * sortDir
+          );
+        });
+      }
+
+      return list;
+    };
+
+    const renderPagination = (totalFiltered: number, totalPages: number) => {
+      if (!paginationEl || !pageInfoEl || !pageBtnsEl) return;
+      if (totalFiltered <= pageSize) {
+        paginationEl.hidden = true;
+        return;
+      }
+      paginationEl.hidden = false;
+      pageInfoEl.textContent = `Page ${currentPage} of ${totalPages}`;
+      pageBtnsEl.replaceChildren();
+
+      const makeBtn = (label: string, targetPage: number, disabled = false, active = false) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ap-codex-page-btn${active ? ' is-active' : ''}`;
+        btn.textContent = label;
+        btn.disabled = disabled;
+        btn.addEventListener('click', () => {
+          currentPage = targetPage;
+          openRows.clear();
+          render();
+          root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        return btn;
+      };
+
+      pageBtnsEl.append(makeBtn('← Prev', currentPage - 1, currentPage <= 1));
+
+      const windowStart = Math.max(1, currentPage - 2);
+      const windowEnd = Math.min(totalPages, currentPage + 2);
+      if (windowStart > 1) {
+        pageBtnsEl.append(makeBtn('1', 1));
+        if (windowStart > 2) {
+          const dots = document.createElement('span');
+          dots.textContent = '…';
+          dots.style.padding = '0 0.25rem';
+          pageBtnsEl.append(dots);
+        }
+      }
+      for (let p = windowStart; p <= windowEnd; p++) {
+        pageBtnsEl.append(makeBtn(String(p), p, false, p === currentPage));
+      }
+      if (windowEnd < totalPages) {
+        if (windowEnd < totalPages - 1) {
+          const dots = document.createElement('span');
+          dots.textContent = '…';
+          dots.style.padding = '0 0.25rem';
+          pageBtnsEl.append(dots);
+        }
+        pageBtnsEl.append(makeBtn(String(totalPages), totalPages));
+      }
+
+      pageBtnsEl.append(makeBtn('Next →', currentPage + 1, currentPage >= totalPages));
+    };
+
+    const render = () => {
+      const filtered = getFiltered();
+      const totalFiltered = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const pageEntries = filtered.slice(startIdx, startIdx + pageSize);
+
+      if (countEl) {
+        const totalStr = items.length.toLocaleString('en-US');
+        const filteredStr = totalFiltered.toLocaleString('en-US');
+        const startStr = (startIdx + 1).toLocaleString('en-US');
+        const endStr = (startIdx + pageEntries.length).toLocaleString('en-US');
+        if (totalFiltered === items.length) {
+          countEl.textContent =
+            totalFiltered > pageSize
+              ? `Showing ${startStr}–${endStr} of ${totalStr}`
+              : `Showing ${pageEntries.length.toLocaleString('en-US')} of ${totalStr}`;
+        } else {
+          countEl.textContent =
+            totalFiltered > pageSize
+              ? `Showing ${startStr}–${endStr} of ${filteredStr} matching (${totalStr} total)`
+              : `Showing ${filteredStr} of ${totalStr}`;
+        }
+      }
+
+      const frag = document.createDocumentFragment();
+      if (pageEntries.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = totalColspan;
+        td.className = 'ap-codex-empty';
+        td.textContent = 'No entries match your current search or filter criteria.';
+        tr.append(td);
+        frag.append(tr);
+      } else {
+        for (const entry of pageEntries) {
+          const isOpen = hasDetails && openRows.has(entry.idx);
+          const tr = document.createElement('tr');
+          tr.className = `ap-codex-row${hasDetails ? ' ap-codex-row--expandable' : ''}${isOpen ? ' is-open' : ''}`;
+
+          if (hasDetails) {
+            const toggleTd = document.createElement('td');
+            toggleTd.className = 'ap-codex-cell-toggle';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ap-codex-toggle-btn';
+            btn.setAttribute('aria-expanded', String(isOpen));
+            btn.setAttribute('aria-label', 'Toggle row details');
+            btn.append(createChevronSvg());
+            toggleTd.append(btn);
+            tr.append(toggleTd);
+
+            tr.addEventListener('click', (ev) => {
+              const target = ev.target as HTMLElement | null;
+              if (target && target.closest('a')) return;
+              if (openRows.has(entry.idx)) {
+                openRows.delete(entry.idx);
+              } else {
+                openRows.add(entry.idx);
+              }
+              render();
+            });
+          }
+
+          for (const col of columns) {
+            tr.append(buildCell(entry.item, col));
+          }
+
+          frag.append(tr);
+          if (isOpen) {
+            frag.append(buildDetailRow(entry.item));
+          }
+        }
+      }
+
+      tbody.replaceChildren(frag);
+      renderPagination(totalFiltered, totalPages);
+    };
+
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value;
+      currentPage = 1;
+      openRows.clear();
+      render();
+    });
+
+    filterSelects.forEach((sel) => {
+      const fKey = sel.dataset.codexFilter || '';
+      sel.addEventListener('change', () => {
+        activeFilters.set(fKey, sel.value);
+        currentPage = 1;
+        openRows.clear();
+        render();
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      query = '';
+      if (searchInput) searchInput.value = '';
+      activeFilters.clear();
+      filterSelects.forEach((sel) => {
+        sel.value = '';
+      });
+      sortKey = '';
+      sortDir = 1;
+      sortButtons.forEach((b) => {
+        const arrow = b.querySelector('.ap-codex-sort-arrow');
+        if (arrow) arrow.textContent = '⇅';
+      });
+      currentPage = 1;
+      openRows.clear();
+      render();
+    });
+
+    sortButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.codexSort || '';
+        const type = btn.dataset.codexSortType || 'text';
+        if (sortKey === key) {
+          sortDir = sortDir === 1 ? -1 : 1;
+        } else {
+          sortKey = key;
+          sortType = type;
+          sortDir = 1;
+        }
+        sortButtons.forEach((other) => {
+          const arrow = other.querySelector('.ap-codex-sort-arrow');
+          if (!arrow) return;
+          if (other.dataset.codexSort === sortKey) {
+            arrow.textContent = sortDir === 1 ? '▲' : '▼';
+          } else {
+            arrow.textContent = '⇅';
+          }
+        });
+        currentPage = 1;
+        render();
+      });
+    });
+
+    // Hydrate initial interactive listeners & pagination cleanly
+    render();
+  }
+
+  function initCodexDatabases() {
+    document.querySelectorAll<HTMLElement>('[data-codex-db]').forEach(mountCodexDatabase);
+  }
+
+  initCodexDatabases();
+  document.addEventListener('astro:page-load', initCodexDatabases);
+</script>

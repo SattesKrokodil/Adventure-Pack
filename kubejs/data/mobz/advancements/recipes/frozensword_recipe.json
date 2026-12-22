@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:recipes/root",
-  "rewards": {
-    "recipes": [
-      "mobz:frozen_sword"
-    ]
-  },
-  "criteria": {}
-}

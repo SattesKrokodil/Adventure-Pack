@@ -1,0 +1,253 @@
+---
+title: Spellforge & Runes
+description: Master the 5 Spellforge tiers, 4 weapon casting stances, all 26 Fox Runes (Ar–Zet), 26 Tier-1 Base Cantrips, and 55 Elemental Reactions & Combos in AdventurePack v2.0.2.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import magicData from '../../../data/magic.json';
+
+export const formatEnum = (v) =>
+  String(v || '')
+    .toLowerCase()
+    .split('_')
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+    .join(' ');
+
+export const runeRows = magicData.runes.map((r) => ({
+  id: r.id,
+  icon: r.icon,
+  letter: r.letter,
+  name: r.name,
+  title: r.title,
+  categoryLabel: formatEnum(r.category),
+  strainTypeLabel: formatEnum(r.strainType),
+  baseStrain: r.baseStrain,
+  powerRating: r.powerRating,
+  dominantElement: r.dominantElement,
+  dominantForm: r.dominantForm,
+  conduitFlowRule: r.conduitFlowRule,
+  adjacencyResonances: r.adjacencyResonances || [],
+  description: r.description,
+}));
+
+export const cantripRows = magicData.baseCantrips.map((c) => ({
+  runeId: c.runeId,
+  icon: c.icon,
+  runeLabel: `${c.runeName} (${c.runeLetter})`,
+  name: c.name,
+  element: formatEnum(c.element),
+  deliveryForm: formatEnum(c.deliveryForm),
+  baseDamage: c.baseDamage,
+  costLabel: `${c.resourceCost} ${formatEnum(c.resourceType)}`,
+  cooldownLabel: `${c.cooldownSeconds}s`,
+  cooldownDetail: `${c.cooldownSeconds}s (${c.cooldownTicks} ticks)`,
+  rangeDetail: c.range > 0 ? `${c.range} blocks` : 'Self / Point-Blank',
+  radiusDetail: c.radius > 0 ? `${c.radius} blocks` : 'Single Target',
+  description: c.description,
+}));
+
+export const comboRows = magicData.elementalCombos.map((c) => ({
+  id: c.id,
+  name: c.name,
+  elementA: formatEnum(c.elementA),
+  elementB: formatEnum(c.elementB),
+  elementsPair: [formatEnum(c.elementA), formatEnum(c.elementB)],
+  mechanic: formatEnum(c.mechanic),
+  bannerText: c.bannerText,
+  description: c.description,
+}));
+
+<div class="ap-stat-row">
+  <StatPill label="Spellforge Tiers" value="5 Tiers (2×2 → 5×5)" tone="gold" />
+  <StatPill label="Casting Stances" value="4 Stances" tone="amethyst" />
+  <StatPill label="Fox Runes" value="26 (Ar–Zet)" tone="frost" />
+  <StatPill label="Base Cantrips" value="26" tone="emerald" />
+  <StatPill label="Elemental Combos" value="55 Reactions" tone="crimson" />
+</div>
+
+AdventurePack's **Spellforge** replaces fixed magic wands with a living rune-grid synthesis system. Arrange **26 Fox Runes (`Ar`–`Zet`)** across expanding Spellforge matrices while balancing **Arcane Strain**, triggering **Adjacency Resonances**, and igniting **55 Elemental Reactions** across every school of magic.
+
+---
+
+## The 5 Spellforge Tiers
+
+Higher-tier Spellforges expand both your **grid dimensions** and your **Max Strain Tolerance**, unlocking multi-rune Ultimate archetypes, Primal Transformations, and high-tier Support Gem infusions.
+
+| Tier | Spellforge Name | Grid Size | Total Slots | Max Strain Tolerance | Primary Unlock Scope |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| **Tier 1** | **Apprentice's Spellforge** | `2 × 2` | `4` | `25` | Tier-1 Base Cantrips & starter Support Gems |
+| **Tier 2** | **Adept's Spellforge** | `3 × 3` | `9` | `50` | Core Combat & Utility synthesized spells (`73` archetypes) |
+| **Tier 3** | **Mage's Spellforge** | `4 × 4` | `16` | `85` | Advanced multi-rune spells & deeper adjacency chains (`11` archetypes) |
+| **Tier 4** | **Archmage's Spellforge** | `5 × 5` | `25` | `130` | Ultimates & Primal Elemental Transformations (`26` archetypes) |
+| **Tier 5** | **Transcendent Primordial God-Forge** | `5 × 5` | `25` | `300` | Maximum strain headroom for overloaded Support Gem & resonance builds |
+
+---
+
+## The 4 Casting Stances
+
+Your active casting implement dynamically switches your **Casting Stance**, changing cast rhythm, mana economy, and spell delivery:
+
+| Stance | Implement | Cast Style | Mechanical Modifiers |
+| :--- | :--- | :--- | :--- |
+| **Staff** | Staff | Charged Heavy Artillery (`0.5s`–`1.5s`) | **`+50%` spell scaling** at full charge, ascending arcane hum, and tactile camera recoil |
+| **Wand** | Wand / Scepter | Agile Quick-Casting (Instant) | **`-30%` cooldown**, instant-cast release, and **zero movement slowdown** |
+| **Tome** | Tome / Grimoire | Continuous Channeling (`12-tick` pulse) | **`-25%` mana cost** and **`+35%` echo double-cast** chance on pulses |
+| **Bare Hand** | Empty Hand / Other | Standard Baseline Casting | Unmodified baseline speed, cost, and power |
+
+<Aside type="tip" title="Pairing Implements for Hybrid Builds">
+  Remember that wielding a **Staff** or **Scythe** in your main hand allows an offhand **Tome** without 2-handed offhand suppression — letting you combine high weapon scaling stars with Tome bonuses! See [Tactical Combat](/Adventure-Pack/combat/tactical-combat/).
+</Aside>
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/13_elemental_spells_vfx.webp',
+      caption: 'Elemental Spells & Combos — layering two opposing or synergistic elements detonates one of 55 named reactions',
+      alt: 'Elemental spell visual effects in combat',
+    },
+    {
+      src: 'images/screenshots/22_spellforge_support_gems.webp',
+      caption: 'Spellforge Synthesis Matrix — arrange Fox Runes, manage strain tolerance, and infuse Support Gems',
+      alt: 'Spellforge matrix and support gem synthesis interface',
+    },
+  ]}
+/>
+
+---
+
+## Runes, Cantrips & Elemental Reactions Codex
+
+Use the tabs below to search all **26 Fox Runes**, all **26 Tier-1 Base Cantrips**, and all **55 Elemental Reactions**. Click any row to expand conduit flow rules, adjacency resonances, delivery geometry, and reaction banners.
+
+<Tabs>
+  <TabItem label="26 Fox Runes (Ar–Zet)">
+    Each Fox Rune carries a letter (`A`–`Z`), a dominant element and form, a strain profile, a **Conduit Flow Rule** governing how it modifies neighboring slots in the Spellforge grid, and specific **Adjacency Resonances** when placed beside partner runes.
+
+    <CodexDatabase
+      id="fox-runes"
+      items={runeRows}
+      pageSize={26}
+      placeholder="Search 26 Fox Runes by name, letter, element, strain, or resonance..."
+      columns={[
+        { key: 'icon', label: '', type: 'icon', width: '48px' },
+        { key: 'letter', label: 'Key', type: 'code', width: '56px' },
+        { key: 'name', label: 'Rune', type: 'text' },
+        { key: 'title', label: 'Aspect', type: 'text' },
+        { key: 'dominantElement', label: 'Element', type: 'badge' },
+        { key: 'dominantForm', label: 'Form', type: 'badge' },
+        { key: 'baseStrain', label: 'Strain', type: 'number', width: '74px' },
+        { key: 'powerRating', label: 'Power', type: 'number', width: '74px' },
+      ]}
+      filters={[
+        { key: 'dominantElement', label: 'Element' },
+        { key: 'dominantForm', label: 'Form' },
+        { key: 'categoryLabel', label: 'Category' },
+        { key: 'strainTypeLabel', label: 'Strain Type' },
+      ]}
+      searchKeys={[
+        'letter',
+        'name',
+        'title',
+        'dominantElement',
+        'dominantForm',
+        'categoryLabel',
+        'strainTypeLabel',
+        'conduitFlowRule',
+        'adjacencyResonances',
+        'description',
+      ]}
+      detailKeys={[
+        { key: 'description', label: 'Rune Lore & Role' },
+        { key: 'categoryLabel', label: 'Grammar Category' },
+        { key: 'strainTypeLabel', label: 'Strain Type' },
+        { key: 'conduitFlowRule', label: 'Conduit Flow Rule' },
+        { key: 'adjacencyResonances', label: 'Adjacency Resonances' },
+        { key: 'id', label: 'Rune ID' },
+      ]}
+    />
+  </TabItem>
+
+  <TabItem label="26 Tier-1 Base Cantrips">
+    Placing a single Fox Rune inside an Apprentice's Spellforge yields its **Tier-1 Base Cantrip** — lightweight, low-cost foundational spells ideal for priming Elemental Combos or early-game leveling.
+
+    <CodexDatabase
+      id="base-cantrips"
+      items={cantripRows}
+      pageSize={26}
+      placeholder="Search 26 Base Cantrips by name, rune, element, or delivery form..."
+      columns={[
+        { key: 'icon', label: '', type: 'icon', width: '48px' },
+        { key: 'name', label: 'Cantrip', type: 'text' },
+        { key: 'runeLabel', label: 'Rune', type: 'code' },
+        { key: 'element', label: 'Element', type: 'badge' },
+        { key: 'deliveryForm', label: 'Form', type: 'text' },
+        { key: 'baseDamage', label: 'Base DMG', type: 'number', width: '88px' },
+        { key: 'costLabel', label: 'Cost', type: 'text' },
+        { key: 'cooldownLabel', label: 'CD', type: 'text', width: '68px' },
+      ]}
+      filters={[
+        { key: 'element', label: 'Element' },
+        { key: 'deliveryForm', label: 'Delivery Form' },
+      ]}
+      searchKeys={[
+        'name',
+        'runeLabel',
+        'element',
+        'deliveryForm',
+        'description',
+        'costLabel',
+      ]}
+      detailKeys={[
+        { key: 'description', label: 'Effect' },
+        { key: 'cooldownDetail', label: 'Cooldown' },
+        { key: 'rangeDetail', label: 'Cast Range' },
+        { key: 'radiusDetail', label: 'Area Radius' },
+        { key: 'runeId', label: 'Source Rune ID' },
+      ]}
+    />
+  </TabItem>
+
+  <TabItem label="55 Elemental Reactions">
+    Striking a target afflicted by one elemental aura with a second element triggers one of **55 unique Elemental Reactions** — from *Frostfire* thermal shock to *Plasma Overload* and *Gravitational Core* implosions.
+
+    <CodexDatabase
+      id="elemental-combos"
+      items={comboRows}
+      pageSize={55}
+      placeholder="Search 55 Elemental Reactions by name, element, or effect..."
+      columns={[
+        { key: 'name', label: 'Reaction', type: 'text' },
+        { key: 'elementA', label: 'Element A', type: 'badge' },
+        { key: 'elementB', label: 'Element B', type: 'badge' },
+        { key: 'mechanic', label: 'Mechanic', type: 'code' },
+        { key: 'description', label: 'Effect', type: 'text' },
+      ]}
+      filters={[
+        { key: 'elementA', label: 'Element A' },
+        { key: 'elementB', label: 'Element B' },
+        { key: 'mechanic', label: 'Mechanic' },
+      ]}
+      searchKeys={[
+        'name',
+        'elementA',
+        'elementB',
+        'mechanic',
+        'bannerText',
+        'description',
+      ]}
+      detailKeys={[
+        { key: 'bannerText', label: 'Combat Banner Callout' },
+        { key: 'description', label: 'Reaction Behavior' },
+        { key: 'mechanic', label: 'Engine Mechanic Key' },
+      ]}
+    />
+  </TabItem>
+</Tabs>
+
+### Next Steps
+- Browse all **110 Synthesized Elemental Spells**, **16 Support Gems**, and **24 Mob Drop Arts** in [Spells & Support Gems](/Adventure-Pack/magic/spells-and-gems/).
+- Socket Fox Runes into armor and weapons to form **69 Runewords** in [Affixes, Sockets & Runewords](/Adventure-Pack/gear/affixes-sockets-runewords/).

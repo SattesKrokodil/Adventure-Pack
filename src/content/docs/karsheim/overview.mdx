@@ -1,0 +1,125 @@
+---
+title: Karsheim — City Overview
+description: Guide to Karsheim, The Vanished City — Citadel Waystone entry rules, Adventure Mode sanctuary protections, all city districts, Acts I–VI progression greetings, and Guild Academies.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import StatPill from '../../../components/StatPill.astro';
+
+<BannerHeader
+  banner="images/banner_02_karsheim_quests.png"
+  title="Karsheim — The Vanished City"
+  subtitle="Three centuries ago, the High Council severed Karsheim's moorings to lift it above the Wyrd Cataclysm. At Combat Level 10, the mist parts for you."
+  stats={[
+    { label: 'Unlock Level', value: 'Lv. 10' },
+    { label: 'Residents', value: '31 NPCs' },
+    { label: 'Merchants', value: '10 Traders' },
+    { label: 'Hall Sanctums', value: '8 Chambers' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Entry Item" value="Citadel Waystone" tone="gold" />
+  <StatPill label="Entry Channel" value="3.0s (60s CD)" tone="amethyst" />
+  <StatPill label="Return Channel" value="2.0s (No CD)" tone="emerald" />
+  <StatPill label="City Mode" value="Adventure Sanctuary" tone="frost" />
+</div>
+
+**Karsheim** (`adventurepack_realm:lost_city`) is AdventurePack's floating medieval sky-citadel and central social, questing, crafting, and commerce hub. Everything from your first Mount Saga to Lv. 90 Sovereign Echoes endgame contracts radiates outward from its gilded terraces.
+
+<ShowcaseGallery
+  cols={3}
+  images={[
+    {
+      src: 'images/screenshots/02_karsheim_floating_city.webp',
+      caption: 'Karsheim suspended above the clouds with its Archivist Spire, Bazaar, and Sanctum wings',
+      alt: 'Karsheim Floating City Overview',
+    },
+    {
+      src: 'images/screenshots/03_karsheim_bazaar_speech_bubbles.webp',
+      caption: 'Live ambient NPC dialogue bubbles bustling across the Gilded Bazaar',
+      alt: 'Karsheim Bazaar Speech Bubbles',
+    },
+    {
+      src: 'images/screenshots/25_karsheim_npc_dialogue.webp',
+      caption: 'Interactive 3D portrait dialogue screen with Act-aware lore and direct shop access',
+      alt: 'Karsheim NPC Dialogue Interface',
+    },
+  ]}
+/>
+
+---
+
+## Citadel Waystone Entry & Return Rules
+
+Karsheim cannot be reached by survival slash commands—you must craft and channel the **Citadel Waystone** (`4× Stone Bricks + 2× Amethyst Shard + 2× Gold Ingot + 1× Compass`).
+
+| Rule | Entering Karsheim | Returning to Origin |
+| :--- | :--- | :--- |
+| **Combat Level Requirement** | **Lv. 10+** (Creative / OP Lv. 2 bypass) | None |
+| **Channel Duration** | **3.0 seconds** (`60 ticks`) | **2.0 seconds** (`40 ticks`) or touch the **Return Waygate** |
+| **Movement Tolerance** | Stand within **`2.5` blocks** of channel start | Stand within **`2.5` blocks** of channel start |
+| **Combat Lock** | Must be out of combat for **`10s`** AND no hostile mobs within **`14` blocks** | Always safe inside sanctuary |
+| **Cooldown** | **60 seconds** (`1,200 ticks`) | **None** (`0s`) |
+| **Origin Snapshot** | Saves exact world, `(X, Y, Z)`, yaw/pitch, and previous game mode | Restores your saved coordinates & game mode seamlessly |
+
+---
+
+## Adventure Mode Sanctuary Protections
+
+While inside Karsheim (`X: -94..+94`, `Z: -94..+94`, `Y: 8..148`), the server automatically transitions survival players into a hardened **Adventure Mode Sanctuary**:
+
+- **Zero Griefing & Zero PvP**: Block breaking, block placing, TNT, fire charges, buckets, ender pearls, boats, minecarts, instant structure cards, and hostile mob spawns are blocked.
+- **Full Functional Utility**: You can freely talk to all 31 NPCs, trade with all 10 merchants, store coins with the **Royal Mint Banker**, send/receive parcels at **Royal Post Mailboxes**, access **Ender Chests**, and craft on every **Artisan Station** (Smithing Anvil, Alchemy Bench, Cooking Pot, Inscribing Table, Salvage Station, Spellforge, and Vanilla Anvil/Stonecutter).
+- **Safe Return Guarantee**: Stepping onto the **Return Waygate** at Arrival Plaza—or re-channeling your Citadel Waystone—instantly returns you to your exact pre-departure location and restores Survival Mode.
+
+---
+
+## City Districts of Karsheim
+
+| District | Key Landmarks & Services | Notable Residents |
+| :--- | :--- | :--- |
+| **Arrival Plaza** | Spawn terrace (`0.5, 65, 16.5`), **Return Waygate**, city orientation | **Wayfarer Orla** (*Frontier Fieldcraft*), City Watch & Heralds |
+| **Archivist Spire** | Grand Chronicle Library, Bestiary Archives, Campaign Story Hub | **Old Ronny** (*Master Chronicler*), **Archivist Greta** (*Keeper of Ledgers*) |
+| **Vanguard Barracks** | Training courtyard, weapon mastery writs, realm hunting bounties | **Captain Henrik** (*Watch Commander*), **Master Astrid** (*Drillmaster*) |
+| **Artisan Quarter** | Communal crafting halls, Salvage Furnace, **Royal Post Office** | **Guildmaster Dietrich** (*Master Artisan*), **Postmaster Konrad** (*Royal Courier*) |
+| **Arcane Conservatory** | Spellforge chamber, Support Gem shop, **Royal Menagerie & Stable** | **Magistra Isolde** (*Head of Conservatory*), **Keeper Freya** (*Menagerie Steward*), **Stablemaster Rowan** (*Royal Bridle*) |
+| **High Council Terrace** | Upper citadel balcony overlooking the clouds; main storyline & Atlas lore | **Chancellor Gottfried** (*Voice of the High Council*) |
+| **Gilded Bazaar** | Central market arcade, **Royal Mint Bank**, weapons, armor, alchemy & curios | **Bram the Smith**, **Helga Ironhand**, **Maren the Herbalist**, **Trader Jorek**, **Royal Banker** |
+| **Masons' Square (Builders' Exchange)** | Eastern market plaza (`X: +10..+26, Z: +36..+66`) with aqueduct bridge, crane & 4 full-stack building material stalls | **Master Mason Brokk**, **Timberwright Elowen**, **Glazier Soren**, **Planar Architect Veyra** |
+
+Below the central citadel stretches the **Hall of Realms**, housing **8 progressive Sanctum Chambers** (`Lv. 20` through `Lv. 90`). See the dedicated [Hall of Realms Guide](/Adventure-Pack/karsheim/hall-of-realms/).
+
+---
+
+## Dynamic Acts I–VI Progression Greetings
+
+Karsheim remembers your legend. Every named NPC holds **6 distinct voice-acted-style lore greetings** spanning **Acts I through VI**. Your active Act advances automatically based on **either** your Combat Level **or** your completed Karsheim story quests:
+
+| Act | Era of Karsheim | Combat Level Trigger | OR Completed City Quests | Tone & Narrative Shift |
+| :---: | :--- | :---: | :---: | :--- |
+| **Act I** | *Arrival Through the Mist* | Lv. 10–19 | `0–1` | Citizens welcome the first outsider in 300 years and introduce the guilds. |
+| **Act II** | *Banners Rekindled* | Lv. 20–34 | `2–4` | The Watch and Workshops rally; Nether and Biome Dungeon contracts open. |
+| **Act III** | *Thinning Wards* | Lv. 35–49 | `5–7` | NPCs reveal the Severing of Karsheim and growing tremors from the End & Ancient Realm. |
+| **Act IV** | *The Atlas Fractures* | Lv. 50–69 | `8–11` | The High Council unseals planar intelligence on Fracture Maps and the outer walls. |
+| **Act V** | *Walkers of the Wyrd* | Lv. 70–89 | `12–15` | Veterans salute your survival inside The Wyrd's metallic storms; grandmaster wares unlock. |
+| **Act VI** | *Warden of Karsheim* | Lv. 90+ | `16+` (or Story Finale) | Every guildmaster, smith, and councilor honors you as **Warden of Karsheim**. |
+
+---
+
+## Karsheim Guild Academies & City Questlines
+
+Completing **`city_01_gates_of_karsheim`** with Old Ronny unlocks **36 handcrafted city quests** across three structured tracks (awarding **20 Discoverable Blueprint Scrolls** spanning all 12 professions):
+
+1. **The Royal Bridle — Mount Saga (`6 Quests`)**: Hosted by **Stablemaster Rowan** & **Keeper Freya** in the Arcane Conservatory. Guides you through bonding, summoning, feeding, and riding—rewarding your **Mount Leash**, **Fox Mount Token**, `Wanderer` title, and 3 Blueprint Scrolls.
+2. **Karsheim Guild Academies (`20 Quests`, 5×4 Chains, Lv. 10–24)**:
+   - *Expedition Logistics* (Backpacks & Upgrades) — **Trader Jorek**
+   - *Artisan Preservation* (Relic Age, Repair & Salvage) — **Guildmaster Dietrich**
+   - *Gilded Craft* (Trinkets, Gem Sockets, Affix Orbs & Set Tokens) — **Bram the Smith & Helga Ironhand**
+   - *Wilds & Seasons* (Gathering Minigames & 1-Week Seasons) — **Maren the Herbalist**
+   - *Arcane Conservatory* (Spellforge Support Gems & Mob Arts) — **Magistra Isolde**
+3. **Frontier Fieldcraft & City Lore (`10 Quests`, Lv. 10–12)**: Hosted by **Wayfarer Orla** in Arrival Plaza—covers the Radial Wheel, KeepGear, Wall-Jump & Crawl (`Acrobat` title), radial caps, Stances, Offhand Quivers, Warbands (`/party`), Titles, Card Album, and Karsheim's Mint, Masons' Square, and Royal Post.
+
+Browse every resident and merchant offer interactively in [NPCs, Merchants & Builders' Exchange](/Adventure-Pack/karsheim/npcs-and-merchants/).

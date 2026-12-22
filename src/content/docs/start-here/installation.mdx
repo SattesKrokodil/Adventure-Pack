@@ -1,0 +1,97 @@
+---
+title: Installation & Setup
+description: How to install AdventurePack v2.0.2 via CurseForge, allocate RAM, configure Iris + Bliss v2.1.2 shaders, set up a dedicated server, and troubleshoot first launch.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import StatPill from '../../../components/StatPill.astro';
+
+<div class="ap-stat-row">
+  <StatPill label="Modpack Version" value="v2.0.2" tone="gold" />
+  <StatPill label="Loader" value="Fabric 0.19.5 (MC 1.20.1)" tone="amethyst" />
+  <StatPill label="Recommended RAM" value="6 – 8 GB" tone="emerald" />
+  <StatPill label="Java Runtime" value="Java 17 (64-bit)" tone="frost" />
+</div>
+
+AdventurePack v2.0.2 is distributed as a complete **Minecraft 1.20.1 Fabric** modpack powered by two official CurseForge engine dependencies—**AdventurePack: Core Engine** (Project ID `1687121`) and **AdventurePack: Util** (Project ID `1687134`)—bundled alongside curated performance, worldgen, and shader mods.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/01_title_screen_royal_codex.webp',
+      caption: 'AdventurePack v2.0.2 Royal Codex Title Screen rendered with Iris + Bliss v2.1.2 shaders',
+      alt: 'AdventurePack Royal Codex Title Screen',
+    },
+  ]}
+/>
+
+---
+
+## Client Installation (CurseForge App)
+
+The fastest and safest way to play AdventurePack is through the official **CurseForge App**, which automatically downloads the exact Fabric Loader, libraries, and verified configs.
+
+<Steps>
+1. **Install the CurseForge App** and navigate to the **Minecraft** game library.
+2. Search for **AdventurePack** (version **2.0.2** for **Minecraft 1.20.1 / Fabric**) and click **Install**.
+3. Once installation completes, click the **three-dot menu (`⋯`)** next to Play and select **Profile Options**.
+4. Uncheck *Use System Memory Settings* and set **Memory Allocation** to **6,144 MB (6 GB)** or **8,192 MB (8 GB)**.
+5. Click **Play** to open the Minecraft Launcher, confirm the **AdventurePack** profile is selected, and launch the game.
+</Steps>
+
+### Memory Allocation Guidelines
+
+| System Total RAM | Recommended Allocation | Notes |
+| :--- | :--- | :--- |
+| **8 GB System RAM** | `4,608 MB – 5,120 MB` | Close heavy browser tabs; keep Render Distance at `8–10` chunks and disable shaders. |
+| **16 GB System RAM** | `6,144 MB – 8,192 MB` | Ideal sweet spot for smooth singleplayer & multiplayer with Iris + Bliss shaders. |
+| **32 GB+ System RAM** | `8,192 MB` (cap at `10 GB`) | Do **not** allocate more than `10–12 GB`; oversized Java heaps cause longer GC hitching. |
+
+<Aside type="tip" title="Direct / Offline Client Pack">
+If you installed using the standalone `AdventurePack_Full_Pack_v2.0.2.zip` archive (for Prism Launcher, MultiMC, or ATLauncher), import the archive directly into a **Minecraft 1.20.1** instance running **Fabric Loader 0.19.5+** and **Java 17**.
+</Aside>
+
+---
+
+## Iris + Bliss v2.1.2 Shader Notes
+
+AdventurePack ships with **Sodium** and **Iris Shaders** pre-configured and is specifically calibrated for **Bliss Shaders v2.1.2**:
+
+- **Bloom-Safe Emissive Glowmasks**: All custom mob armor and 3D GeckoLib monster glowmasks are calibrated to `RGB ≤ 224` so glowing runes and eyes remain crisp without blinding bloom under Bliss v2.1.2.
+- **Overhead Speech Bubbles & Nameplates**: Karsheim NPC speech bubbles, floating damage numbers, and holographic chronicle plaques render inside the pre-translucent entity pass (`AFTER_ENTITIES`), preventing sky or stained-glass clipping when Bliss shaders are active.
+- **Shader Toggle**: Press `K` (or open *Video Settings → Shader Packs*) in-game to toggle Bliss Shaders on or off at any time if you want extra FPS inside massive 5-player dungeon encounters.
+- **Recommended Video Settings**: Keep **Shadow Distance** at `8–10` chunks and **Entity Shadows** enabled for the best balance between atmosphere in [The Wyrd](/Adventure-Pack/realms/the-wyrd/) and combat responsiveness in [Biome Dungeons](/Adventure-Pack/dungeons/biome-dungeons/).
+
+---
+
+## Dedicated Server Setup
+
+Hosting a multiplayer realm for your Warband uses the dedicated `AdventurePack_ServerPack_v2.0.2.zip` distribution.
+
+<Steps>
+1. Install **Java 17 (64-bit)** (Eclipse Temurin or Adoptium recommended) on your server host.
+2. Extract `AdventurePack_ServerPack_v2.0.2.zip` into a clean server folder.
+3. Open `eula.txt` and change `eula=false` to `eula=true`.
+4. Edit `server.properties` to set your preferred `max-players`, `view-distance` (`8–10` recommended), `simulation-distance` (`6–8` recommended), and `motd`.
+5. Start the server with `6–10 GB` of RAM using the bundled startup script (`start.bat` on Windows or `start.sh` on Linux) with G1GC flags (`-Xms6G -Xmx8G -XX:+UseG1GC`).
+</Steps>
+
+<Aside type="caution" title="Never Wipe Dimension Folders Between Updates">
+All AdventurePack dimensions—including `lost_city` (Karsheim), `rpg_overworld`, `building_dimension`, `the_wyrd`, `ptericlea`, and the Biome Dungeon realms—use non-destructive additive updates. Back up your `world/` directory before upgrading and never delete dimension or playerdata folders.
+</Aside>
+
+---
+
+## Troubleshooting First Launch
+
+| Symptom | Cause | Solution |
+| :--- | :--- | :--- |
+| **Game hangs or crashes at 90% loading (`OutOfMemoryError`)** | Default 2–4 GB launcher RAM cap is too low for 3D GeckoLib models & textures. | Increase allocated RAM to **6–8 GB** in CurseForge Profile Options. |
+| **Crash immediately on startup (`UnsupportedClassVersionError`)** | Launcher is pointing to Java 8 or Java 21 instead of Java 17. | Set the instance Java runtime to **Java 17 (64-bit)** in launcher settings. |
+| **Black screen or flicker with Shaders enabled** | Outdated GPU driver or unsupported shader pack preset. | Update NVIDIA/AMD/Intel drivers, or switch to the bundled **Bliss v2.1.2** preset (or disable shaders temporarily in *Options → Video Settings → Shader Packs*). |
+| **Keybind conflicts on first login** | Vanilla or third-party keys overlap with AdventurePack's 41 RPG shortcuts. | Open the [Master Hub (`U`)](/Adventure-Pack/start-here/controls-and-hub/) → **Settings** tab → click **Open Minecraft Controls...** to rebind any key cleanly. |
+| **Custom mobs aren't appearing right outside spawn** | Intentional design! The RPG Overworld features a **300-block Starter Safe Zone**. | Read [Getting Started](/Adventure-Pack/start-here/getting-started/)—travel past `300m` from `(0, 0)` to enter the Inner Frontier. |
+
+Ready to step into the realm? Continue to [Getting Started (Lv. 1–10 Roadmap)](/Adventure-Pack/start-here/getting-started/).

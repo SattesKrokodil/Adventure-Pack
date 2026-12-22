@@ -1,0 +1,166 @@
+---
+title: Controls, Master Hub & Commands
+description: Complete reference for the Royal Codex Master Hub [U], Quick-Access Radial Wheel [0], all 41 AdventurePack keybindings, and every player slash command.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import StatPill from '../../../components/StatPill.astro';
+
+<div class="ap-stat-row">
+  <StatPill label="Master Hub" value="Press [U]" tone="gold" />
+  <StatPill label="Radial Wheel" value="Hold / Tap [0]" tone="amethyst" />
+  <StatPill label="Total Keybindings" value="41 Shortcuts" tone="emerald" />
+  <StatPill label="Hub Tabs" value="11 Integrated Views" tone="frost" />
+</div>
+
+AdventurePack consolidates its entire RPG interface into the framed **Royal Codex Master Hub (`[U]`)** and the instant **Quick-Access Radial Wheel (`[0]`)**, so you never have to memorize dozens of scattered menus to play comfortably.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/14_master_hub_character.webp',
+      caption: 'Royal Codex Master Hub [U] — Character tab with live gear strip, attributes & 12 combat ratings',
+      alt: 'Royal Codex Master Hub Character Tab',
+    },
+    {
+      src: 'images/screenshots/01_title_screen_royal_codex.webp',
+      caption: 'Global Royal Codex obsidian-and-gold UI theme across Title, Pause, and Hub screens',
+      alt: 'Royal Codex UI Theme',
+    },
+  ]}
+/>
+
+---
+
+## The Royal Codex Master Hub (`[U]`)
+
+Press **`U`** anywhere in-game—or click **`✦ Royal Codex [U]`** on the Pause Menu—to open the centered Royal Codex frame. All **11 sidebar tabs** are accessible with a single click:
+
+| # | Tab | Direct Shortcut | What It Manages |
+| :---: | :--- | :---: | :--- |
+| 1 | **Character** | `I` | True RPG Combat Level, 6-slot equipped gear strip, 5 Primary Attributes (`Shift+Click` adds 5), 2-click Respec, and 12 scrollable Combat Ratings. |
+| 2 | **Quests** | `J` | Complete **Quest Codex v10** (380 quests across 37 categories), interactive dependency graph, pinned HUD tracker, and one-click reward claiming. |
+| 3 | **Skill Trees** | `I` / Radial `6` | All 29 skill groups (997 nodes across weapons, armor, and all 12 professions) plus your active Spell Hotbar configuration. |
+| 4 | **Professions** | `P` | Embedded **Artisan Codex** dashboard for all 12 professions, 33 supply-web links, 8 synergies, contracts, and the 60-entry Discoverable Blueprints tracker. |
+| 5 | **Mounts** | `H` | Embedded **Royal Stable** view showing bonded steeds, coat variants, live dimension flight/speed rules, active `[X]` abilities, and 2-click unbond protection. |
+| 6 | **Familiars** | `.` | 3D **Familiar Grimoire** with Stage I–III bond growth, live inventory feeding counts, stepped Synergy rank cards, and summon management. |
+| 7 | **Bestiary** | `;` | **Bestiary & Field Dossiers** tracking discovered monsters, habitat clues, weaknesses, and realm survey progress. |
+| 8 | **Titles** | `'` | **Title Wardrobe** for all 74 prestige titles with rarity tags, passive stat bonuses, and overhead/tab-list display toggles. |
+| 9 | **Cards** | — | **Card Album** displaying all 361 collectible cards (including `MYTHIC_MISC`), All/Collected/Foil filters, and per-category `X/Y` completion bars. |
+| 10 | **Atlas** | `O` | Interactive **Star-Chart Constellation** tree with zoom, Recenter, wing labels, and live Allocated Bonuses summary for Fracture Maps. |
+| 11 | **Settings** | — | Live dynamically queried keybinding overview, **`[Open Minecraft Controls...]`** button, and instant toggles for Minimap, Quest HUD, and Sidebar layouts. |
+
+---
+
+## Quick-Access Radial Wheel (`[0]`)
+
+Press or hold **`0`** (zero on the top number row) to open the gilded 8-wedge **Quick-Access Radial Wheel**:
+
+- **Hold & Flick**: Hold **`0`**, flick your cursor toward a wedge, and release **`0`** to jump straight into that screen.
+- **Tap to Pin**: Briefly tap **`0`** without moving your cursor to pin the wheel open, then click a wedge or press number keys **`1`–`8`** (or Numpad `1`–`8`). Right-click or press `Esc` to close.
+
+| Slot | Clock Position | Wedge Title | Direct Key | Opens |
+| :---: | :---: | :--- | :---: | :--- |
+| `1` | 12:00 | **Master Hub** | `U` | Master Hub → Character |
+| `2` | 1:30 | **Chronicle of the Realm** | `J` | Master Hub → Quests |
+| `3` | 3:00 | **Artisan Codex** | `P` | Professions Journal |
+| `4` | 4:30 | **Familiar Grimoire** | `.` | Familiar Grimoire |
+| `5` | 6:00 | **Spellbook & Mob Arts** | `5` (in wheel) | Active Spell Hotbar & Mob Arts |
+| `6` | 7:30 | **Skill Trees** | `I` | Weapon & Profession Skill Trees |
+| `7` | 9:00 | **Mounts** | `H` | Mount Leash Stable |
+| `8` | 10:30 | **Backpack** | `B` | Worn Adventurer's Backpack |
+
+---
+
+## Complete Keybindings Reference (All 41 Keys)
+
+All 41 AdventurePack keybindings can be rebound inside *Options → Controls → Key Binds* (or directly via **Master Hub → Settings**).
+
+### Combat & Movement (4 Keys)
+
+| Action | Default Key | Category | Notes |
+| :--- | :---: | :--- | :--- |
+| **Charged Heavy Attack (Hold)** | `Left Alt` | Tactical Combat | Charges weapon-specific heavy cleaves, lunges, or slams. |
+| **Cycle Weapon Stance** | `` ` `` (Grave Accent) | Tactical Combat | Switches combat stance on supported weapons. |
+| **Crawl / Prone** | `C` | Ancient Movement | Drops into 1-block prone crawl to traverse tight tunnels and dungeon vents. |
+| **Metamorphosis Shapeshift** | `G` | Ancient Gemcraft | Triggers chestplate 5-rune Runeword creature transformations. |
+
+### Magic & Active Spell Hotbar (10 Keys)
+
+| Action | Default Key | Category | Notes |
+| :--- | :---: | :--- | :--- |
+| **Cast Spell Slot 1** | `F6` | Ancient Magic | Fires active weapon skill, synthesized spell, or Mob Art in Slot 1. |
+| **Cast Spell Slot 2** | `F7` | Ancient Magic | Fires active ability in Slot 2. |
+| **Cast Spell Slot 3** | `F8` | Ancient Magic | Fires active ability in Slot 3. |
+| **Cast Spell Slot 4** | `F9` | Ancient Magic | Fires active ability in Slot 4. |
+| **Cast Spell Slot 5** | *Unbound* | Ancient Magic | Optional extra quick-cast slot (bind to `R`, `V`, mouse buttons, etc.). |
+| **Cast Spell Slot 6** | *Unbound* | Ancient Magic | Optional extra quick-cast slot. |
+| **Cast Spell Slot 7** | *Unbound* | Ancient Magic | Optional extra quick-cast slot. |
+| **Cast Spell Slot 8** | *Unbound* | Ancient Magic | Optional extra quick-cast slot. |
+| **Cast Spell Slot 9** | *Unbound* | Ancient Magic | Optional extra quick-cast slot. |
+| **Toggle Smartcast** | *Unbound* | Ancient Magic | Toggles between Normal targeting and instant Quick-Cast mode. |
+
+### Navigation, Map & Arcane Scrying Visor (10 Keys)
+
+| Action | Default Key | Category | Notes |
+| :--- | :---: | :--- | :--- |
+| **Open World Map** | `M` | Cartography & Minimap | Full-screen world map with waypoints and party markers. |
+| **Toggle Chronicle Minimap** | `N` | Cartography & Minimap | Shows or hides the corner minimap overlay. |
+| **Quick Create Waypoint** | `Insert` | Cartography & Minimap | Drops a waypoint at your current coordinates. |
+| **Minimap Zoom In** | `]` | Cartography & Minimap | Zooms the minimap closer. |
+| **Minimap Zoom Out** | `[` | Cartography & Minimap | Zooms the minimap wider. |
+| **Toggle 3D Topographic View** | `Home` | Cartography & Minimap | Switches minimap elevation shading mode. |
+| **Toggle / Hold Arcane Sight** | `V` | Arcane Scrying Lens | Activates the Analysis Visor HUD to inspect mobs, blocks, and POIs. |
+| **Cast Echo Pulse** | `R` | Arcane Scrying Lens | Sends a radar scan pulse revealing nearby veins, caches, and shrines. |
+| **Cycle Lens Magnification** | `Z` | Arcane Scrying Lens | Cycles visor optical zoom levels. |
+| **Open Realm Chronicle (Bestiary)** | `;` | Arcane Scrying Lens | Opens Bestiary & Field Dossiers. |
+
+### Companions & Storage (6 Keys)
+
+| Action | Default Key | Category | Notes |
+| :--- | :---: | :--- | :--- |
+| **Open Mount Leash Stable** | `H` | AdventurePack Mounts | Opens your bonded mount roster and stable settings. |
+| **Open Mount Satchel** | `Y` | AdventurePack Mounts | Opens your active mount's saddlebag storage inventory. |
+| **Mount Special Ability** | `X` | AdventurePack Mounts | Triggers your mounted steed's active combat/utility skill. |
+| **Quick Summon / Dismiss Mount** | *Unbound* | AdventurePack Mounts | Instantly calls or dismisses your primary bonded steed. |
+| **Open Familiar Grimoire** | `.` (Period) | AdventurePack Familiars | Opens your 3D Familiar Grimoire and synergy menu. |
+| **Open Equipped Backpack** | `B` | AdventurePack Backpacks | Opens the modular backpack worn in your dedicated backpack slot. |
+
+### Master Hub, Quests & UI Shortcuts (11 Keys)
+
+| Action | Default Key | Category | Notes |
+| :--- | :---: | :--- | :--- |
+| **Open Master RPG Hub** | `U` | RPG Master Hub | Primary entry point for all 11 Royal Codex tabs. |
+| **Quick-Access Radial Wheel** | `0` | RPG Master Hub | Opens the 8-wedge instant menu wheel. |
+| **Open Party Overview** | `O` | RPG Master Hub | Displays your 5-player Warband roster and quick party actions. |
+| **Open Star-Chart Constellation** | `O` | AdventurePack Maps | Opens the Atlas Constellation passive tree (shares `O` by default; rebindable). |
+| **Open Cosmic Sheet** | `I` | Cosmic Attributes | Opens your character attribute sheet and skill overview. |
+| **Open Sword Skill Tree** | *Unbound* | Cosmic Attributes | Optional direct jump to weapon skill trees. |
+| **Open Realm Chronicle** | `J` | Chronicle of the Realm | Opens the Quest Codex v10 log. |
+| **Toggle Pinned Quest Tracker** | `K` | Chronicle of the Realm | Shows or hides the side quest HUD tracker. |
+| **Open Professions Journal** | `P` | Ancient Professions | Opens the Artisan Codex for all 12 professions. |
+| **Open Title Wardrobe** | `'` (Apostrophe) | Ancient Titles | Opens your 74-title wardrobe and active crest picker. |
+| **Cycle Parchment Layout** | *Unbound* | Arcane Inspection Notes | Cycles side-docked tooltip inspection layout modes. |
+
+---
+
+## Player Slash Commands
+
+AdventurePack exposes clean survival-safe slash commands for parties, quests, seasons, trials, and UI shortcuts:
+
+| Command | Subcommands / Usage | Purpose |
+| :--- | :--- | :--- |
+| **`/party`** | `create`, `invite <player>`, `accept`, `decline`, `leave`, `kick <player>`, `leader <player>`, `inspect <player>`, `info` | Manage 5-player Warbands, share XP/loot credit, and inspect party members' builds. |
+| **`/quest`** | `open`, `list`, `track <id>`, `claim <id>` | Open the Quest Codex, list active/available quests, pin a quest to the HUD, or claim completed rewards. |
+| **`/trial`** | `list`, `enter <1..20\|id>`, `exit`, `checkpoint` | Inspect, enter, exit, or warp back to your latest checkpoint inside the 20 Jumping Puzzle Trials. |
+| **`/season`** (or `/ap season`) | `info` | Check the active 1-week Season, remaining time, favored spell elements, and any active nightly Celestial Event. |
+| **`/wyrd info`** | `info` | Displays the complete field summary of all 15 Wyrd metallic biomes directly in chat. |
+| **`/hub`** | — | Opens the Royal Codex Master Hub directly via chat command (same as pressing `U`). |
+| **`/professions`** | — | Opens the Professions Journal / Artisan Codex directly via chat command (same as pressing `P`). |
+| **`/ancientguide`** | — | Opens or retrieves the in-game AdventurePack Ancient Guide reference. |
+
+<Aside type="caution" title="No /karsheim Teleport Command for Survival Players">
+Travel to **Karsheim — The Vanished City** is strictly item-driven: reach **Combat Level 10**, craft the **Citadel Waystone** (`adventurepack_realm:citadel_waystone`), and channel it for 3 seconds out of combat. Server-side `/ap karsheim` subcommands are reserved for operators (OP Level 2+).
+</Aside>

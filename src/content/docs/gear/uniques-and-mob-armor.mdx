@@ -1,0 +1,129 @@
+---
+title: Uniques & Mob Armor
+description: Complete searchable Royal Codex of all 232 Uniques, Ancient Gear relics, 8 Dedicated Mob Armor Sets, and 13 Mob Weapons & Shields in AdventurePack v2.0.2.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import StatPill from '../../../components/StatPill.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import gearData from '../../../data/gear.json';
+
+export const namespaceLabels = {
+  ap_uniques: 'Unique Relics (ap_uniques)',
+  adventurepack_gear: 'Ancient Gear (adventurepack_gear)',
+  mobarmor: 'Mob Armor & Arms (mobarmor)',
+};
+
+export const uniqueRows = gearData.uniques.map((u) => ({
+  id: u.id,
+  itemId: u.itemId,
+  icon: u.icon,
+  displayName: u.displayName,
+  namespace: u.namespace,
+  sourceLabel: namespaceLabels[u.namespace] || u.namespace,
+  tier: u.tier,
+  tierLabel: `Tier ${u.tier}`,
+  kind: u.kind,
+  subtype: u.subtype || '',
+  passiveTitle: u.passiveTitle || '',
+  passiveDescription: u.passiveDescription || '',
+  lore: u.lore || '',
+  dropSourceHint: u.dropSourceHint || '',
+}));
+
+<div class="ap-stat-row">
+  <StatPill label="Total Uniques & Relics" value="232 Entries" tone="gold" />
+  <StatPill label="Drop Rates (Mob/Elite/Boss)" value="0.35% / 0.60% / 1.00%" tone="amethyst" />
+  <StatPill label="Base Stat Trade-off" value="0.82× Standard T5" tone="crimson" />
+  <StatPill label="Mob Armor Sets" value="8 Sets + 13 Arms" tone="frost" />
+</div>
+
+Uniques in AdventurePack are **build-defining artifacts**, never boring stat sticks. Every Unique weapon, armor piece, offhand, and piece of jewelry trades raw baseline stats for a signature mechanical passive that can anchor an entire skill tree or Spellforge loadout.
+
+---
+
+## Unique Drop Rates & The `0.82×` Trade-Off
+
+| Source Type | Base Unique Drop Chance | Notes |
+| :--- | :---: | :--- |
+| **Standard Hostile Mob** | **`0.35%`** | Global world drop pool scaled by realm & Luck |
+| **Elite / Champion Mob** | **`0.60%`** | Elevated drop odds from mutated elites & dungeon champions |
+| **Dungeon & World Bosses** | **`1.00%`** | Plus dedicated boss-exclusive Unique loot tables in Biome Dungeons & Ptericlea |
+
+<Aside type="note" title="Why Uniques Have 0.82× Raw Base Stats">
+  Unique items carry **`0.82×` (`82%`)** of a standard Tier 5 item's raw base stats (`UNIQUE_BASE_STAT_MULTIPLIER = 0.82f`). This intentional trade-off ensures well-crafted **Mythic Rare** items with locked affixes and gems stay competitive for pure raw numbers, while **Uniques** win through transformative mechanical passives — plus Unique weapons grant **`1.28×` spell empowerment** (and valid Unique offhands grant **`1.25×`**) while intact!
+</Aside>
+
+---
+
+## The 8 Dedicated Mob Armor Sets & 13 Mob Arms
+
+Slaying AdventurePack's signature faction monsters and titans can drop pieces of **8 full 4-piece Mob Armor Sets** (`32` pieces total) alongside **13 iconic Mob Weapons & Shields** (`11` Mob Weapons + `2` Mob Shields):
+
+<CardGrid>
+  <Card title="8 Dedicated Mob Armor Sets" icon="star">
+    1. **Blazing Reaver** *(Helm, Chestplate, Greaves, Sabatons)*
+    2. **Bone Vanguard** *(Skullhelm, Ribplate, Greaves, Sabatons)*
+    3. **Frost Revenant** *(Crown, Chestplate, Greaves, Sabatons)*
+    4. **Dread Knight** *(Greathelm, Cuirass, Greaves, Sabatons)*
+    5. **Ancient Golem** *(Visor, Monolith Plate, Stone Greaves, Sabatons)*
+    6. **Aegis Warden** *(Greathelm, Breastplate, Greaves, Sabatons)*
+    7. **Ash Demon** *(Horned Helm, Carapace, Greaves, Warboots)*
+    8. **Void Arbiter** *(Crown, Carapace, Greaves, Striders)*
+  </Card>
+  <Card title="13 Mob Weapons & Shields" icon="rocket">
+    - **Weapons (11)**: *Blazing Reaver Greataxe*, *Five-Finger Branding-Iron*, *Personal-Space Spinal-Cord*, *Frost Revenant Greatclub*, *Frostbitten Handshake*, *Compensating For Lore*, *Ancient Golem Fist*, *Stop Resisting*, *Aggressive Manicure*, *Void Arbiter Greatsword*, *Void Arbiter Claw Gauntlet*
+    - **Shields (2)**: *Load-Bearing Pelvis*, *Aegis Warden Tower Shield*
+  </Card>
+</CardGrid>
+
+---
+
+## Complete Uniques & Mob Gear Database (232 Items)
+
+Browse all **232 Uniques, Ancient Relics, and Mob Gear** items with their crisp 2D sprites. Filter by **Source Namespace**, **Item Kind**, **Subtype**, or **Tier**, or search by passive title, lore, or drop hint. Click any row to expand the full passive description, flavor lore, drop source hint, and registry item ID.
+
+<CodexDatabase
+  id="uniques-and-mob-gear"
+  items={uniqueRows}
+  pageSize={50}
+  placeholder="Search all 232 Uniques & Mob Gear by name, passive, lore, or drop source..."
+  columns={[
+    { key: 'icon', label: '', type: 'icon', width: '48px' },
+    { key: 'displayName', label: 'Item Name', type: 'text' },
+    { key: 'kind', label: 'Kind', type: 'badge' },
+    { key: 'subtype', label: 'Subtype', type: 'text' },
+    { key: 'tierLabel', label: 'Tier', type: 'badge', width: '80px' },
+    { key: 'passiveTitle', label: 'Signature Passive', type: 'text' },
+  ]}
+  filters={[
+    { key: 'sourceLabel', label: 'Collection' },
+    { key: 'kind', label: 'Item Kind' },
+    { key: 'subtype', label: 'Subtype' },
+    { key: 'tierLabel', label: 'Tier', options: ['Tier 1', 'Tier 2', 'Tier 3', 'Tier 4', 'Tier 5'] },
+  ]}
+  searchKeys={[
+    'displayName',
+    'kind',
+    'subtype',
+    'sourceLabel',
+    'passiveTitle',
+    'passiveDescription',
+    'lore',
+    'dropSourceHint',
+    'itemId',
+  ]}
+  detailKeys={[
+    { key: 'passiveTitle', label: 'Passive Name' },
+    { key: 'passiveDescription', label: 'Passive Effect' },
+    { key: 'lore', label: 'Artifact Lore' },
+    { key: 'dropSourceHint', label: 'Drop Source Hint' },
+    { key: 'sourceLabel', label: 'Collection' },
+    { key: 'itemId', label: 'Registry Item ID' },
+  ]}
+/>
+
+### Next Steps
+- Pair Uniques with multi-piece bonuses in [Tiers & Gear Sets](/Adventure-Pack/gear/tiers-and-sets/).
+- Socket Exotic Gems, Mythic Affixes, and Runewords in [Affixes, Sockets & Runewords](/Adventure-Pack/gear/affixes-sockets-runewords/).
+- Remember that `BrokenState` disables Unique passives until repaired — review field repair in [Stats & Formulas](/Adventure-Pack/combat/stats-and-formulas/).

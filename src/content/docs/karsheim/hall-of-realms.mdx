@@ -1,0 +1,151 @@
+---
+title: Hall of Realms — The 8 Sanctum Chambers
+description: Complete guide to Karsheim's Hall of Realms, the dual unlock rule (Combat Level OR Dimension Visit), and all 8 progressive Sanctum Chambers from Lv. 20 to Lv. 90.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import StatPill from '../../../components/StatPill.astro';
+import karsheimData from '../../../data/karsheim.json';
+
+export const npcById = Object.fromEntries(karsheimData.npcs.map((n) => [n.id, n]));
+
+export const sanctumRows = karsheimData.sanctums.map((s, idx) => {
+  const residents = (s.npcIds || []).map((id) => npcById[id]).filter(Boolean);
+  const unlockRule = s.altDimensionLabel
+    ? `Combat Lv. ${s.requiredCombatLevel}+ OR visit ${s.altDimensionLabel}`
+    : `Combat Lv. ${s.requiredCombatLevel}+ (Pinnacle Tier)`;
+  const residentDetails = residents.map(
+    (r) => `${r.displayName} (${r.title}) — "${(r.greetings && r.greetings[0]) || ''}"`
+  );
+  return {
+    tier: idx + 1,
+    displayName: s.displayName,
+    subtitle: s.subtitle,
+    requiredCombatLevel: s.requiredCombatLevel,
+    altDimensionLabel: s.altDimensionLabel || 'Combat Level Only',
+    unlockRule,
+    npcNames: s.npcNames || [],
+    residentDetails,
+  };
+});
+
+<BannerHeader
+  banner="images/banner_04_wyrd_realms.png"
+  title="Hall of Realms"
+  subtitle="Eight sealed planar chambers beneath Karsheim, housing veteran scouts, cartographers, artificers, and the High Marshal of the Vanished City."
+  stats={[
+    { label: 'Sanctum Chambers', value: String(karsheimData.sanctums.length) },
+    { label: 'Level Span', value: 'Lv. 20 – 90' },
+    { label: 'Early Dimension Bypass', value: '5 Chambers' },
+    { label: 'Resident Questgivers', value: '9 Specialists' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="First Unlock" value="Lv. 20 / Nether" tone="crimson" />
+  <StatPill label="Wyrd Conclave" value="Lv. 60 / The Wyrd" tone="amethyst" />
+  <StatPill label="Final Chamber" value="Lv. 90 Sovereign Hall" tone="gold" />
+</div>
+
+Descend the grand portal corridor beneath Karsheim's central citadel to reach the **Hall of Realms**—an ancient octagonal gallery of **8 sealed Sanctum Chambers**. Each chamber serves as the operational war-room for a major realm or endgame tier, granting high-tier questlines, realm intel, and late-game progression rewards.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/04_hall_of_realms_sanctums.webp',
+      caption: 'The Hall of Realms gallery connecting all 8 sealed Sanctum portals beneath Karsheim',
+      alt: 'Hall of Realms Sanctum Portals in Karsheim',
+    },
+  ]}
+/>
+
+---
+
+## The Dual Unlock Rule (Level OR Dimension Discovery)
+
+Each of the first five Sanctum Chambers respects **adventurer initiative** through a dual-condition seal:
+
+- **Condition A — Combat Level**: Reaching the chamber's required **Combat Level** (`Lv. 20`, `30`, `40`, `50`, or `60`) breaks the ward automatically.
+- **Condition B — Dimension Discovery**: Setting foot inside the Sanctum's linked dimension **immediately unlocks that Sanctum**, even if your Combat Level is still below its nominal threshold! For example, crossing into **The Wyrd** unlocks the **Wyrd Conclave** right away without waiting for Lv. 60.
+- **Pinnacle Sanctums (Chambers 6–8)**: The final three halls (**Frost & Tempest Bastion** at `Lv. 70`, **Celestial Reliquary** at `Lv. 80`, and the **Sovereign Hall of Echoes** at `Lv. 90`) represent pure masterwork combat milestones and unlock strictly via **Combat Level** (Creative / OP Lv. 2 bypasses locks for testing).
+
+<Aside type="tip" title="Visited Dimensions Persist Automatically">
+Every time you teleport into The Nether, Ancient Realm, The End, Fracture Realm, or The Wyrd, Karsheim permanently records that realm in your personal `VisitedDimensions` ledger—immediately opening the matching Sanctum portal back in the Hall of Realms.
+</Aside>
+
+---
+
+## All 8 Sanctum Chambers & Resident Questgivers
+
+Click any Sanctum row below to inspect its resident questgivers, titles, and opening lore.
+
+<CodexDatabase
+  id="hall-of-realms-sanctums"
+  items={sanctumRows}
+  columns={[
+    { key: 'tier', label: '#', type: 'number', width: '3.2rem' },
+    { key: 'displayName', label: 'Sanctum Chamber', type: 'text' },
+    { key: 'subtitle', label: 'Epithet', type: 'text' },
+    { key: 'requiredCombatLevel', label: 'Req Lv.', type: 'number', width: '5.5rem' },
+    { key: 'altDimensionLabel', label: 'Linked Realm Bypass', type: 'badge' },
+    { key: 'npcNames', label: 'Resident Questgivers', type: 'list' },
+  ]}
+  filters={[
+    { key: 'altDimensionLabel', label: 'Realm Bypass' },
+  ]}
+  searchKeys={['displayName', 'subtitle', 'altDimensionLabel', 'npcNames', 'residentDetails']}
+  detailKeys={[
+    { key: 'unlockRule', label: 'Exact Unlock Requirement' },
+    { key: 'residentDetails', label: 'Resident Specialists & Lore' },
+  ]}
+  pageSize={10}
+  placeholder="Search sanctums, dimensions, or questgivers..."
+/>
+
+---
+
+## Sanctum Progression Walkthrough
+
+### 1. Ember Sanctum (`Lv. 20` or Visit **The Nether**)
+- **Epithet**: *Bastion of the Nether Flame*
+- **Resident**: **Warden Torsten**
+- **Focus**: Commands Karsheim's infernal frontier contracts, Nether biome dungeon expeditions, and mid-tier fire-warded bounties.
+
+### 2. Deep Vault (`Lv. 30` or Visit **The Ancient Realm**)
+- **Epithet**: *Caverns of the Ancient Realm*
+- **Resident**: **Delver Brunhilde**
+- **Focus**: Leads deep subterranean excavations, Ancient Realm surveys, and buried-vault expeditions beneath bedrock.
+
+### 3. Astral Sanctum (`Lv. 40` or Visit **The End**)
+- **Epithet**: *Observatory of the End Void*
+- **Resident**: **Seer Adelheid**
+- **Focus**: Tracks void anomalies across BetterEnd and the End Biome Sanctums, preparing heroes for high-tier arcane and void encounters.
+
+### 4. Atlas War-Room (`Lv. 50` or Visit **The Atlas Fracture**)
+- **Epithet**: *Chart-Hall of the Fracture*
+- **Resident**: **Cartographer Albrecht**
+- **Focus**: Coordinates Relic Tablet expeditions, Mythic+ Keystone pushes, and Star-Chart Constellation mastery inside the [Fracture Realm](/Adventure-Pack/realms/world-and-seasons/#fracture-maps--atlas-constellation-tree).
+
+### 5. Wyrd Conclave (`Lv. 60` or Visit **The Wyrd**)
+- **Epithet**: *Conclave of the Wyrd Horizons*
+- **Residents**: **Artificer Kaspar** & **Surveyor Linnea**
+- **Focus**: The only dual-resident Sanctum—bridges field cartography across all 15 metallic biomes of [The Wyrd](/Adventure-Pack/realms/the-wyrd/) with Wyrd-forged artificery and subterranean Mega-Dungeon hunts.
+
+### 6. Frost & Tempest Bastion (`Lv. 70` Pure Combat Milestone)
+- **Epithet**: *Hall of Hoarfrost & Storm*
+- **Resident**: **Skald Sigrid**
+- **Focus**: Preserves heroic sagas and high-end elemental mastery trials for hardened veterans pushing beyond Lv. 70.
+
+### 7. Celestial Reliquary (`Lv. 80` Pure Combat Milestone)
+- **Epithet**: *Vault of Titan Relics*
+- **Resident**: **Reliquary Master Ulrich**
+- **Focus**: Guards Karsheim's apex titan relic contracts, high-bracket Mythic hunts, and late-endgame unique gear pursuits.
+
+### 8. Sovereign Hall of Echoes (`Lv. 90` Pure Combat Milestone)
+- **Epithet**: *Seat of the High Marshal*
+- **Resident**: **High Marshal Lothar**
+- **Focus**: The culminating seat of Karsheim's military command—issues the final Act VI **Warden of Karsheim** trials for champions approaching the **Lv. 100** level cap.

@@ -1,0 +1,133 @@
+---
+title: Tiers & Gear Sets
+description: Explore AdventurePack v2.0.2's 5 Gear Tiers (Novice to Celestial), 3 Armor Archetypes, 9 specialized Armor Subsets, and the complete searchable database of all 52 Gear Sets.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import StatPill from '../../../components/StatPill.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import gearData from '../../../data/gear.json';
+
+export const dropTierLabels = {
+  OVERWORLD: 'Overworld',
+  NETHER: 'Nether',
+  END_ANCIENT: 'The End & Ancient',
+  WYRD_ENDGAME: 'The Wyrd (Endgame)',
+};
+
+export const gearSetRows = gearData.gearSets.map((s) => ({
+  id: s.id,
+  name: s.name,
+  dropTier: dropTierLabels[s.dropTier] || s.dropTier,
+  dropRegion: s.dropRegion,
+  maxPieces: s.maxPieces,
+  breakpoints: (s.tiers || []).map((t) => `${t.pieces}pc`).join(' / '),
+  flavor: s.flavor || '',
+  keywords: s.keywords || [],
+  tierBonuses: (s.tiers || []).map((t) => `${t.pieces}-Piece Bonus: ${t.summary}`),
+  bonusesSearchText: (s.tiers || []).map((t) => `${t.pieces}-piece ${t.summary}`).join(' '),
+}));
+
+<div class="ap-stat-row">
+  <StatPill label="Gear Tiers" value="5 Tiers (1.0× → 4.2×)" tone="gold" />
+  <StatPill label="Armor Archetypes" value="3 Classes · 9 Subsets" tone="frost" />
+  <StatPill label="Gear Sets" value="52 Collectible Sets" tone="amethyst" />
+  <StatPill label="Level Range" value="Lv. 1 – Lv. 100" tone="emerald" />
+</div>
+
+Armor and weapons in AdventurePack progress across **5 canonical Gear Tiers** aligned with your RPG Combat Level (`Lv. 1` to `Lv. 100`), split across **3 Armor Archetypes** and **9 specialized Subsets**, and crowned by **52 multi-piece Gear Sets** that drop across the Overworld, Nether, End, and Wyrd.
+
+---
+
+## The 5 Gear Tiers
+
+Each tier scales base armor, weapon damage, and affix budgets smoothly while gating full effectiveness to your RPG Combat Level (wielding weapons above your Combat Level applies a `0.65×` soft penalty until you reach the tier's floor).
+
+| Tier | Numeral | Title | Level Band | Base Stat Multiplier | Progression Milestone |
+| :---: | :---: | :--- | :---: | :---: | :--- |
+| **Tier 1** | `I` | **Novice** | `Lv. 1 – 20` | **`1.00×`** | Overworld starter realms & entry workshops |
+| **Tier 2** | `II` | **Apprentice** | `Lv. 20 – 40` | **`1.55×`** | Deep Overworld, early Biome Dungeons & Nether prep |
+| **Tier 3** | `III` | **Journeyman** | `Lv. 40 – 60` | **`2.25×`** | Nether realms, mid-tier Biome Dungeons & trials |
+| **Tier 4** | `IV` | **Master** | `Lv. 60 – 80` | **`3.10×`** | End & Ancient sanctums, Ptericlea & Archmage synthesis |
+| **Tier 5** | `V` | **Celestial** | `Lv. 80 – 100` | **`4.20×`** | The Wyrd endgame, Apex Bosses & guaranteed `★★★` weapon scaling |
+
+---
+
+## The 3 Armor Archetypes & 9 Subsets
+
+Every crafted and dropped Ancient armor set belongs to one of **3 Armor Archetypes** (each with its own dedicated 33-node [Gear Skill Tree](/Adventure-Pack/combat/skill-trees/)), further specialized into **9 distinct Subsets**:
+
+<CardGrid>
+  <Card title="Cloth Robes — Arcane & Support" icon="open-book">
+    **Core Identity**: `+Spell Power`, `+Max Mana`, `+Mana Regen`
+
+    - **Mage Robes** *(Arcanist Focus)*: `+Spell Damage`, `+Max Mana`, `+Cooldown Reduction`
+    - **Druid Robes** *(Botanical Focus)*: `+Health Regen`, `+Wisdom`, `+Vitality`, `+Evasion`
+    - **Witch Robes** *(Hexweaver Focus)*: `+Affliction Potency`, `+Lifesteal`, `+Spell Damage`
+  </Card>
+  <Card title="Leather Armor — Precision & Mobility" icon="rocket">
+    **Core Identity**: `+Evasion`, `+Attack Speed`, `+Critical Strike`
+
+    - **Assassin Garb** *(Shadow Focus)*: `+Critical Strike`, `+Crit Damage`, `+Armor Penetration`
+    - **Ranger Tunic** *(Windrunner Focus)*: `+Movement Speed`, `+Evasion`, `+Projectile Velocity`
+    - **Brawler Hide** *(Beast Focus)*: `+Attack Speed`, `+Vitality`, `+Tenacity`, `+Bleed`
+  </Card>
+  <Card title="Plate Armor — Bastion & Fury" icon="star">
+    **Core Identity**: `+Max Health`, `+Armor Rating`, `+Damage Reflection`
+
+    - **Juggernaut Plate** *(Colossus Focus)*: `+Armor Rating`, `+Max Health`, `+Damage Reduction`
+    - **Berserker Dreadplate** *(Bloodforged Focus)*: `+Melee Damage`, `+Execute Damage`, `+Fury Lifesteal`
+    - **Paladin Crusader Plate** *(Aegis Focus)*: `+Block Chance`, `+Shield Efficiency`, `+Holy Ward`
+  </Card>
+</CardGrid>
+
+<Aside type="tip" title="Mixing Subsets & Gear Sets">
+  You do not have to lock all four armor slots into a single subset. Mixing a **2-Piece Gear Set** with a build-defining Unique chestpiece or Runeword helm lets you stack set breakpoints alongside bespoke passive mechanics!
+</Aside>
+
+---
+
+## All 52 Gear Sets Database
+
+Filter the **52 Gear Sets** by **Drop Tier** (`Overworld`, `Nether`, `The End & Ancient`, `The Wyrd`) or **Drop Region**, or search for any stat, biome, mob keyword, or set bonus. Click any row to expand all piece-set bonuses (`2pc`, `3pc`, `4pc`), flavor lore, and biome/mob drop keywords.
+
+<CodexDatabase
+  id="gear-sets"
+  items={gearSetRows}
+  pageSize={52}
+  placeholder="Search all 52 Gear Sets by name, region, stat bonus, or biome..."
+  columns={[
+    { key: 'name', label: 'Gear Set', type: 'text' },
+    { key: 'dropTier', label: 'Drop Tier', type: 'badge' },
+    { key: 'dropRegion', label: 'Drop Region', type: 'text' },
+    { key: 'breakpoints', label: 'Set Tiers', type: 'code', width: '108px' },
+    { key: 'maxPieces', label: 'Max Pcs', type: 'number', width: '78px' },
+  ]}
+  filters={[
+    {
+      key: 'dropTier',
+      label: 'Drop Tier',
+      options: ['Overworld', 'Nether', 'The End & Ancient', 'The Wyrd (Endgame)'],
+    },
+    { key: 'dropRegion', label: 'Drop Region' },
+  ]}
+  searchKeys={[
+    'name',
+    'dropTier',
+    'dropRegion',
+    'flavor',
+    'keywords',
+    'bonusesSearchText',
+  ]}
+  detailKeys={[
+    { key: 'flavor', label: 'Set Lore' },
+    { key: 'tierBonuses', label: 'Piece-Set Bonuses' },
+    { key: 'dropRegion', label: 'Where to Farm' },
+    { key: 'keywords', label: 'Drop Biome & Mob Tags' },
+    { key: 'id', label: 'Set ID' },
+  ]}
+/>
+
+### Next Steps
+- Hunt build-defining legendaries and Mob Armor in [Uniques & Mob Armor](/Adventure-Pack/gear/uniques-and-mob-armor/).
+- Customize affixes, sockets, and Metamorphosis Runewords in [Affixes, Sockets & Runewords](/Adventure-Pack/gear/affixes-sockets-runewords/).

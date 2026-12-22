@@ -1,0 +1,134 @@
+---
+title: The Wyrd — Endgame Metallic Dimension
+description: Complete Lv. 40–100 endgame guide to The Wyrd — entry sanctuary rules, Secret Caches, 60+ Surface Structures, 15 subterranean Mega-Dungeons, and all 15 metallic biomes.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import StatPill from '../../../components/StatPill.astro';
+import worldData from '../../../data/world.json';
+
+export const wyrdRows = worldData.wyrdBiomes.map((b) => ({
+  index: b.index,
+  displayName: b.displayName,
+  summary: b.summary,
+  environmentalDynamic: b.environmentalDynamic,
+  monsters: b.monsters || [],
+  creatures: b.creatures || [],
+  biomeKey: b.biomeKey,
+  temperature: b.temperature,
+  palette: `Sky ${b.skyColor} · Fog ${b.fogColor} · Water ${b.waterColor}`,
+}));
+
+<BannerHeader
+  banner="images/banner_04_wyrd_realms.png"
+  title="The Wyrd — Metallic Endgame Frontier"
+  subtitle="An alien planetary crust forged entirely of iron, oxidized copper, quicksilver, obsidian, and gilded spires. Enter at Lv. 40 — endure all the way to Lv. 100."
+  stats={[
+    { label: 'Required Level', value: 'Lv. 40+' },
+    { label: 'Mob Scaling', value: 'Lv. 40 – 100' },
+    { label: 'Metallic Biomes', value: String(worldData.wyrdBiomes.length) },
+    { label: 'Mega-Dungeons', value: '15 Subterranean' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Entry Sanctuary" value="10-Block Safe Zone" tone="emerald" />
+  <StatPill label="Mob Clear Radius" value="16 Blocks at (0,0)" tone="frost" />
+  <StatPill label="Surface Structures" value="60+ Jigsaw Ruins" tone="gold" />
+  <StatPill label="Hall of Realms" value="Unlocks Wyrd Conclave" tone="amethyst" />
+</div>
+
+**The Wyrd** (`adventurepack_realm:the_wyrd`) is the crowning open-world endgame dimension of AdventurePack—the very cataclysmic realm that forced Karsheim's High Council to sever the city into the sky three centuries ago. Use `/wyrd info` in-game anytime for a quick biome roster.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/05_wyrd_dimension_boneyards.webp',
+      caption: 'Calcified Boneyards — colossal leviathan skeletons and crimson basins across metallic plains',
+      alt: 'The Wyrd Calcified Boneyards Biome',
+    },
+    {
+      src: 'images/screenshots/06_wyrd_dimension_gilded_spires.webp',
+      caption: 'Gilded Spirelands — towering golden monoliths bathed in solar mirror haze',
+      alt: 'The Wyrd Gilded Spirelands Biome',
+    },
+  ]}
+/>
+
+---
+
+## Lv. 40–100 Endgame Rules & Entry Sanctuary
+
+- **Combat Level Gate**: Requires **Combat Level 40+** to enter. Monsters scale dynamically from **Lv. 40 to Lv. 100** using **60% radial distance** (up to `2,000m` from origin) combined with **40% subterranean depth** below `Y = 64`.
+- **Pure Wyrd Ecosystem**: Non-Wyrd vanilla and Overworld mobs are automatically suppressed—only native Wyrd creatures and the three planar Aberrations (*Rift Seeker*, *Wyrm Blight Burrower*, and *Aberration Mindweaver*) inhabit the crust.
+- **10-Block Entry Sanctuary around `(0, 0)`**:
+  - Arrival automatically preloads chunks around `(0, 0)` and establishes a linked 4×5 return portal on a safe landing pad.
+  - Inside `|X| ≤ 10` and `|Z| ≤ 10`, survival players cannot break or place blocks and **PvP damage is disabled**, guaranteeing a permanent grief-free beachhead.
+  - Hostile non-persistent mobs are cleared within a **16-block radius** (`|X| ≤ 16, |Z| ≤ 16`) so you never spawn directly inside an ambush.
+- **Instant Wyrd Conclave Unlock**: Your very first step into The Wyrd permanently unlocks the **Wyrd Conclave** inside Karsheim's [Hall of Realms](/Adventure-Pack/karsheim/hall-of-realms/) (Artificer Kaspar & Surveyor Linnea) even before Combat Level 60!
+
+---
+
+## Secret Caches, Surface Structures & Subterranean Mega-Dungeons
+
+Exploration in The Wyrd pays off at every elevation:
+
+- **Wyrd Secret Caches (`wyrd_secret_cache`)**: Every single one of the 15 Wyrd biomes embeds hidden **Secret Cache** treasure vaults loaded with Lootr-safe high-tier loot, crafting alloys, and **Bracket IV–V Discoverable Blueprint Scrolls**. Use your **Arcane Sight (`V`)** and **Echo Pulse (`R`)** to spot concealed vaults!
+- **60+ Architectural Surface Structures (75 Modular Jigsaw Archetypes)**: Across all 15 biomes, surface and shallow-crust ruins spawn across 5 distinct themes (**Spire**, **Dome**, **Rig**, **Gate**, and **Vault**—built from interlocking 3D templates with native Wyrd spawners and treasure alcoves).
+- **15 Colossal Subterranean Wyrd Mega-Dungeons**: Beneath each biome lies a rare multi-chamber underground fortress (*Ferrum Sepulcher*, *Verdigris Vat*, *Quicksilver Amalgam*, *Adamantine Security*, *Antichamber Neural*, *Gilded Order*, and more) featuring a Two-Story Central Citadel Hub, 4-Gate Boss Colosseum Arena, Deep Core Reactor Rotunda, and a 6-Chest High-Security Reliquary Vault.
+- **15 Wyrd Gear Sets & Transformation Runewords**: Each biome feeds its own endgame Set pieces and chestplate 5-rune Metamorphosis Runewords (`HOVER`, `MANTI`, `GLIDE`, `CRABS`, `FORGE`, `TALON`, `PRISM`, `PYRES`, `ECHOS`, `ABYSS`, `DUNES`, `VOLTS`, `FIEND`, `VAULT`, `SOLAR`).
+
+---
+
+## Interactive Database: All 15 Wyrd Biomes
+
+Click any biome row to view its native wildlife, registry ID, temperature, and atmospheric color profile.
+
+<CodexDatabase
+  id="wyrd-biomes"
+  items={wyrdRows}
+  columns={[
+    { key: 'index', label: '#', type: 'number', width: '3rem' },
+    { key: 'displayName', label: 'Wyrd Biome', type: 'text' },
+    { key: 'environmentalDynamic', label: 'Unique Environmental Mechanic', type: 'text' },
+    { key: 'summary', label: 'Terrain Profile', type: 'text' },
+    { key: 'monsters', label: 'Hostile Fauna', type: 'list' },
+  ]}
+  searchKeys={['displayName', 'summary', 'environmentalDynamic', 'monsters', 'creatures', 'biomeKey']}
+  detailKeys={[
+    { key: 'creatures', label: 'Ambient Creatures' },
+    { key: 'biomeKey', label: 'Biome Registry Key' },
+    { key: 'temperature', label: 'Temperature' },
+    { key: 'palette', label: 'Sky / Fog / Water Palette' },
+  ]}
+  pageSize={15}
+  placeholder="Search all 15 Wyrd biomes, mechanics, or monsters..."
+/>
+
+---
+
+## Biome Field Guide & Environmental Mechanics
+
+<Aside type="tip" title="Adapt Your Mount & Movement to Each Biome">
+The Wyrd rewards mobility mastery: bring a **Wyrd Maglev Skimmer**, **Verdigris Clockwork Strider**, **Foundry Forge Juggernaut**, **Deepsilver Hydro-Nautilus**, or **Neural Aether-Drake** (see [Mounts](/Adventure-Pack/companions/mounts/)) to exploit each biome's physics!
+</Aside>
+
+1. **Galvanized Steppes** (`wyrd_ferrum_flats`) — *Frictionless Glide & Kinetic Skidding*: Vast grey iron plains where sprint momentum slides across polished plating; stalked by *Runestone Skimmers* alongside *Compass Beetles* and *Needle Hoppers*.
+2. **Cupric Tanglewood** (`wyrd_verdigris_arbor`) — *Static Canopy Leaping vs. Grounded Lightning*: Oxidized copper hills crowned by metallic trees; stay elevated across canopies to dodge grounded lightning surges while fending off *Patina Mantises*.
+3. **Mercurial Basin** (`wyrd_quicksilver_basin`) — *Surface Tension Skipping & Trampoline Buoyancy*: Liquid quicksilver lakes bounce fast-moving travelers across chrome shores guarded by *Quicksilver Skiff-Gliders* and *Amalgam Cores*.
+4. **Corrosion Slaglands** (`wyrd_corrosion_slaglands`) — *Brittle Slag & Corrosive Gas Pockets*: Rusted craters laced with crying obsidian and toxic fumes; home to *Rust Grubs*, *Scrap Vultures*, *Slag Crabs*, and *Wyrm Blight Burrowers*.
+5. **Foundry Ridges** (`wyrd_foundry_crags`) — *Geothermal Geysers & Tectonic Cooling Pulse*: Molten crags that erupt in rhythmic updrafts and cooling pulses; watch for *Magma Salamanders* and passive *Furnace Striders*.
+6. **Needle Highgrounds** (`wyrd_needle_highgrounds`) — *Low Gravity & Aerial Slipstreams*: Floating metal mesas and needle spires where low gravity extends leaps and aerial slipstreams launch players between islands patrolled by *Needle Falcons*, *Clockwork Puffer Automatons*, and *Aberration Mindweavers*.
+7. **Adamantine Vaults** (`wyrd_adamantine_vaults`) — *Prismatic Light Echoes*: Rare diamond-lattice caverns pulsing with refractive energy beams; inhabited by *Prism Crawlers*, *Rift Seekers*, and *Facet Beetles*.
+8. **Pyretic Caldera** (`wyrd_magma_caldera`) — *Ash-Surfing on Slopes & Volcanic Tremor*: Towering volcanic cones where descending ash slopes accelerates movement between seismic tremors; prowled by *Cinder Wurms*, *Caldera Igniters*, and *Pumice Rollers*.
+9. **The Antichamber** (`wyrd_antichamber`) — *Dead Silence & Sonar Footsteps*: Sterile polished quartz plains and deep geometric halls where footsteps echo like sonar pings, alerting *Echo Stalkers*, *Tuning Crawlers*, and *Aberration Mindweavers*.
+10. **Deepsilver Abyss** (`wyrd_deepsilver_abyss`) — *Abyssal Freezing vs. Hydrothermal Express Vents*: Luminous white-water ocean where deep cold drains warmth unless you ride glowing thermal vents past *Pressure Crabs*.
+11. **Ferrite Dunes** (`wyrd_ferrite_dunes`) — *Quicksand Sinking vs. Dune Momentum Surfing*: Metallic sand deserts that pull stationary heroes down while rewarding high-speed ridge surfing past *Dune Vipers*, *Magnetic Antlions*, and *Ferro Tumbleweeds*.
+12. **Redstone Rigs** (`wyrd_redstone_rigs`) — *The 10-Second City Power Pulse & Pneumatic Lifts*: Abandoned industrial ruins that surge every 10 seconds to energize pneumatic vertical lifts amidst *Conduit Leeches*, *Spire-Tower Sentries*, and *Pneumatic Couriers*.
+13. **Calcified Boneyards** (`wyrd_calcified_boneyards`) — *Leviathan Ribcage Sanctuaries*: Bone-and-iron wastes with crimson water where giant fossilized ribcages shelter travelers from *Ossuary Scuttlers*, *Marrow Fiends*, *Ribcage Weavers*, and *Wyrm Blight Burrowers*.
+14. **Obsidian Vaults** (`wyrd_obsidian_vaults`) — *Seismic Fault Cracking & Kinetic Breaching*: Flat dark-obsidian crust concealing subterranean strongboxes; seismic faults split open pathways guarded by *Vault Sentries*, *Seismic Breakers*, *Ratchet Scarabs*, and *Rift Seekers*.
+15. **Gilded Spirelands** (`wyrd_gilded_spires`) — *Solar Mirror Beams & Shadow Cooling*: Radiant golden needle towers focus searing mirror beams—step into spire shadows to cool off while battling *Mirage Stalkers*, *Sundial Hawks*, and *Aberration Mindweavers*.

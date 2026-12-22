@@ -1,0 +1,189 @@
+---
+title: Quest Codex v10
+description: Complete searchable Quest Codex v10 for AdventurePack v2.0.2 — 37 Chapters & Categories, all 380 Quests, Prologue & NPC chains, Daily/Weekly/Repeatable Bounties, 5 Reward Chest Tiers, and full task & reward lookups.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import questsData from '../../../data/quests.json';
+
+export const repeatLabels = {
+  NONE: 'One-Time',
+  DAILY: 'Daily',
+  WEEKLY: 'Weekly',
+  REPEATABLE: 'Repeatable',
+};
+
+export const sourceLabels = {
+  PROLOGUE: 'Prologue',
+  NPC: 'NPC Quest',
+};
+
+export const dimLabels = {
+  'minecraft:the_nether': 'The Nether',
+  'minecraft:the_end': 'The End',
+  'adventurepack_realm:the_wyrd': 'The Wyrd',
+};
+
+export const questRows = questsData.quests.map((q) => {
+  const npcFlow =
+    q.giverNpcName && q.turnInNpcName && q.giverNpcName !== q.turnInNpcName
+      ? `${q.giverNpcName} → ${q.turnInNpcName}`
+      : q.giverNpcName || q.turnInNpcName || 'Prologue / Auto-Guided';
+
+  return {
+    id: q.id,
+    title: q.title,
+    subtitle: q.subtitle || '',
+    description: q.description || '',
+    categoryTitle: q.categoryTitle,
+    difficulty: q.difficulty,
+    sourceLabel: sourceLabels[q.source] || q.source,
+    repeatLabel: repeatLabels[q.repeatType] || q.repeatType,
+    requiredCombatLevel: q.requiredCombatLevel || 1,
+    dimensionLabel: q.requiredVisitedDimension
+      ? dimLabels[q.requiredVisitedDimension] || q.requiredVisitedDimension
+      : 'Any / Overworld',
+    npcFlow,
+    hiddenLabel: q.hidden ? 'Secret / Hidden Quest' : 'Standard Codex Entry',
+    dependencies: q.dependencies || [],
+    taskSummaries: q.taskSummaries || [],
+    rewardSummaries: q.rewardSummaries || [],
+    unlockedRecipes: q.unlockedRecipes || [],
+  };
+});
+
+export const sortedCategories = [...questsData.categories].sort(
+  (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
+);
+
+<BannerHeader
+  banner="images/banner_02_karsheim_quests.png"
+  title="Quest Codex v10"
+  subtitle="37 Chapters & 380 Handcrafted Quests Guiding Every Step from Awakening to The Wyrd"
+  stats={[
+    { label: 'Total Quests', value: String(questsData.stats.totalQuests) },
+    { label: 'Categories', value: String(questsData.stats.totalCategories) },
+    { label: 'Repeatable / Bounties', value: String(questsData.stats.repeatableQuests) },
+    { label: 'Hidden Secrets', value: String(questsData.stats.hiddenQuests) },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Open Quest Codex" value="[J]" tone="gold" />
+  <StatPill label="Pinned HUD Tracker" value="[K]" tone="amethyst" />
+  <StatPill label="Prologue / NPC" value={`${questsData.stats.bySource.PROLOGUE} / ${questsData.stats.bySource.NPC}`} tone="frost" />
+  <StatPill label="Reward Chests" value="5 Progressive Tiers" tone="emerald" />
+</div>
+
+The **Quest Codex v10** (`[J]`) is your living royal chronicle across all of AdventurePack v2.0.2. Covering **37 structured categories** and **380 quests**, it pairs narrative worldbuilding with clear mechanical signposts — leading you from your first waking breath in the Astral Keep through Karsheim's guild halls, all 12 professions, mounts, familiars, Biome Dungeons, and the endgame fractures of [The Wyrd](/Adventure-Pack/realms/the-wyrd/).
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/18_quest_codex_v10.webp',
+      caption: 'Quest Codex v10 ([J]) displaying chapter progression, objectives, and reward previews',
+    },
+    {
+      src: 'images/screenshots/25_karsheim_npc_dialogue.webp',
+      caption: 'Interactive Karsheim NPC dialogue with accept, turn-in, and lore branches',
+    },
+  ]}
+/>
+
+## How Quest Codex v10 Works
+
+<CardGrid>
+  <Card title="Codex [J] & Pinned Tracker [K]" icon="open-book">
+    Press **`[J]`** anywhere to browse unlocked chapters, claim completed rewards, and pin active objectives to your HUD. Toggle the compact on-screen **Pinned Quest Tracker** at any time with **`[K]`**.
+  </Card>
+  <Card title="Prologue (22) vs. NPC Quests (358)" icon="star">
+    The **22 Prologue Quests** guide you seamlessly through Chapter 0 and early survival automatically, while **358 NPC Quests** are accepted from and turned in to [Karsheim's 31 named citizens & guild masters](/Adventure-Pack/karsheim/npcs-and-merchants/).
+  </Card>
+  <Card title="Bounties & Item-Sink Requisitions" icon="rocket">
+    **{questsData.stats.repeatableQuests} Daily, Weekly, and Repeatable Quests** offer steady Silver payouts, profession XP, and **Item-Sink Requisitions** that turn surplus dungeon drops and artisan goods into endgame currencies.
+  </Card>
+  <Card title="5 Reward Chest Tiers" icon="approve-check">
+    Milestone quests and high-tier bounties award **Tier 1 through Tier 5 Reward Chests** packed with Silver, Runes, Support Gems, gear rolls, and [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/).
+  </Card>
+</CardGrid>
+
+<Aside type="tip" title="23 Hidden Secret Quests">
+  The Codex contains **{questsData.stats.hiddenQuests} hidden quests** that remain veiled in-game until you discover specific relics, visit secret sanctums, or reach advanced mastery thresholds — all 380 entries are searchable below if you want a spoiler-ready reference!
+</Aside>
+
+## Complete Quest Codex Database (380 Quests)
+
+Filter by **Category**, **Difficulty**, **Repeat Type**, **Quest Source**, or **Required Dimension**, search by NPC name, reward, or keyword, and **click any row** to expand the full lore description, NPC giver/turn-in, prerequisites, task list, and rewards!
+
+<CodexDatabase
+  id="quest-codex-v10-db"
+  items={questRows}
+  pageSize={40}
+  placeholder="Search quest title, NPC, task, reward, or lore..."
+  columns={[
+    { key: 'title', label: 'Quest', type: 'text' },
+    { key: 'categoryTitle', label: 'Category', type: 'text' },
+    { key: 'difficulty', label: 'Difficulty', type: 'badge' },
+    { key: 'requiredCombatLevel', label: 'Lv.', type: 'number', width: '3.5rem' },
+    { key: 'repeatLabel', label: 'Repeat', type: 'badge' },
+    { key: 'sourceLabel', label: 'Source', type: 'code' },
+    { key: 'npcFlow', label: 'NPC Giver / Turn-In', type: 'text' },
+  ]}
+  filters={[
+    { key: 'categoryTitle', label: 'Category' },
+    { key: 'difficulty', label: 'Difficulty', options: ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'] },
+    { key: 'repeatLabel', label: 'Repeat Type', options: ['One-Time', 'Daily', 'Weekly', 'Repeatable'] },
+    { key: 'sourceLabel', label: 'Source', options: ['Prologue', 'NPC Quest'] },
+    { key: 'dimensionLabel', label: 'Dimension', options: ['Any / Overworld', 'The Nether', 'The End', 'The Wyrd'] },
+  ]}
+  searchKeys={[
+    'title',
+    'subtitle',
+    'description',
+    'categoryTitle',
+    'difficulty',
+    'npcFlow',
+    'taskSummaries',
+    'rewardSummaries',
+    'id',
+  ]}
+  detailKeys={[
+    { key: 'subtitle', label: 'Objective Summary' },
+    { key: 'description', label: 'Full Quest Lore & Briefing' },
+    { key: 'npcFlow', label: 'Quest Giver → Turn-In NPC' },
+    { key: 'dimensionLabel', label: 'Required Visited Dimension' },
+    { key: 'taskSummaries', label: 'Required Tasks' },
+    { key: 'rewardSummaries', label: 'Rewards' },
+    { key: 'dependencies', label: 'Prerequisite Quest IDs' },
+    { key: 'unlockedRecipes', label: 'Unlocked Recipes' },
+    { key: 'hiddenLabel', label: 'Codex Visibility' },
+  ]}
+/>
+
+## All 37 Quest Categories Overview
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Category / Chapter</th>
+      <th>Quests</th>
+      <th>Summary</th>
+    </tr>
+  </thead>
+  <tbody>
+    {sortedCategories.map((cat, idx) => (
+      <tr>
+        <td>{idx + 1}</td>
+        <td><strong>{cat.title}</strong></td>
+        <td><code>{cat.questCount}</code></td>
+        <td>{cat.description}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

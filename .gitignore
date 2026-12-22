@@ -1,0 +1,17 @@
+# Build output
+dist/
+
+# Generated Astro types & cache
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS artifacts
+.DS_Store
+Thumbs.db

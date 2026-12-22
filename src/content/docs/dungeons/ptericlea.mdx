@@ -1,0 +1,131 @@
+---
+title: Ptericlea — Sunken Sun-Necropolis
+description: Deep-dive spotlight guide to AdventurePack's flagship Desert Sanctum Ptericlea — Seasonal Awakening Windows, Sun Relics, 3 Solar Obelisk Wardens, Colossal Boss Khepri-Ra, Scarab Mount Shrine, and full 3-page Chronicle.
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import dungeonsData from '../../../data/dungeons.json';
+
+export const ptericlea = dungeonsData.dungeons.find((d) => d.id === 'ptericlea');
+export const pLore = ptericlea.loreChronicle;
+
+<BannerHeader
+  banner="images/banner_03_dungeons_bosses.png"
+  title="Ptericlea — Sunken Sun-Necropolis"
+  subtitle="Flagship Desert Sanctum · First 5-Player Colossal Raid Fortress"
+  stats={[
+    { label: 'Entry Level', value: `Lv. ${ptericlea.minLevel}+` },
+    { label: 'Apex Boss', value: `Lv. ${ptericlea.bossLevel}` },
+    { label: 'Khepri-Ra HP', value: `${ptericlea.apexBossHpEstimate.toLocaleString('en-US')} HP` },
+    { label: 'Boss Phases', value: `${ptericlea.bossPhaseCount} Phases` },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Realm Tier" value="Overworld" tone="gold" />
+  <StatPill label="Recommended Party" value="5 Players" tone="amethyst" />
+  <StatPill label="Boss Mechanic" value={ptericlea.bossMechanicTitle} tone="crimson" />
+  <StatPill label="Prestige Mount" value={ptericlea.secretMountName} tone="emerald" />
+</div>
+
+Beneath the burning dunes of the Overworld and RPG Overworld lies **Ptericlea — Sunken Sun-Necropolis**, AdventurePack's flagship 5-player Biome Dungeon. Built by solar priests of a vanished dynasty, this enclosed limestone fortress serves as most adventuring parties' first true test against **Wing Wardens**, **Puzzle Pedestals**, and a **`9.0m` Colossal Apex Boss**.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/07_ptericlea_desert_dungeon.webp',
+      caption: 'The limestone obelisks and sun-carved corridors of Ptericlea — Sunken Sun-Necropolis',
+    },
+    {
+      src: 'images/screenshots/08_colossal_boss_khepri_ra.webp',
+      caption: 'Khepri-Ra, Sovereign of the Sunken Sun — towering 9.0m Colossal Apex Boss',
+    },
+  ]}
+/>
+
+## Seasonal Awakening Windows & Sun-Relics
+
+Unlike ordinary portals, Ptericlea demands solar alignment to tear open its permanent rift. You must stand under **open arid skies** in a matching desert or badlands biome (`desert`, `badlands`, `eroded_badlands`, or `wooded_badlands`) holding a **{ptericlea.relicItemName}** (<code>{ptericlea.relicItemId}</code>).
+
+| Season | Valid Awakening Window | World Tick Range | Notes |
+| :--- | :--- | :---: | :--- |
+| **Summer** | Any Daytime Hour | `0 .. 13500` | The solstice sun empowers the relic from dawn until sunset |
+| **Spring / Autumn / Winter** | High Noon | `4000 .. 8000` | Midday zenith window when the sun stands overhead |
+| **Spring / Autumn / Winter** | Golden Dusk | `11500 .. 13500` | Late-afternoon amber flare just before nightfall |
+
+<Aside type="tip" title="Permanent Rift Once Awakened">
+  You only need to hit the seasonal solar window **once**. The moment the **{ptericlea.relicItemName}** completes its alignment ritual, the desert rift becomes **permanent** for your world and refreshes every **45 minutes** on the standard [Biome Dungeon cycle](/Adventure-Pack/dungeons/biome-dungeons/).
+</Aside>
+
+## Dungeon Progression Walkthrough
+
+<Steps>
+1. **Breach the Outer Forecourt** — Clear the initial sandstone patrol packs (<code>Lv. {ptericlea.eliteLevel}</code>, ~{ptericlea.eliteHpEstimate.toLocaleString('en-US')} HP) and watch for solar beam vents and pressure traps along the main colonnade.
+2. **Conquer the Three Wings & Puzzle Pedestals** — Split or push together through the three cardinal wings. Each wing houses an ancient **Solar Puzzle Pedestal** guarded by a **`4.5m` (`2.5×` height) {ptericlea.miniBossDisplayName}** (<code>Lv. {ptericlea.miniBossLevel}</code>, ~{ptericlea.miniBossHpEstimate.toLocaleString('en-US')} HP).
+3. **Unseal the Locked Pharaoh's Hoard** — Completing the wing pedestals unlocks the side **Locked Wing** treasure chambers and drops the gilded barrier shielding the central Sanctuary of the Sun.
+4. **Defeat Khepri-Ra & Claim the Treasury** — Enter the central burial dome to confront **{ptericlea.bossDisplayName}** (<code>Lv. {ptericlea.bossLevel}</code>, ~{ptericlea.apexBossHpEstimate.toLocaleString('en-US')} HP). Victory unlocks the **Pharaoh's Hoard ({ptericlea.hoardName})** and grants access to the hidden **Scarab Mount Shrine**.
+</Steps>
+
+## Boss Encounter: {ptericlea.bossDisplayName}
+
+**{ptericlea.bossDisplayName}** is a towering **`9.0m` (`5×` height)** Colossal Apex Boss fought across **{ptericlea.bossPhaseCount} distinct phases** centered on its signature mechanic: **{ptericlea.bossMechanicTitle}**.
+
+<CardGrid>
+  <Card title="Phase 1 — Solar Vanguard" icon="sun">
+    Khepri-Ra opens with wide sweeping glaive arcs and targeted sun-lances. Keep the tank facing the boss away from casters so frontal cleaves never clip your backline.
+  </Card>
+  <Card title="Phase 2 — Eclipse Mirage" icon="moon">
+    At reduced health, Khepri-Ra conjures shimmering desert mirages and solar obelisk tethers. Focus down active mirage anchors swiftly to prevent stacking radiance burns across the party.
+  </Card>
+  <Card title="Phase 3 — Zenith Supernova" icon="warning">
+    In the final phase, Khepri-Ra channels **Zenith Supernova**, bathing the arena in lethal solar waves. Break line-of-sight behind surviving sanctuary pillars, pop defensive skill-tree cooldowns, and burn through the final shield bar.
+  </Card>
+  <Card title="Party Preparation" icon="star">
+    Bring Fire/Solar mitigation, AoE cleansing or healing sustain, and Lv. 20+ [Tiers & Gear Sets](/Adventure-Pack/gear/tiers-and-sets/) or [Runewords](/Adventure-Pack/gear/affixes-sockets-runewords/). Frost and Water elemental reactions excel during Zenith phases.
+  </Card>
+</CardGrid>
+
+## Locked Pharaoh's Hoard, Uniques & Scarab Mount Shrine
+
+Clearing Ptericlea's Locked Wing vaults and Boss Treasury (**{ptericlea.hoardName}**) yields Lootr-instanced drops for every party member:
+
+### Exclusive Ptericlea Uniques
+
+<table>
+  <thead>
+    <tr>
+      <th>Unique Item</th>
+      <th>Item ID</th>
+      <th>Drop Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    {ptericlea.exclusiveUniqueNames.map((name, idx) => (
+      <tr>
+        <td><strong>{name}</strong></td>
+        <td><code>{ptericlea.exclusiveUniqueIds[idx]}</code></td>
+        <td>Locked Pharaoh's Hoard &amp; Khepri-Ra Treasury</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+### Secret Scarab Mount Shrine
+
+Behind Khepri-Ra's throne room stands the **Scarab Mount Shrine**. Bring **3× {ptericlea.shardName}** (<code>{ptericlea.shardId}</code>) collected from Ptericlea runs to forge the **{ptericlea.secretMountName}** (<code>{ptericlea.secretMountTokenId}</code>), summoning the **Gilded Sun-Scarab of Ptericlea** — an armored desert prestige mount with a **24-hour shrine cooldown**. Read more in the [Mounts & Royal Stable Guide](/Adventure-Pack/companions/mounts/).
+
+## Full 3-Page Lore Chronicle: *{pLore.title}*
+
+*{pLore.subtitle}* — Authored by **{pLore.author}** *(12% drop chance from Overworld desert structure & dungeon chests)*
+
+<CardGrid>
+  {pLore.pages.map((page, index) => (
+    <Card title={`Page ${index + 1} of ${pLore.pages.length}`} icon="open-book">
+      {page}
+    </Card>
+  ))}
+</CardGrid>

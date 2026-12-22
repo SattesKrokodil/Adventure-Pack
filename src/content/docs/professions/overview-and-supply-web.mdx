@@ -1,0 +1,253 @@
+---
+title: Professions Overview & Supply Web
+description: Complete guide to AdventurePack v2.0.2's 12 Professions (6 Gathering + 6 Crafting), 8 Cross-Profession Synergies, 33-Link Supply Web, 10 Crafting Stations, 3 Living Homestead Stations, 6 Hybrid Botanicals, and Workshop Resonance.
+---
+
+import { Aside, Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import profData from '../../../data/professions.json';
+
+export const profNameMap = Object.fromEntries(
+  profData.professions.map((p) => [p.id, p.name])
+);
+
+export const professionRows = profData.professions.map((p) => ({
+  icon: p.icon,
+  name: p.name,
+  role: p.role,
+  maxLevel: p.maxLevel,
+  xpTriggerCount: p.xpTriggerCount,
+  description: p.description,
+  milestoneList: (p.milestones || []).map(
+    (m) => `Lv. ${m.level} (${m.title}): ${m.desc}`
+  ),
+}));
+
+export const supplyWebRows = profData.supplyWeb.map((link, idx) => ({
+  index: idx + 1,
+  fromName: profNameMap[link.from] || link.from,
+  toName: profNameMap[link.to] || link.to,
+  materialLabel: link.materialLabel,
+}));
+
+export const hybridRows = profData.hybrids.map((h) => ({
+  displayName: h.displayName,
+  itemId: h.itemId,
+  baseCount: h.baseCount,
+  chanceLabel: `${Math.round((h.hybridChance || 0) * 100)}%`,
+  pairingCount: (h.pairings || []).length,
+  pairingList: (h.pairings || []).map(
+    (pair) => `${pair.parentAName} + ${pair.parentBName}`
+  ),
+}));
+
+<BannerHeader
+  banner="images/banner_05_professions_crafting.png"
+  title="Professions & Supply Web"
+  subtitle="12 Interconnected Artisanal Disciplines, Living Homesteads & Workshop Resonance"
+  stats={[
+    { label: 'Professions', value: '12 (6+6)' },
+    { label: 'Max Level', value: 'Lv. 100' },
+    { label: 'Supply Web Links', value: '33' },
+    { label: 'Workshop Types', value: '5' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="XP Formula" value="100 × (lvl - 1)^1.85" tone="gold" />
+  <StatPill label="Synergies" value="8 Cross-Discipline" tone="amethyst" />
+  <StatPill label="Hybrid Botanicals" value="6 Greenhouse Strains" tone="emerald" />
+  <StatPill label="Resonance Cap" value="+30% XP / +30% Yield" tone="frost" />
+</div>
+
+AdventurePack v2.0.2 elevates gathering and crafting into an interconnected artisan economy. Every player can master all **12 Professions** (6 Gathering + 6 Crafting) from **Level 1 to Level 100**, unlocking permanent character stat milestones, **8 Cross-Profession Synergies**, a **33-Link Cross-Profession Supply Web**, and **Workshop Resonance** rooms that reward thoughtful homestead architecture.
+
+<ShowcaseGallery
+  cols={3}
+  images={[
+    {
+      src: 'images/screenshots/12_artisan_crafting_workshop.webp',
+      caption: 'Grandmaster Artisan Workshop stacked with resonance stations and decor',
+    },
+    {
+      src: 'images/screenshots/19_professions_artisan_codex.webp',
+      caption: 'Professions Artisan Codex tracking levels, milestones, and skill trees',
+    },
+    {
+      src: 'images/screenshots/20_professions_supply_web.webp',
+      caption: 'Interactive 33-Link Cross-Profession Supply Web inside the Master Hub',
+    },
+  ]}
+/>
+
+## The 12 Professions (Lv. 1–100)
+
+All 12 Professions advance along a unified progression curve: **`XP Required = 100 × (lvl - 1)^1.85`**. Each discipline awards permanent milestone titles and RPG combat/utility stats at **Levels 10, 25, 50, 75, and 100**. Click any profession row below to inspect all 5 milestone perks!
+
+<CodexDatabase
+  id="professions-list-db"
+  items={professionRows}
+  pageSize={12}
+  placeholder="Search profession, role, or milestone perk..."
+  columns={[
+    { key: 'icon', label: 'Icon', type: 'icon' },
+    { key: 'name', label: 'Profession', type: 'text' },
+    { key: 'role', label: 'Role', type: 'badge' },
+    { key: 'maxLevel', label: 'Cap', type: 'number' },
+    { key: 'xpTriggerCount', label: 'XP Triggers', type: 'number' },
+    { key: 'description', label: 'Discipline Summary', type: 'text' },
+  ]}
+  filters={[
+    { key: 'role', label: 'Role', options: ['Gathering', 'Crafting'] },
+  ]}
+  searchKeys={['name', 'role', 'description', 'milestoneList']}
+  detailKeys={[
+    { key: 'description', label: 'Overview' },
+    { key: 'milestoneList', label: 'Level 10–100 Milestone Perks' },
+  ]}
+/>
+
+## 8 Cross-Profession Synergies & Grand Artisan Mastery
+
+Leveling paired professions unlocks **8 Cross-Profession Synergies** that scale across four tiers based on the lower level of the two linked disciplines:
+
+- **Synergy Tiers**: **T1** `+5%` · **T2** `+10%` · **T3** `+16%` · **T4** `+24%`
+- **Grand Artisan Mastery**: Raising multiple professions to endgame mastery grants global account-wide crafting & gathering multipliers of **`+5%`**, **`+12%`**, and **`+20%`**.
+
+<table>
+  <thead>
+    <tr>
+      <th>Synergy Name</th>
+      <th>Linked Pair</th>
+      <th>Active Bonus</th>
+    </tr>
+  </thead>
+  <tbody>
+    {profData.synergies.map((syn) => (
+      <tr>
+        <td><strong>{syn.name}</strong></td>
+        <td>{profNameMap[syn.professionA] || syn.professionA} + {profNameMap[syn.professionB] || syn.professionB}</td>
+        <td>{syn.bonusDescription}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## 33-Link Cross-Profession Supply Web
+
+No artisan stands alone: raw ores, hides, rare fish, salvaged essences, and botanicals flow across **33 distinct Supply Web links** feeding recipes across all six crafting trades. Filter by **Source Profession** or **Target Profession** to trace any ingredient chain.
+
+<CodexDatabase
+  id="supply-web-db"
+  items={supplyWebRows}
+  pageSize={35}
+  placeholder="Search material, source profession, or target profession..."
+  columns={[
+    { key: 'index', label: '#', type: 'number', width: '3rem' },
+    { key: 'fromName', label: 'Source Profession', type: 'badge' },
+    { key: 'toName', label: 'Target Profession', type: 'badge' },
+    { key: 'materialLabel', label: 'Supplied Materials & Reagents', type: 'text' },
+  ]}
+  filters={[
+    { key: 'fromName', label: 'Source Profession' },
+    { key: 'toName', label: 'Target Profession' },
+  ]}
+  searchKeys={['fromName', 'toName', 'materialLabel']}
+/>
+
+## 10 Crafting Stations & 3 Living Homestead Stations
+
+### 10 Core Crafting Stations
+
+Nine dedicated **Profession Stations** — **Smithing Station**, **Alchemy Station**, **Cooking Station**, **Inscribing Station**, **Engineering Workbench**, **Tannery Bench**, **Salvaging Table**, **Herbalist Drying Rack**, and **Exploration Cartography Table** — pair with the **4-Tier Spellforge** (see [Spellforge & Runes](/Adventure-Pack/magic/spellforge-and-runes/)) to anchor your crafting hall.
+
+### 3 Zero-Ticker Living Homestead Stations
+
+Designed for multiplayer server performance, AdventurePack's three **Living Homestead Stations** calculate growth, production, and buffs via timestamp deltas (**zero background tick lag!**):
+
+<CardGrid>
+  <Card title="Alchemy Greenhouse Planter" icon="sun">
+    Cross-breed natural herbs and mystical essences to cultivate **6 Hybrid Botanicals** used in endgame elixirs, familiar favorite foods, and mythic blueprints.
+  </Card>
+  <Card title="Virtual Ranch Sanctuary" icon="heart">
+    House livestock and beast lineages without spawning entity-lagged pens — generating steady hides, milk, wool, and culinary meats purely through timestamp simulation.
+  </Card>
+  <Card title="Hall of Triumph Boss Trophy Pedestal (T1–T5)" icon="star">
+    Display conquered dungeon boss trophies across **Tiers 1 through 5** to radiate persistent homestead combat and profession blessings across your sanctuary.
+  </Card>
+</CardGrid>
+
+### 6 Hybrid Botanicals (Alchemy Greenhouse Planter)
+
+Click any Hybrid Botanical row to inspect every valid **Parent A + Parent B** cross-breeding recipe!
+
+<CodexDatabase
+  id="hybrid-botanicals-db"
+  items={hybridRows}
+  pageSize={10}
+  placeholder="Search hybrid botanical or parent herb..."
+  columns={[
+    { key: 'displayName', label: 'Hybrid Botanical', type: 'text' },
+    { key: 'chanceLabel', label: 'Hybrid Chance', type: 'badge' },
+    { key: 'baseCount', label: 'Yield', type: 'number' },
+    { key: 'pairingCount', label: 'Valid Pairings', type: 'number' },
+    { key: 'itemId', label: 'Item ID', type: 'code' },
+  ]}
+  searchKeys={['displayName', 'itemId', 'pairingList']}
+  detailKeys={[
+    { key: 'pairingList', label: 'Valid Cross-Breeding Pairings (Parent A + Parent B)' },
+  ]}
+/>
+
+## Workshop Resonance (5 Workshop Types)
+
+Building an authentic workspace around your stations directly empowers every craft! Whenever you craft at a Profession Station, the engine scans a **`13×7×13` volume** centered on the station and awards points based on thematic furniture, tools, and companion benches, unlocking **Resonance Tiers T0 through T4**:
+
+| Resonance Tier | Minimum Score | Workshop Title | Profession XP | Bonus Yield | Quality Tier Bonus | Catalyst Save Chance |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **T0** | 0–3 | Unattuned Bench | +0% | +0% | +0 | 0% |
+| **T1** | 4+ | Apprentice Workshop | +8% | +8% | +0 | 0% |
+| **T2** | 9+ | Journeyman Workshop | +15% | +15% | +1 | 6% |
+| **T3** | 16+ | Master Workshop | +22% | +22% | +1 | 12% |
+| **T4** | 24+ | Grandmaster Sanctum | **+30%** | **+30%** | **+2** | **20%** |
+
+<Aside type="tip" title="Mix Companion Stations for Fast T4 Grandmaster Sanctums">
+  Every workshop awards bonus points for placing **Companion Stations** within the `13×7×13` scan box — combining a Forge, Alchemical Lab, and Tannery in one open-plan guild hall lets multiple benches reach **24+ points (T4)** simultaneously!
+</Aside>
+
+### Full Block Scoring Rules by Workshop Type
+
+<Tabs>
+  {profData.workshops.map((ws) => (
+    <TabItem label={ws.displayName}>
+      <p>
+        <strong>{ws.displayName}</strong> — Maximum possible resonance score: <strong>{ws.maxPossibleScore} pts</strong> (T4 Grandmaster Sanctum requires <strong>24 pts</strong>).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Qualifying Block / Feature</th>
+            <th>Points / Block</th>
+            <th>Max Count</th>
+            <th>Max Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ws.rules.map((rule) => (
+            <tr>
+              <td><strong>{rule.displayName}</strong></td>
+              <td>+{rule.pointsPerBlock}</td>
+              <td>{rule.maxCount}</td>
+              <td>{rule.maxPoints} pts</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TabItem>
+  ))}
+</Tabs>
+
+Continue your artisanal training with [Gathering Minigames](/Adventure-Pack/professions/minigames/) and the [60 Discoverable Blueprints Codex](/Adventure-Pack/professions/discoverable-blueprints/).

@@ -1,0 +1,122 @@
+---
+title: Getting Started (Lv. 1–10 Roadmap)
+description: Your complete early-game progression roadmap from Chapter 0 in the Astral Keep through the RPG Overworld Safe Zone to crafting the Citadel Waystone and arriving in Karsheim.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+
+<BannerHeader
+  banner="images/banner_02_karsheim_quests.png"
+  title="Lv. 1–10 Awakening Roadmap"
+  subtitle="From the mob-free sanctuary of the Astral Keep across the RPG Overworld frontier to the floating gates of Karsheim."
+  stats={[
+    { label: 'Starting Level', value: 'Lv. 1' },
+    { label: 'Safe Zone Radius', value: '0 – 300m' },
+    { label: 'Karsheim Unlock', value: 'Lv. 10' },
+    { label: 'Starter Quests', value: '22 Prologue' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Open Quest Codex" value="Press [J]" tone="gold" />
+  <StatPill label="Open Master Hub" value="Press [U]" tone="amethyst" />
+  <StatPill label="Quick Radial Wheel" value="Hold [0]" tone="frost" />
+</div>
+
+AdventurePack is built around a guided, zero-frustration progression curve. Follow the five milestones below to go from your first footsteps at **Level 1** to unlocking **Karsheim — The Vanished City** and your first **3D Mount** at **Level 10**.
+
+---
+
+## Step 1: Chapter 0 — Awakening in the Astral Keep
+
+When you spawn into a new world, you begin in the **Safe Overworld** (anchored around the **Astral Keep** sanctuary):
+
+- **Mob-Free Sanctuary**: Hostile RPG monsters, elites, mutations, and mob spells are completely disabled (`Lv. 1` peaceful haven).
+- **Root Prologue Quest**: Press **`J`** to open the **Quest Codex** (or press **`U`** → **Quests**) and begin the single root quest **`tutorial_stasis_revival`**. The 22 Prologue quests walk you cleanly through your first weapon, Master Hub attributes, gathering tools, and your gateway into the combat realm.
+- **Equip Your Starter Kit**: Place your primary weapon in **Hotbar Slot 1** (marked with the gold **`MAIN`** badge). Eating food, drinking potions, or placing torches in slots 2–9 will **never** trigger the 15-second weapon-swap cooldown.
+- **No Vanilla Enchanting**: Notice there is no Enchanting Table progression here—all power comes from **Weapon Skill Trees**, **Gem Socketing**, **Affix Orbs**, **Runewords**, and **Spellforge Magic**.
+
+---
+
+## Step 2: Entering the RPG Overworld
+
+Once you finish your opening sanctuary steps, step through the realm gateway into the **RPG Overworld** (`adventurepack_realm:rpg_overworld`), your primary **Lv. 1–20** hunting ground.
+
+### The Radial Safe Zone & Frontier Ramp (`0m → 2,500m`)
+
+Unlike chaotic modpacks that spawn Lv. 40 bosses outside your front door, the RPG Overworld uses a smooth mathematical radial curve centered at `(0, 0)`:
+
+| Distance from `(0, 0)` | Zone Name | Surface Mob Level | Custom AP Mobs | Mutations | Elites | World Bosses | Mob Spells |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`0m – 300m`** | **Starter Safe Zone** | **Lv. 1–2** (`Y ≥ 48`) | `0%` | `0%` | `0%` | `0%` | **Disabled** |
+| **`300m – 900m`** | **Inner Ramp** | Lv. 3–7 | `0% → 35%` | `0% → 30%` | `0% → 25%` | `0%` | Enabled (`< 100%` HP) |
+| **`900m – 1,700m`** | **Mid Ramp** | Lv. 7–12 | `35% → 75%` | `30% → 70%` | `25% → 60%` | `0% → 40%` | Enabled (`< 100%` HP) |
+| **`1,700m – 2,500m`** | **Outer Ramp** | Lv. 12–16 | `75% → 100%` | `70% → 100%` | `60% → 100%` | `40% → 100%` | Enabled (`< 100%` HP) |
+| **`2,500m+`** | **Full Frontier** | Lv. 16–20 (with depth) | `100%` | `100%` | `100%` | `100%` | Enabled (`< 100%` HP) |
+
+<Aside type="note" title="Cave Depth Also Scales Mobs">
+Inside the RPG Overworld, underground depth below sea level (`Y = 64` down to `Y = -64`) contributes **22%** of a mob's level formula (`78%` horizontal distance + `22%` depth). Staying above `Y = 48` inside `0–300m` guarantees gentle Lv. 1–2 spawns while you learn stances and parries!
+</Aside>
+
+### Early Combat Survival Habits
+1. **Allocate Attributes as You Level**: Press **`U`** → **Character** to invest points into **Strength**, **Dexterity**, **Intelligence**, **Wisdom**, and **Vitality** (`Shift + Click` allocates 5 points at a time).
+2. **Unlock Your Weapon Tree Early**: Press **`I`** (or **`U`** → **Skill Trees**) to choose your weapon specialization and slot active combat skills onto your spell bar (`F6–F9` by default).
+3. **Mobs Never Open with Spell Spam**: Every monster in AdventurePack must drop **below 100% HP** before it can cast RPG spells, giving you a fair read on every engagement.
+4. **Death & Durability Safety**: Equipped gear stays on your body on death (**KeepGear**), and items at `0` durability become **Broken** instead of vanishing—repair them at a **Repair Station** or with a **Smithing Hammer**.
+
+---
+
+## Step 3: Reaching Lv. 10 & Crafting the Citadel Waystone
+
+Between `300m` and `1,200m` from origin, hunting mobs, mining veins, and completing Prologue quests will carry you smoothly to **Combat Level 10**—the threshold that awakens **Karsheim — The Vanished City**.
+
+### Citadel Waystone Recipe (`adventurepack_realm:citadel_waystone`)
+
+Craft the **Hearthstone of Karsheim** on any Crafting Table:
+
+| Row | Left | Center | Right |
+| :--- | :--- | :--- | :--- |
+| **Top** | Stone Bricks | Amethyst Shard | Stone Bricks |
+| **Middle** | Gold Ingot | Compass | Gold Ingot |
+| **Bottom** | Stone Bricks | Amethyst Shard | Stone Bricks |
+
+**Total Materials:** `4× Stone Bricks`, `2× Amethyst Shard`, `2× Gold Ingot`, `1× Compass`.
+
+### Channeling Rules to Enter Karsheim
+- **Requirement**: **Combat Level 10+** (Creative/OP bypasses level lock).
+- **Entry Channel**: Right-click while holding the Citadel Waystone and stand still (move `≤ 2.5` blocks) for **3.0 seconds** (`60 ticks`).
+- **Combat Lock**: You must be out of combat for **10 seconds** with no hostile mobs within **14 blocks**.
+- **Cooldown**: **60-second** entry cooldown (`1,200 ticks`). Returning from Karsheim takes only **2.0 seconds** with **no cooldown** (or simply walk through the **Return Waygate** in Arrival Plaza).
+
+---
+
+## Step 4: First Arrival in Karsheim — Mount Saga & Guild Academies
+
+Upon arriving in Karsheim, speak with **Old Ronny** in the Archivist Spire to complete **`city_01_gates_of_karsheim`**. That single quest opens **three dedicated Lv. 10+ city mastery chains** designed to kit you out for the entire midgame:
+
+<Steps>
+1. **The Royal Bridle — Mount Saga (`6 Quests`, Stablemaster Rowan & Keeper Freya)**
+   The first 5 quests unlock right at **Lv. 10** and teach you the entire [Mount System](/Adventure-Pack/companions/mounts/). Completing the saga awards your **Mount Leash**, your first bonded **Fox Mount Token**, the **Wanderer** prestige title, and **3 Discoverable Blueprint Scrolls**.
+2. **Karsheim Guild Academies (`20 Quests` across 5×4 Tracks, Lv. 10–24)**
+   Five structured 4-quest academy tracks led by Karsheim's guild masters teach every core RPG pillar and award **16 Discoverable Blueprint Scrolls**:
+   - **Expedition Logistics**: Modular [Backpacks & Upgrades](/Adventure-Pack/companions/cards-backpacks-titles/).
+   - **Artisan Preservation**: Relic Age, Repair Stations, and Salvaging.
+   - **Gilded Craft**: Trinkets, Gem Sockets, Affix Orbs, and Set Tokens.
+   - **Wilds & Seasons**: Gathering Minigames and [Dynamic 1-Week Seasons](/Adventure-Pack/realms/world-and-seasons/).
+   - **Arcane Conservatory**: [Spellforge Support Gems](/Adventure-Pack/magic/spells-and-gems/) and 24 Mob Arts.
+3. **Frontier Fieldcraft & City Lore (`10 Quests`, Wayfarer Orla, Lv. 10–12)**
+   A rapid 10-quest tour covering the Quick Radial Wheel (`[0]`), KeepGear & Darkness rules, Wall-Jump & Prone Crawl (`Acrobat` title), radial scaling caps, Weapon Stances, Offhand Quivers, 5-Player Warbands (`/party`), Titles, the Card Album & Pocket Dimension, and the Karsheim Mint, Masons' Square, and Royal Post.
+</Steps>
+
+---
+
+## Where to Go After Lv. 10
+
+- **Lv. 12–20**: Explore [Overworld Biome Dungeons](/Adventure-Pack/dungeons/biome-dungeons/) and [Ptericlea](/Adventure-Pack/dungeons/ptericlea/) with a Warband, and tackle [Jumping Puzzle Trials](/Adventure-Pack/dungeons/jumping-puzzles/).
+- **Lv. 20–30**: Enter **The Nether** and unlock the **Ember Sanctum** inside Karsheim's [Hall of Realms](/Adventure-Pack/karsheim/hall-of-realms/).
+- **Lv. 30–40**: Conquer **The End** and the **Deep Vault / Astral Sanctum** chambers.
+- **Lv. 40–100**: Cross into the **Ancient Realm**, run **Atlas Fracture Maps**, delve the **5-Layer Mega-Dungeon**, and brave [The Wyrd](/Adventure-Pack/realms/the-wyrd/).
+
+Next, master your controls and interface in [Controls, Master Hub & Commands](/Adventure-Pack/start-here/controls-and-hub/).

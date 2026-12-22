@@ -1,0 +1,5305 @@
+{
+  "spellforgeTiers": [
+    {
+      "id": "apprentice",
+      "tierLevel": 1,
+      "gridSize": 2,
+      "displayName": "Apprentice's Spellforge",
+      "color": "#4A8505",
+      "maxStrainTolerance": 25,
+      "totalSlots": 4
+    },
+    {
+      "id": "adept",
+      "tierLevel": 2,
+      "gridSize": 3,
+      "displayName": "Adept's Spellforge",
+      "color": "#3182CE",
+      "maxStrainTolerance": 50,
+      "totalSlots": 9
+    },
+    {
+      "id": "mage",
+      "tierLevel": 3,
+      "gridSize": 4,
+      "displayName": "Mage's Spellforge",
+      "color": "#805AD5",
+      "maxStrainTolerance": 85,
+      "totalSlots": 16
+    },
+    {
+      "id": "archmage",
+      "tierLevel": 4,
+      "gridSize": 5,
+      "displayName": "Archmage's Spellforge",
+      "color": "#E53E3E",
+      "maxStrainTolerance": 130,
+      "totalSlots": 25
+    },
+    {
+      "id": "transcendent",
+      "tierLevel": 5,
+      "gridSize": 5,
+      "displayName": "Transcendent Primordial God-Forge",
+      "color": "#D69E2E",
+      "maxStrainTolerance": 300,
+      "totalSlots": 25
+    }
+  ],
+  "runes": [
+    {
+      "id": "rune_a",
+      "enumName": "RUNE_A",
+      "letter": "A",
+      "name": "Ar",
+      "title": "Smoke",
+      "category": "VERB_FORM",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 15,
+      "powerRating": 12,
+      "dominantElement": "Wind",
+      "dominantForm": "Aegis",
+      "conduitFlowRule": "Smoke Screen (Cools neighboring runes by -10 Heat)",
+      "adjacencyResonances": [
+        "Next to Sel -> Vanish (Turns invisible and monsters stop chasing)",
+        "Next to Do -> Ghost Hit (Invisibility for 4s after hitting an enemy)",
+        "Next to Zet -> Magic Cloak (+40% Run Speed and guaranteed Critical Hits)",
+        "Combo (Pex + Iri + Ar) -> Poison Cloud (Stays in air and weakens enemy armor)"
+      ],
+      "description": "Creates smoke clouds that blind enemies.",
+      "icon": "icons/runes/rune_a.png"
+    },
+    {
+      "id": "rune_b",
+      "enumName": "RUNE_B",
+      "letter": "B",
+      "name": "Bes",
+      "title": "Hot Ash",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "THERMAL_HEAT",
+      "baseStrain": 20,
+      "powerRating": 14,
+      "dominantElement": "Fire",
+      "dominantForm": "Trap",
+      "conduitFlowRule": "Heat Pipe (Passes heat up and down in a line)",
+      "adjacencyResonances": [
+        "Combo (Hal + Fer + Bes) -> Lava Geyser (Shoots boiling lava out of the ground)",
+        "Place near Ice or Earth to stop it from overheating"
+      ],
+      "description": "Volcanic ash that burns enemies over time.",
+      "icon": "icons/runes/rune_b.png"
+    },
+    {
+      "id": "rune_c",
+      "enumName": "RUNE_C",
+      "letter": "C",
+      "name": "Cel",
+      "title": "Spark",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "KINETIC_FORCE",
+      "baseStrain": 25,
+      "powerRating": 18,
+      "dominantElement": "Lightning",
+      "dominantForm": "Projectile",
+      "conduitFlowRule": "Lightning Wire (Shares power with all 4 neighboring runes)",
+      "adjacencyResonances": [
+        "Next to Hal -> Plasma Core (+100% Critical Damage and burns the ground)",
+        "Next to Sel -> Storm Vortex (Electric whirlwind that lifts enemies)",
+        "Pair with La -> Lightning Orbs (3 electric orbs float around you and zap enemies)",
+        "Combo (Cel + Vel + Qun) -> Chain Lightning (Zaps up to 5 enemies in a row)"
+      ],
+      "description": "Electric sparks that jump between nearby enemies.",
+      "icon": "icons/runes/rune_c.png"
+    },
+    {
+      "id": "rune_d",
+      "enumName": "RUNE_D",
+      "letter": "D",
+      "name": "Do",
+      "title": "Magic Hit",
+      "category": "VERB_FORM",
+      "strainType": "KINETIC_FORCE",
+      "baseStrain": 20,
+      "powerRating": 16,
+      "dominantElement": "Earth",
+      "dominantForm": "Trap",
+      "conduitFlowRule": "Power Pusher (Pushes extra power forward)",
+      "adjacencyResonances": [
+        "In Grid -> Blast Wave (Hits explode into shockwaves)",
+        "Next to Ar -> Ghost Hit (Invisibility for 4s after hitting an enemy)",
+        "Pair with Xi -> Pinata Burst (Critical hits drop bonus XP and gems)",
+        "Combo (Hal + Xi + Do) -> Supernova (Giant blinding sun explosion)"
+      ],
+      "description": "Focuses magic into heavy single-target hits.",
+      "icon": "icons/runes/rune_d.png"
+    },
+    {
+      "id": "rune_e",
+      "enumName": "RUNE_E",
+      "letter": "E",
+      "name": "En",
+      "title": "Blast Ring",
+      "category": "VERB_FORM",
+      "strainType": "KINETIC_FORCE",
+      "baseStrain": 30,
+      "powerRating": 20,
+      "dominantElement": "Void",
+      "dominantForm": "Nova",
+      "conduitFlowRule": "Big Ring (Spreads power in all 4 directions)",
+      "adjacencyResonances": [
+        "In Grid -> Makes your blast waves 2.5 blocks bigger",
+        "Center of Grid -> Boosts blast size of nearby runes by +30%"
+      ],
+      "description": "Expands the spell into a shockwave ring around you.",
+      "icon": "icons/runes/rune_e.png"
+    },
+    {
+      "id": "rune_f",
+      "enumName": "RUNE_F",
+      "letter": "F",
+      "name": "Fer",
+      "title": "Earth Spike",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "KINETIC_FORCE",
+      "baseStrain": 15,
+      "powerRating": 14,
+      "dominantElement": "Earth",
+      "dominantForm": "Trap",
+      "conduitFlowRule": "Shock Absorber (Removes 15 Heat from the grid)",
+      "adjacencyResonances": [
+        "Next to Kup -> Ice Ground (Slippery ice ground and frost spikes)",
+        "Pair with Pex -> Bounce Mushrooms (Spawns giant bouncy mushrooms)",
+        "Combo (La + Fer + Zet) -> Stone Wall (+100 Extra Hearts and no knockback)"
+      ],
+      "description": "Throws sharp stone spikes and rocks.",
+      "icon": "icons/runes/rune_f.png"
+    },
+    {
+      "id": "rune_g",
+      "enumName": "RUNE_G",
+      "letter": "G",
+      "name": "Gol",
+      "title": "Blood Leech",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 35,
+      "powerRating": 22,
+      "dominantElement": "Death",
+      "dominantForm": "Aegis",
+      "conduitFlowRule": "Life Drain (Steals 5 Heat from nearby runes)",
+      "adjacencyResonances": [
+        "Next to Iri -> Spreading Rot (Poison spreads from mob to mob)",
+        "Combo (Gol + Ohm + Tal) -> Vampiric Drain (Drains enemy health to heal you)"
+      ],
+      "description": "Blood magic that drains health from targets.",
+      "icon": "icons/runes/rune_g.png"
+    },
+    {
+      "id": "rune_h",
+      "enumName": "RUNE_H",
+      "letter": "H",
+      "name": "Hal",
+      "title": "Fire Flame",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "THERMAL_HEAT",
+      "baseStrain": 40,
+      "powerRating": 24,
+      "dominantElement": "Fire",
+      "dominantForm": "Meteor",
+      "conduitFlowRule": "Fire Core (Very hot; adds +10 Heat to nearby runes)",
+      "adjacencyResonances": [
+        "Next to Cel -> Plasma Core (+100% Critical Damage and burns the ground)",
+        "Next to Nos -> Hot Steam (Armor-piercing boiling steam that blinds)",
+        "Combo (Hal + Xi + Do) -> Supernova (Giant blinding sun explosion)",
+        "Combo (Hal + Fer + Bes) -> Lava Geyser (Shoots boiling lava out of the ground)"
+      ],
+      "description": "Burns enemies with searing fire damage.",
+      "icon": "icons/runes/rune_h.png"
+    },
+    {
+      "id": "rune_i",
+      "enumName": "RUNE_I",
+      "letter": "I",
+      "name": "Iri",
+      "title": "Acid Slime",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 20,
+      "powerRating": 14,
+      "dominantElement": "Death",
+      "dominantForm": "Trap",
+      "conduitFlowRule": "Acid Pool (Melts armor and boosts nearby power)",
+      "adjacencyResonances": [
+        "Next to Gol -> Spreading Rot (Poison spreads from mob to mob)",
+        "Pair with Tal -> Animal Curse (Turns hostile mobs into harmless chickens or rabbits)",
+        "Combo (Pex + Iri + Ar) -> Poison Cloud (Stays in air and weakens enemy armor)"
+      ],
+      "description": "Corrosive acid that melts enemy armor.",
+      "icon": "icons/runes/rune_i.png"
+    },
+    {
+      "id": "rune_j",
+      "enumName": "RUNE_J",
+      "letter": "J",
+      "name": "Jom",
+      "title": "Curse",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 30,
+      "powerRating": 16,
+      "dominantElement": "Death",
+      "dominantForm": "Trap",
+      "conduitFlowRule": "Curse Flip (Reverses power direction diagonally)",
+      "adjacencyResonances": [
+        "In Grid -> Slows down enemy attacks and run speed by 40%",
+        "Next to Death Runes -> Makes curses last 50% longer"
+      ],
+      "description": "Curse that slows down enemy attacks and movement.",
+      "icon": "icons/runes/rune_j.png"
+    },
+    {
+      "id": "rune_k",
+      "enumName": "RUNE_K",
+      "letter": "K",
+      "name": "Kup",
+      "title": "Frost",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "CHILL_FROST",
+      "baseStrain": 35,
+      "powerRating": 22,
+      "dominantElement": "Frost",
+      "dominantForm": "Beam",
+      "conduitFlowRule": "Ice Chiller (Cools connected runes by -20 Heat)",
+      "adjacencyResonances": [
+        "Next to Fer -> Ice Ground (Slippery ice ground and frost spikes)",
+        "Combo (Kup + Reh + Do) -> Ice Spear (Shoots a piercing icicle that shatters)",
+        "Pair with Water -> Instantly freezes water blocks into solid packed ice"
+      ],
+      "description": "Freezes enemies solid in ice blocks.",
+      "icon": "icons/runes/rune_k.png"
+    },
+    {
+      "id": "rune_l",
+      "enumName": "RUNE_L",
+      "letter": "L",
+      "name": "La",
+      "title": "Shield",
+      "category": "VERB_FORM",
+      "strainType": "HOLY_RADIANCE",
+      "baseStrain": 15,
+      "powerRating": 12,
+      "dominantElement": "Holy",
+      "dominantForm": "Aegis",
+      "conduitFlowRule": "Shield Wall (Protects nearby runes from overheating)",
+      "adjacencyResonances": [
+        "2x2 Square -> Permanent Aura (Turns spell into an aura around you)",
+        "Pair with Cel -> Lightning Orbs (3 electric orbs float around you and zap enemies)",
+        "Combo (La + Fer + Zet) -> Stone Wall (+100 Extra Hearts and no knockback)",
+        "Combo (Tal + Xi + La) -> Angel Wings (Heals your team and cleanses poisons)"
+      ],
+      "description": "Creates a protective barrier around you.",
+      "icon": "icons/runes/rune_l.png"
+    },
+    {
+      "id": "rune_m",
+      "enumName": "RUNE_M",
+      "letter": "M",
+      "name": "Mon",
+      "title": "Void",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 45,
+      "powerRating": 26,
+      "dominantElement": "Void",
+      "dominantForm": "Vortex",
+      "conduitFlowRule": "Vortex (Pulls power from nearby runes toward itself)",
+      "adjacencyResonances": [
+        "Next to Xi -> Cosmic Eclipse (Pulls enemies in then explodes with sunlight)",
+        "Pair with Sel -> Zero Gravity (Floats all mobs in a 12-block area into the air)",
+        "Combo (Mon + Zet + Qun) -> Time Rewind (Rewinds your health and position 4s back)"
+      ],
+      "description": "Black hole that pulls enemies toward its center.",
+      "icon": "icons/runes/rune_m.png"
+    },
+    {
+      "id": "rune_n",
+      "enumName": "RUNE_N",
+      "letter": "N",
+      "name": "Nos",
+      "title": "Water Wave",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "CHILL_FROST",
+      "baseStrain": 20,
+      "powerRating": 16,
+      "dominantElement": "Water",
+      "dominantForm": "Projectile",
+      "conduitFlowRule": "Water Cooling (Cools neighboring runes by -15 Heat)",
+      "adjacencyResonances": [
+        "Next to Hal -> Hot Steam (Armor-piercing boiling steam that blinds)",
+        "Combo (Nos + Uru + Sel) -> Whirlpool (Water cyclone that lifts and drowns mobs)"
+      ],
+      "description": "Water wave that knocks enemies back and puts out fire.",
+      "icon": "icons/runes/rune_n.png"
+    },
+    {
+      "id": "rune_o",
+      "enumName": "RUNE_O",
+      "letter": "O",
+      "name": "Ohm",
+      "title": "Soul",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 30,
+      "powerRating": 16,
+      "dominantElement": "Death",
+      "dominantForm": "Beam",
+      "conduitFlowRule": "Soul Drain (Turns 10 Heat into 10% less Mana Cost)",
+      "adjacencyResonances": [
+        "Combo (Gol + Ohm + Tal) -> Vampiric Drain (Drains enemy health to heal you)",
+        "In Grid -> Defeated enemies give you bonus mana"
+      ],
+      "description": "Gathers souls from fallen enemies to restore your mana.",
+      "icon": "icons/runes/rune_o.png"
+    },
+    {
+      "id": "rune_p",
+      "enumName": "RUNE_P",
+      "letter": "P",
+      "name": "Pex",
+      "title": "Mushroom",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 20,
+      "powerRating": 14,
+      "dominantElement": "Death",
+      "dominantForm": "Trap",
+      "conduitFlowRule": "Splitter (Splits power into two diagonal paths)",
+      "adjacencyResonances": [
+        "Next to Fer -> Bounce Mushrooms (Spawns giant bouncy mushrooms)",
+        "Combo (Pex + Iri + Ar) -> Poison Cloud (Stays in air and weakens enemy armor)"
+      ],
+      "description": "Spreads poison spores in the air.",
+      "icon": "icons/runes/rune_p.png"
+    },
+    {
+      "id": "rune_q",
+      "enumName": "RUNE_Q",
+      "letter": "Q",
+      "name": "Qun",
+      "title": "Sonic Pulse",
+      "category": "VERB_FORM",
+      "strainType": "KINETIC_FORCE",
+      "baseStrain": 25,
+      "powerRating": 16,
+      "dominantElement": "Wind",
+      "dominantForm": "Projectile",
+      "conduitFlowRule": "Fast Beat (Speeds up spell cast time by 15%)",
+      "adjacencyResonances": [
+        "Combo (Cel + Vel + Qun) -> Chain Lightning (Zaps up to 5 enemies in a row)",
+        "Combo (Mon + Zet + Qun) -> Time Rewind (Rewinds your health and position 4s back)"
+      ],
+      "description": "Blasts soundwaves that push enemies back.",
+      "icon": "icons/runes/rune_q.png"
+    },
+    {
+      "id": "rune_r",
+      "enumName": "RUNE_R",
+      "letter": "R",
+      "name": "Reh",
+      "title": "Missile",
+      "category": "VERB_FORM",
+      "strainType": "KINETIC_FORCE",
+      "baseStrain": 30,
+      "powerRating": 20,
+      "dominantElement": "Wind",
+      "dominantForm": "Projectile",
+      "conduitFlowRule": "Speed Booster (Shoots spell projectiles faster and farther)",
+      "adjacencyResonances": [
+        "V-Shape Grid -> Triple Shot (Fires 3 projectiles in a fan spread)",
+        "Combo (Kup + Reh + Do) -> Ice Spear (Shoots a piercing icicle that shatters)"
+      ],
+      "description": "Fires your spell forward as a fast projectile.",
+      "icon": "icons/runes/rune_r.png"
+    },
+    {
+      "id": "rune_s",
+      "enumName": "RUNE_S",
+      "letter": "S",
+      "name": "Sel",
+      "title": "Wind Whirl",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "KINETIC_FORCE",
+      "baseStrain": 20,
+      "powerRating": 16,
+      "dominantElement": "Wind",
+      "dominantForm": "Vortex",
+      "conduitFlowRule": "Wind Swirl (Spins power clockwise to neighboring runes)",
+      "adjacencyResonances": [
+        "Next to Cel -> Storm Vortex (Electric whirlwind that lifts enemies)",
+        "Next to Ar -> Vanish (Turns invisible and monsters stop chasing)",
+        "Pair with Mon -> Zero Gravity (Floats all mobs in a 12-block area into the air)",
+        "Combo (Nos + Uru + Sel) -> Whirlpool (Water cyclone that lifts and drowns mobs)"
+      ],
+      "description": "Whirlwind that launches enemies high into the air.",
+      "icon": "icons/runes/rune_s.png"
+    },
+    {
+      "id": "rune_t",
+      "enumName": "RUNE_T",
+      "letter": "T",
+      "name": "Tal",
+      "title": "Healing",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "HOLY_RADIANCE",
+      "baseStrain": 25,
+      "powerRating": 18,
+      "dominantElement": "Holy",
+      "dominantForm": "Aegis",
+      "conduitFlowRule": "Healer (Cools the grid down by -20 Heat)",
+      "adjacencyResonances": [
+        "Pair with Iri -> Animal Curse (Turns hostile mobs into harmless chickens or rabbits)",
+        "Combo (Gol + Ohm + Tal) -> Vampiric Drain (Drains enemy health to heal you)",
+        "Combo (Tal + Xi + La) -> Angel Wings (Heals your team and cleanses poisons)"
+      ],
+      "description": "Heals hearts and cures poisons.",
+      "icon": "icons/runes/rune_t.png"
+    },
+    {
+      "id": "rune_u",
+      "enumName": "RUNE_U",
+      "letter": "U",
+      "name": "Uru",
+      "title": "Deep Ocean",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "CHILL_FROST",
+      "baseStrain": 25,
+      "powerRating": 18,
+      "dominantElement": "Water",
+      "dominantForm": "Vortex",
+      "conduitFlowRule": "Deep Ocean (Absorbs -15 Heat and slows enemies)",
+      "adjacencyResonances": [
+        "Combo (Nos + Uru + Sel) -> Whirlpool (Water cyclone that lifts and drowns mobs)",
+        "In Grid -> Water pressure heavily slows down enemies"
+      ],
+      "description": "Deep sea water that slows down enemies.",
+      "icon": "icons/runes/rune_u.png"
+    },
+    {
+      "id": "rune_v",
+      "enumName": "RUNE_V",
+      "letter": "V",
+      "name": "Vel",
+      "title": "Laser",
+      "category": "VERB_FORM",
+      "strainType": "THERMAL_HEAT",
+      "baseStrain": 35,
+      "powerRating": 24,
+      "dominantElement": "Fire",
+      "dominantForm": "Beam",
+      "conduitFlowRule": "Laser Focus (Fires spell in a straight line that pierces enemies)",
+      "adjacencyResonances": [
+        "Combo (Cel + Vel + Qun) -> Chain Lightning (Zaps up to 5 enemies in a row)",
+        "In Line -> Laser pierces through +2 extra enemies"
+      ],
+      "description": "Shoots an instant beam that pierces through enemies.",
+      "icon": "icons/runes/rune_v.png"
+    },
+    {
+      "id": "rune_w",
+      "enumName": "RUNE_W",
+      "letter": "W",
+      "name": "Wen",
+      "title": "Soul Fire",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "THERMAL_HEAT",
+      "baseStrain": 45,
+      "powerRating": 26,
+      "dominantElement": "Fire",
+      "dominantForm": "Projectile",
+      "conduitFlowRule": "Soul Fire (Cyan flame that burns enemies through armor)",
+      "adjacencyResonances": [
+        "Combo (Yon + Hal + Wen) -> Dragonfire (Shoots continuous purple dragon flame)",
+        "In Grid -> Bypasses enemy armor to deal pure fire damage"
+      ],
+      "description": "Cyan fire that burns enemies right through their armor.",
+      "icon": "icons/runes/rune_w.png"
+    },
+    {
+      "id": "rune_x",
+      "enumName": "RUNE_X",
+      "letter": "X",
+      "name": "Xi",
+      "title": "Sunlight",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "HOLY_RADIANCE",
+      "baseStrain": 35,
+      "powerRating": 25,
+      "dominantElement": "Holy",
+      "dominantForm": "Nova",
+      "conduitFlowRule": "Sun Light (Shines holy light onto neighbor runes)",
+      "adjacencyResonances": [
+        "Next to Mon -> Cosmic Eclipse (Pulls enemies in then explodes with sunlight)",
+        "Pair with Do -> Pinata Burst (Critical hits drop bonus XP and gems)",
+        "Combo (Hal + Xi + Do) -> Supernova (Giant blinding sun explosion)",
+        "Combo (Tal + Xi + La) -> Angel Wings (Heals your team and cleanses poisons)",
+        "Corners of Grid -> Daylight Aura (Burns undead monsters under sunlight)"
+      ],
+      "description": "Bright holy light that deals triple damage to undead monsters.",
+      "icon": "icons/runes/rune_x.png"
+    },
+    {
+      "id": "rune_y",
+      "enumName": "RUNE_Y",
+      "letter": "Y",
+      "name": "Yon",
+      "title": "Star Breath",
+      "category": "ELEMENT_ATOMIC",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 50,
+      "powerRating": 30,
+      "dominantElement": "Void",
+      "dominantForm": "Beam",
+      "conduitFlowRule": "Star Breath (Massive damage; needs cooling to avoid overheating)",
+      "adjacencyResonances": [
+        "Combo (Yon + Hal + Wen) -> Dragonfire (Shoots continuous purple dragon flame)",
+        "In Grid -> Destroys incoming enemy arrows and fireballs"
+      ],
+      "description": "Shoots a cone of star breath that destroys enemy attacks.",
+      "icon": "icons/runes/rune_y.png"
+    },
+    {
+      "id": "rune_z",
+      "enumName": "RUNE_Z",
+      "letter": "Z",
+      "name": "Zet",
+      "title": "Power Boost",
+      "category": "VERB_FORM",
+      "strainType": "VOID_ENTROPY",
+      "baseStrain": 30,
+      "powerRating": 22,
+      "dominantElement": "Time",
+      "dominantForm": "Projectile",
+      "conduitFlowRule": "Power Boost (Boosts power of all connected runes by +25%)",
+      "adjacencyResonances": [
+        "Next to Ar -> Magic Cloak (+40% Run Speed and guaranteed Critical Hits)",
+        "Combo (La + Fer + Zet) -> Stone Wall (+100 Extra Hearts and no knockback)",
+        "Combo (Mon + Zet + Qun) -> Time Rewind (Rewinds your health and position 4s back)"
+      ],
+      "description": "Gives your spell big bonus damage and critical hits.",
+      "icon": "icons/runes/rune_z.png"
+    }
+  ],
+  "baseCantrips": [
+    {
+      "runeId": "rune_a",
+      "runeLetter": "A",
+      "runeName": "Ar",
+      "name": "Smoke Veil",
+      "element": "VOID",
+      "deliveryForm": "SELF_UTILITY",
+      "description": "Blinds nearby foes and grants 5s of stealth and speed.",
+      "baseDamage": 0.0,
+      "cooldownTicks": 120,
+      "cooldownSeconds": 6.0,
+      "resourceType": "ENERGY",
+      "resourceCost": 14,
+      "range": 0.0,
+      "radius": 4.5,
+      "icon": "icons/runes/rune_a.png"
+    },
+    {
+      "runeId": "rune_b",
+      "runeLetter": "B",
+      "runeName": "Bes",
+      "name": "Cinder",
+      "element": "FIRE",
+      "deliveryForm": "PROJECTILE",
+      "description": "Hurls hot volcanic cinder that bursts and burns targets.",
+      "baseDamage": 14.0,
+      "cooldownTicks": 80,
+      "cooldownSeconds": 4.0,
+      "resourceType": "MANA",
+      "resourceCost": 8,
+      "range": 24.0,
+      "radius": 2.0,
+      "icon": "icons/runes/rune_b.png"
+    },
+    {
+      "runeId": "rune_c",
+      "runeLetter": "C",
+      "runeName": "Cel",
+      "name": "Spark",
+      "element": "LIGHTNING",
+      "deliveryForm": "BOLT",
+      "description": "Zaps target with an instantaneous electric arc.",
+      "baseDamage": 15.0,
+      "cooldownTicks": 80,
+      "cooldownSeconds": 4.0,
+      "resourceType": "MANA",
+      "resourceCost": 8,
+      "range": 20.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_c.png"
+    },
+    {
+      "runeId": "rune_d",
+      "runeLetter": "D",
+      "runeName": "Do",
+      "name": "Force Strike",
+      "element": "ARCANE",
+      "deliveryForm": "BOLT",
+      "description": "Delivers a heavy kinetic strike that staggers and knocks foes back.",
+      "baseDamage": 24.0,
+      "cooldownTicks": 100,
+      "cooldownSeconds": 5.0,
+      "resourceType": "ENERGY",
+      "resourceCost": 12,
+      "range": 6.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_d.png"
+    },
+    {
+      "runeId": "rune_e",
+      "runeLetter": "E",
+      "runeName": "En",
+      "name": "Shockwave",
+      "element": "ARCANE",
+      "deliveryForm": "NOVA",
+      "description": "Releases a 360-degree radial ring knocking back all nearby enemies.",
+      "baseDamage": 24.0,
+      "cooldownTicks": 124,
+      "cooldownSeconds": 6.2,
+      "resourceType": "MANA",
+      "resourceCost": 16,
+      "range": 0.0,
+      "radius": 5.0,
+      "icon": "icons/runes/rune_e.png"
+    },
+    {
+      "runeId": "rune_f",
+      "runeLetter": "F",
+      "runeName": "Fer",
+      "name": "Dripstone Spike",
+      "element": "EARTH",
+      "deliveryForm": "PROJECTILE",
+      "description": "Hurls a pointed stone spike that impales and slows the target.",
+      "baseDamage": 16.0,
+      "cooldownTicks": 84,
+      "cooldownSeconds": 4.2,
+      "resourceType": "ENERGY",
+      "resourceCost": 8,
+      "range": 22.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_f.png"
+    },
+    {
+      "runeId": "rune_g",
+      "runeLetter": "G",
+      "runeName": "Gol",
+      "name": "Life Drain",
+      "element": "BLOOD",
+      "deliveryForm": "BOLT",
+      "description": "Siphons health from the target, dealing damage and healing hearts.",
+      "baseDamage": 18.0,
+      "cooldownTicks": 116,
+      "cooldownSeconds": 5.8,
+      "resourceType": "MANA",
+      "resourceCost": 12,
+      "range": 18.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_g.png"
+    },
+    {
+      "runeId": "rune_h",
+      "runeLetter": "H",
+      "runeName": "Hal",
+      "name": "Fire Charge",
+      "element": "FIRE",
+      "deliveryForm": "PROJECTILE",
+      "description": "Launches a swift burst of flame that ignites targets.",
+      "baseDamage": 22.0,
+      "cooldownTicks": 100,
+      "cooldownSeconds": 5.0,
+      "resourceType": "MANA",
+      "resourceCost": 12,
+      "range": 24.0,
+      "radius": 2.0,
+      "icon": "icons/runes/rune_h.png"
+    },
+    {
+      "runeId": "rune_i",
+      "runeLetter": "I",
+      "runeName": "Iri",
+      "name": "Caustic Slime",
+      "element": "ACID",
+      "deliveryForm": "PROJECTILE",
+      "description": "Splatters corrosive slime that damages and weakens enemy armor.",
+      "baseDamage": 18.0,
+      "cooldownTicks": 104,
+      "cooldownSeconds": 5.2,
+      "resourceType": "MANA",
+      "resourceCost": 12,
+      "range": 20.0,
+      "radius": 1.8,
+      "icon": "icons/runes/rune_i.png"
+    },
+    {
+      "runeId": "rune_j",
+      "runeLetter": "J",
+      "runeName": "Jom",
+      "name": "Hex",
+      "element": "VOID",
+      "deliveryForm": "BOLT",
+      "description": "Curses target with slowness and reduced attack strength.",
+      "baseDamage": 16.0,
+      "cooldownTicks": 110,
+      "cooldownSeconds": 5.5,
+      "resourceType": "MANA",
+      "resourceCost": 12,
+      "range": 18.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_j.png"
+    },
+    {
+      "runeId": "rune_k",
+      "runeLetter": "K",
+      "runeName": "Kup",
+      "name": "Frost Shard",
+      "element": "FROST",
+      "deliveryForm": "PROJECTILE",
+      "description": "Launches a jagged shard of ice that pierces and chills the target.",
+      "baseDamage": 20.0,
+      "cooldownTicks": 100,
+      "cooldownSeconds": 5.0,
+      "resourceType": "MANA",
+      "resourceCost": 12,
+      "range": 24.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_k.png"
+    },
+    {
+      "runeId": "rune_l",
+      "runeLetter": "L",
+      "runeName": "La",
+      "name": "Totemic Ward",
+      "element": "HOLY",
+      "deliveryForm": "PROTECTIVE_WARD",
+      "description": "Envelops caster in a protective ward granting absorption and resistance.",
+      "baseDamage": 0.0,
+      "cooldownTicks": 132,
+      "cooldownSeconds": 6.6,
+      "resourceType": "MANA",
+      "resourceCost": 18,
+      "range": 0.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_l.png"
+    },
+    {
+      "runeId": "rune_m",
+      "runeLetter": "M",
+      "runeName": "Mon",
+      "name": "End Rift",
+      "element": "VOID",
+      "deliveryForm": "VORTEX",
+      "description": "Summons a gravity rift pulling nearby enemies inward.",
+      "baseDamage": 22.0,
+      "cooldownTicks": 128,
+      "cooldownSeconds": 6.4,
+      "resourceType": "MANA",
+      "resourceCost": 16,
+      "range": 18.0,
+      "radius": 5.0,
+      "icon": "icons/runes/rune_m.png"
+    },
+    {
+      "runeId": "rune_n",
+      "runeLetter": "N",
+      "runeName": "Nos",
+      "name": "Water Jet",
+      "element": "WATER",
+      "deliveryForm": "PROJECTILE",
+      "description": "Fires a high-pressure water stream that knocks foes back.",
+      "baseDamage": 15.0,
+      "cooldownTicks": 80,
+      "cooldownSeconds": 4.0,
+      "resourceType": "MANA",
+      "resourceCost": 8,
+      "range": 22.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_n.png"
+    },
+    {
+      "runeId": "rune_o",
+      "runeLetter": "O",
+      "runeName": "Ohm",
+      "name": "Soul Dart",
+      "element": "SOUL",
+      "deliveryForm": "BOLT",
+      "description": "Fires an ethereal soul dart that restores Mana on hit.",
+      "baseDamage": 13.0,
+      "cooldownTicks": 80,
+      "cooldownSeconds": 4.0,
+      "resourceType": "MANA",
+      "resourceCost": 7,
+      "range": 20.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_o.png"
+    },
+    {
+      "runeId": "rune_p",
+      "runeLetter": "P",
+      "runeName": "Pex",
+      "name": "Briar Spore",
+      "element": "LIFE",
+      "deliveryForm": "LINGERING_CLOUD",
+      "description": "Deploys a verdant spore bloom that entangles and poisons enemies inside for 6s.",
+      "baseDamage": 20.0,
+      "cooldownTicks": 128,
+      "cooldownSeconds": 6.4,
+      "resourceType": "MANA",
+      "resourceCost": 15,
+      "range": 16.0,
+      "radius": 3.5,
+      "icon": "icons/runes/rune_p.png"
+    },
+    {
+      "runeId": "rune_q",
+      "runeLetter": "Q",
+      "runeName": "Qun",
+      "name": "Sculk Shriek",
+      "element": "ARCANE",
+      "deliveryForm": "BLAST",
+      "description": "Emits a concussive sonic resonance interrupting enemies.",
+      "baseDamage": 20.0,
+      "cooldownTicks": 100,
+      "cooldownSeconds": 5.0,
+      "resourceType": "ENERGY",
+      "resourceCost": 12,
+      "range": 10.0,
+      "radius": 3.0,
+      "icon": "icons/runes/rune_q.png"
+    },
+    {
+      "runeId": "rune_r",
+      "runeLetter": "R",
+      "runeName": "Reh",
+      "name": "Arcane Dart",
+      "element": "ARCANE",
+      "deliveryForm": "PROJECTILE",
+      "description": "Fires a rapid arcane dart straight toward crosshairs.",
+      "baseDamage": 14.0,
+      "cooldownTicks": 70,
+      "cooldownSeconds": 3.5,
+      "resourceType": "MANA",
+      "resourceCost": 6,
+      "range": 26.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_r.png"
+    },
+    {
+      "runeId": "rune_s",
+      "runeLetter": "S",
+      "runeName": "Sel",
+      "name": "Wind Burst",
+      "element": "WIND",
+      "deliveryForm": "WAVE",
+      "description": "Blasts a burst of wind that pushes foes and leaps caster forward.",
+      "baseDamage": 14.0,
+      "cooldownTicks": 104,
+      "cooldownSeconds": 5.2,
+      "resourceType": "ENERGY",
+      "resourceCost": 12,
+      "range": 12.0,
+      "radius": 3.0,
+      "icon": "icons/runes/rune_s.png"
+    },
+    {
+      "runeId": "rune_t",
+      "runeLetter": "T",
+      "runeName": "Tal",
+      "name": "Mend",
+      "element": "HOLY",
+      "deliveryForm": "SELF_UTILITY",
+      "description": "Channels holy light to instantly restore health.",
+      "baseDamage": 0.0,
+      "cooldownTicks": 130,
+      "cooldownSeconds": 6.5,
+      "resourceType": "MANA",
+      "resourceCost": 18,
+      "range": 0.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_t.png"
+    },
+    {
+      "runeId": "rune_u",
+      "runeLetter": "U",
+      "runeName": "Uru",
+      "name": "Tidal Surge",
+      "element": "WATER",
+      "deliveryForm": "WAVE",
+      "description": "Rolls a tidal water surge that sweeps foes and slows movement.",
+      "baseDamage": 18.0,
+      "cooldownTicks": 110,
+      "cooldownSeconds": 5.5,
+      "resourceType": "MANA",
+      "resourceCost": 14,
+      "range": 14.0,
+      "radius": 3.0,
+      "icon": "icons/runes/rune_u.png"
+    },
+    {
+      "runeId": "rune_v",
+      "runeLetter": "V",
+      "runeName": "Vel",
+      "name": "Luminous Ray",
+      "element": "ARCANE",
+      "deliveryForm": "PIERCING_BEAM",
+      "description": "Fires an instantaneous piercing beam straight through enemies.",
+      "baseDamage": 26.0,
+      "cooldownTicks": 120,
+      "cooldownSeconds": 6.0,
+      "resourceType": "MANA",
+      "resourceCost": 16,
+      "range": 24.0,
+      "radius": 1.0,
+      "icon": "icons/runes/rune_v.png"
+    },
+    {
+      "runeId": "rune_w",
+      "runeLetter": "W",
+      "runeName": "Wen",
+      "name": "Soul Flame",
+      "element": "SOUL",
+      "deliveryForm": "PROJECTILE",
+      "description": "Fires cyan soul flame that ignores armor and burns enemy souls.",
+      "baseDamage": 22.0,
+      "cooldownTicks": 108,
+      "cooldownSeconds": 5.4,
+      "resourceType": "MANA",
+      "resourceCost": 14,
+      "range": 24.0,
+      "radius": 1.5,
+      "icon": "icons/runes/rune_w.png"
+    },
+    {
+      "runeId": "rune_x",
+      "runeLetter": "X",
+      "runeName": "Xi",
+      "name": "Sunburst",
+      "element": "HOLY",
+      "deliveryForm": "STORM",
+      "description": "Calls down a radiant celestial beam from above.",
+      "baseDamage": 32.0,
+      "cooldownTicks": 132,
+      "cooldownSeconds": 6.6,
+      "resourceType": "MANA",
+      "resourceCost": 20,
+      "range": 22.0,
+      "radius": 3.0,
+      "icon": "icons/runes/rune_x.png"
+    },
+    {
+      "runeId": "rune_y",
+      "runeLetter": "Y",
+      "runeName": "Yon",
+      "name": "Stardust",
+      "element": "ASTRAL",
+      "deliveryForm": "BLAST",
+      "description": "Sprays sparkling cosmic stardust that damages and blinds targets.",
+      "baseDamage": 28.0,
+      "cooldownTicks": 130,
+      "cooldownSeconds": 6.5,
+      "resourceType": "MANA",
+      "resourceCost": 18,
+      "range": 12.0,
+      "radius": 3.5,
+      "icon": "icons/runes/rune_y.png"
+    },
+    {
+      "runeId": "rune_z",
+      "runeLetter": "Z",
+      "runeName": "Zet",
+      "name": "Verdant Surge",
+      "element": "LIFE",
+      "deliveryForm": "SELF_UTILITY",
+      "description": "Surges primal nature vitality through caster, granting Strength, Regeneration, and Speed.",
+      "baseDamage": 0.0,
+      "cooldownTicks": 132,
+      "cooldownSeconds": 6.6,
+      "resourceType": "MANA",
+      "resourceCost": 18,
+      "range": 0.0,
+      "radius": 0.0,
+      "icon": "icons/runes/rune_z.png"
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "solar_supernova",
+      "enumName": "SOLAR_SUPERNOVA",
+      "title": "Solar Supernova",
+      "school": "Fire",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Blinding sun explosion that burns monsters and blinds enemies.",
+      "runes": [
+        "Hal",
+        "En",
+        "Xi"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_e",
+        "rune_x"
+      ],
+      "formula": "Hal + En + Xi",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Unleash a blinding solar explosion by fusing pure flame with an expanding nova ring and holy sunlight."
+    },
+    {
+      "id": "hellfire_meteor",
+      "enumName": "HELLFIRE_METEOR",
+      "title": "Hellfire Meteor",
+      "school": "Fire",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Calls down a burning meteor from the sky that leaves hot lava on the ground.",
+      "runes": [
+        "Hal",
+        "Bes",
+        "Vel"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_b",
+        "rune_v"
+      ],
+      "formula": "Hal + Bes + Vel",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Call down burning celestial basalt asteroids using concentrated flame, volcanic ash, and orbital vectors."
+    },
+    {
+      "id": "pyroclastic_fissure",
+      "enumName": "PYROCLASTIC_FISSURE",
+      "title": "Pyroclastic Fissure",
+      "school": "Fire",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Floor trap that shoots boiling lava into the air when stepped on.",
+      "runes": [
+        "Hal",
+        "Do",
+        "Fer"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_d",
+        "rune_f"
+      ],
+      "formula": "Hal + Do + Fer",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Lay a subterranean trap of boiling lava by grounding flame with kinetic force and earth spikes."
+    },
+    {
+      "id": "solar_flame_whirl",
+      "enumName": "SOLAR_FLAME_WHIRL",
+      "title": "Solar Flame Whirl",
+      "school": "Fire",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Fire tornado that pulls enemies in and burns them.",
+      "runes": [
+        "Hal",
+        "Sel",
+        "Mon"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_s",
+        "rune_m"
+      ],
+      "formula": "Hal + Sel + Mon",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Ignite a devastating fire tornado by feeding raging flames into swirling wind and inward gravity suction."
+    },
+    {
+      "id": "phoenix_corona",
+      "enumName": "PHOENIX_CORONA",
+      "title": "Phoenix Corona",
+      "school": "Fire",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Fire wings that make you immune to fire and heal you in lava.",
+      "runes": [
+        "Hal",
+        "La",
+        "Wen",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_l",
+        "rune_w",
+        "rune_t"
+      ],
+      "formula": "Hal + La + Wen + Tal",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Shroud yourself in the undying mantle of the phoenix by weaving flame, warding shield, soulfire, and holy mending in a closed loop."
+    },
+    {
+      "id": "absolute_zero_lance",
+      "enumName": "ABSOLUTE_ZERO_LANCE",
+      "title": "Absolute Zero Lance",
+      "school": "Frost",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Ice beam that freezes enemies solid in ice blocks.",
+      "runes": [
+        "Kup",
+        "Vel",
+        "Reh"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_v",
+        "rune_r"
+      ],
+      "formula": "Kup + Vel + Reh",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Focus biting frost into an armor-shattering glacial beam using ice, piercing laser focus, and projectile momentum."
+    },
+    {
+      "id": "permafrost_glacier",
+      "enumName": "PERMAFROST_GLACIER",
+      "title": "Permafrost Glacier",
+      "school": "Frost",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Ice trap that traps enemies inside a solid ice dome.",
+      "runes": [
+        "Kup",
+        "Do",
+        "Fer"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_d",
+        "rune_f"
+      ],
+      "formula": "Kup + Do + Fer",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Erect an instant glacial dome by shocking permafrost with kinetic force and dense mineral stone."
+    },
+    {
+      "id": "blizzard_maelstrom",
+      "enumName": "BLIZZARD_MAELSTROM",
+      "title": "Blizzard Maelstrom",
+      "school": "Frost",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Blizzard that pulls enemies in, freezes them, and slows them down.",
+      "runes": [
+        "Kup",
+        "Sel",
+        "Mon"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_s",
+        "rune_m"
+      ],
+      "formula": "Kup + Sel + Mon",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Conjure a howling freezing vortex that drags victims inward using frost chill, wind whirlwind, and void pull."
+    },
+    {
+      "id": "frostfire_cascade",
+      "enumName": "FROSTFIRE_CASCADE",
+      "title": "Frostfire Cascade",
+      "school": "Frost",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Shockwave that shatters frozen enemies for 4x damage.",
+      "runes": [
+        "Kup",
+        "En",
+        "Hal"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_e",
+        "rune_h"
+      ],
+      "formula": "Kup + En + Hal",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Shatter frozen foes in a thermal shockwave by combining biting frost with an expanding nova ring and fire flame."
+    },
+    {
+      "id": "glacial_mirror_aegis",
+      "enumName": "GLACIAL_MIRROR_AEGIS",
+      "title": "Glacial Mirror Aegis",
+      "school": "Frost",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Ice crystals float around you and block incoming arrows.",
+      "runes": [
+        "Kup",
+        "La",
+        "Uru",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_l",
+        "rune_u",
+        "rune_t"
+      ],
+      "formula": "Kup + La + Uru + Tal",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Surround the caster with orbiting crystalline ice mirrors by stabilizing frost with shielding wards and water flow."
+    },
+    {
+      "id": "ball_lightning_orbiter",
+      "enumName": "BALL_LIGHTNING_ORBITER",
+      "title": "Ball Lightning Orbiter",
+      "school": "Lightning",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Slow floating ball of electricity that zaps nearby enemies.",
+      "runes": [
+        "Cel",
+        "Reh",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_r",
+        "rune_q"
+      ],
+      "formula": "Cel + Reh + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Release an autonomous electric plasma sphere by launching lightning sparks along a stabilized projectile arc."
+    },
+    {
+      "id": "tesla_coil_conduit",
+      "enumName": "TESLA_COIL_CONDUIT",
+      "title": "Tesla Coil Conduit",
+      "school": "Lightning",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Lightning rod on the ground that zaps enemies and chains to other rods.",
+      "runes": [
+        "Cel",
+        "Do",
+        "Fer"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_d",
+        "rune_f"
+      ],
+      "formula": "Cel + Do + Fer",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Anchor a high-voltage tesla arc pylon to the ground using lightning sparks, concussive impact, and grounding earth."
+    },
+    {
+      "id": "thunderhead_strike",
+      "enumName": "THUNDERHEAD_STRIKE",
+      "title": "Thunderhead Strike",
+      "school": "Lightning",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Storm cloud that strikes enemies with heavy lightning bolts.",
+      "runes": [
+        "Cel",
+        "Vel",
+        "Bes"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_v",
+        "rune_b"
+      ],
+      "formula": "Cel + Vel + Bes",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Command an overhead storm cell to strike heavy lightning by aligning electric sparks with aerial storm vectors."
+    },
+    {
+      "id": "ionic_repulsion_nova",
+      "enumName": "IONIC_REPULSION_NOVA",
+      "title": "Ionic Repulsion Nova",
+      "school": "Lightning",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Electric shockwave that blasts all nearby enemies far away.",
+      "runes": [
+        "Cel",
+        "En",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_e",
+        "rune_q"
+      ],
+      "formula": "Cel + En + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Discharge an electric radial shockwave that repels all nearby adversaries with lightning sparks and nova detonation."
+    },
+    {
+      "id": "lightning_rod_aegis",
+      "enumName": "LIGHTNING_ROD_AEGIS",
+      "title": "Lightning Rod Aegis",
+      "school": "Lightning",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Lightning shield that absorbs damage and makes you run faster.",
+      "runes": [
+        "Cel",
+        "La",
+        "Qun",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_l",
+        "rune_q",
+        "rune_z"
+      ],
+      "formula": "Cel + La + Qun + Zet",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Electrify your defensive perimeter with lightning sparks, protective shields, sonic haste, and temporal acceleration."
+    },
+    {
+      "id": "tectonic_earthquake",
+      "enumName": "TECTONIC_EARTHQUAKE",
+      "title": "Tectonic Earthquake",
+      "school": "Earth",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Earthquake that shoots sharp stone spikes out of the ground.",
+      "runes": [
+        "Fer",
+        "En",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_e",
+        "rune_d"
+      ],
+      "formula": "Fer + En + Do",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Rupture the ground in all directions with earth spikes, expanding nova shockwaves, and concussive fractures."
+    },
+    {
+      "id": "obsidian_barricade",
+      "enumName": "OBSIDIAN_BARRICADE",
+      "title": "Obsidian Barricade",
+      "school": "Earth",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Raises a solid obsidian wall to block enemy attacks.",
+      "runes": [
+        "Fer",
+        "La",
+        "Bes"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_l",
+        "rune_b"
+      ],
+      "formula": "Fer + La + Bes",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Raise an impenetrable obsidian barricade from the earth by fusing earth stone, warding shields, and volcanic ash."
+    },
+    {
+      "id": "gravitational_anchor_mine",
+      "enumName": "GRAVITATIONAL_ANCHOR_MINE",
+      "title": "Gravitational Anchor Mine",
+      "school": "Earth",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Gravity trap that pulls flying and walking mobs down to the ground.",
+      "runes": [
+        "Fer",
+        "Do",
+        "Mon"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_d",
+        "rune_m"
+      ],
+      "formula": "Fer + Do + Mon",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Plant a localized gravity clamp mine using earth spikes, kinetic detonation, and dense gravitational void."
+    },
+    {
+      "id": "seismic_stone_javelin",
+      "enumName": "SEISMIC_STONE_JAVELIN",
+      "title": "Seismic Stone Javelin",
+      "school": "Earth",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Throws a heavy stone spear that pierces through enemies.",
+      "runes": [
+        "Fer",
+        "Reh",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_r",
+        "rune_d"
+      ],
+      "formula": "Fer + Reh + Do",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Hurl a dense stone spear through enemy lines with earth spikes, ballistic momentum, and heavy mass."
+    },
+    {
+      "id": "crystalline_carapace",
+      "enumName": "CRYSTALLINE_CARAPACE",
+      "title": "Crystalline Carapace",
+      "school": "Earth",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Crystal armor that absorbs damage and stops you from being knocked back.",
+      "runes": [
+        "Fer",
+        "La",
+        "Bes",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_l",
+        "rune_b",
+        "rune_z"
+      ],
+      "formula": "Fer + La + Bes + Zet",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Encrystal your flesh in impenetrable granite armor by locking earth spikes, defensive wards, and temporal fortification."
+    },
+    {
+      "id": "tidal_surge_wave",
+      "enumName": "TIDAL_SURGE_WAVE",
+      "title": "Tidal Surge Wave",
+      "school": "Water",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Huge water wave that washes enemies back and puts out fire.",
+      "runes": [
+        "Nos",
+        "Reh",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_n",
+        "rune_r",
+        "rune_q"
+      ],
+      "formula": "Nos + Reh + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Release a crushing tidal wave rolling forward using surging water currents, ballistic force, and sonic momentum."
+    },
+    {
+      "id": "abyssal_whirlpool",
+      "enumName": "ABYSSAL_WHIRLPOOL",
+      "title": "Abyssal Whirlpool",
+      "school": "Water",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Water whirlpool that pulls enemies down and drowns them.",
+      "runes": [
+        "Nos",
+        "Mon",
+        "Uru"
+      ],
+      "runeIds": [
+        "rune_n",
+        "rune_m",
+        "rune_u"
+      ],
+      "formula": "Nos + Mon + Uru",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Create a spiraling ocean vortex that drags enemies under using water currents, void suction, and ocean depths."
+    },
+    {
+      "id": "healing_spring_sanctuary",
+      "enumName": "HEALING_SPRING_SANCTUARY",
+      "title": "Healing Spring Sanctuary",
+      "school": "Water",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Hot spring on the ground that cleanses poison and heals you.",
+      "runes": [
+        "Nos",
+        "Tal",
+        "La"
+      ],
+      "runeIds": [
+        "rune_n",
+        "rune_t",
+        "rune_l"
+      ],
+      "formula": "Nos + Tal + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Consecrate a soothing hot spring pool that cleanses debuffs using water currents, holy rejuvenation, and warding shield."
+    },
+    {
+      "id": "pressurized_hydro_cannon",
+      "enumName": "PRESSURIZED_HYDRO_CANNON",
+      "title": "Pressurized Hydro Cannon",
+      "school": "Water",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Shoots a fast water cannon that pierces armor and crushes fire mobs.",
+      "runes": [
+        "Nos",
+        "Vel",
+        "Uru"
+      ],
+      "runeIds": [
+        "rune_n",
+        "rune_v",
+        "rune_u"
+      ],
+      "formula": "Nos + Vel + Uru",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Focus high-velocity water into an armor-piercing hydro cannon using water torrents, laser piercing beam, and ocean pressure."
+    },
+    {
+      "id": "oceanic_conduit_aegis",
+      "enumName": "OCEANIC_CONDUIT_AEGIS",
+      "title": "Oceanic Conduit Aegis",
+      "school": "Water",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Water shield that gives water breathing, fast swimming, and night vision.",
+      "runes": [
+        "Nos",
+        "La",
+        "Uru",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_n",
+        "rune_l",
+        "rune_u",
+        "rune_t"
+      ],
+      "formula": "Nos + La + Uru + Tal",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Bestow aquatic grace, respiration, and fluid deflection with water currents, protective wards, and ocean life."
+    },
+    {
+      "id": "typhoon_cyclone",
+      "enumName": "TYPHOON_CYCLONE",
+      "title": "Typhoon Cyclone",
+      "school": "Wind",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Tornado that lifts enemies high into the air and slams them down.",
+      "runes": [
+        "Sel",
+        "Mon",
+        "Ar"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_m",
+        "rune_a"
+      ],
+      "formula": "Sel + Mon + Ar",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Summon a massive atmospheric tornado that lofts foes into the sky using wind whirl, gravitational void, and blinding smoke."
+    },
+    {
+      "id": "zephyr_dash_nova",
+      "enumName": "ZEPHYR_DASH_NOVA",
+      "title": "Zephyr Dash Nova",
+      "school": "Wind",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Wind blast that dashes you forward 20 blocks.",
+      "runes": [
+        "Sel",
+        "En",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_e",
+        "rune_q"
+      ],
+      "formula": "Sel + En + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Propel yourself forward in an instantaneous sonic shockwave using swirling gale, expanding nova ring, and sonic dash."
+    },
+    {
+      "id": "vacuum_implosion_mine",
+      "enumName": "VACUUM_IMPLOSION_MINE",
+      "title": "Vacuum Implosion Mine",
+      "school": "Wind",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Trap that sucks nearby mobs inward and explodes.",
+      "runes": [
+        "Sel",
+        "Do",
+        "Ar"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_d",
+        "rune_a"
+      ],
+      "formula": "Sel + Do + Ar",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Set a low-pressure air pocket that implodes with concussive force using wind vortex, kinetic strike, and smoke vacuum."
+    },
+    {
+      "id": "aero_slash_barrage",
+      "enumName": "AERO_SLASH_BARRAGE",
+      "title": "Aero Slash Barrage",
+      "school": "Wind",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Shoots 3 curved wind blades that slice through enemies.",
+      "runes": [
+        "Sel",
+        "Reh",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_r",
+        "rune_q"
+      ],
+      "formula": "Sel + Reh + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Carve the atmosphere into crescent razor wind blades using swirling gale, swift missile flight, and sonic pulse."
+    },
+    {
+      "id": "sky_walker_aegis",
+      "enumName": "SKY_WALKER_AEGIS",
+      "title": "Sky Walker Aegis",
+      "school": "Wind",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Wind aura that gives you slow falling and higher jumps.",
+      "runes": [
+        "Sel",
+        "La",
+        "Qun",
+        "Ar"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_l",
+        "rune_q",
+        "rune_a"
+      ],
+      "formula": "Sel + La + Qun + Ar",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Master the winds to grant slow falling and weightless mobility by weaving wind whirl, defensive ward, and sonic pulses."
+    },
+    {
+      "id": "corpse_detonation",
+      "enumName": "CORPSE_DETONATION",
+      "title": "Corpse Detonation",
+      "school": "Death",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Explodes dead bodies into sharp bone shards and green poison.",
+      "runes": [
+        "Gol",
+        "Do",
+        "Pex"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_d",
+        "rune_p"
+      ],
+      "formula": "Gol + Do + Pex",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Detonate fallen foes into virulent bone fragments using necrotic blood, kinetic concussive force, and fungal decay."
+    },
+    {
+      "id": "epidemic_miasma",
+      "enumName": "EPIDEMIC_MIASMA",
+      "title": "Epidemic Miasma",
+      "school": "Death",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Poison cloud that floats in the air and poisons enemies.",
+      "runes": [
+        "Gol",
+        "Bes",
+        "Iri"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_b",
+        "rune_i"
+      ],
+      "formula": "Gol + Bes + Iri",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Spread a virulent poisonous plague cloud across the battlefield using necrotic blood, smoldering ash, and caustic slime."
+    },
+    {
+      "id": "leeching_blood_tether",
+      "enumName": "LEECHING_BLOOD_TETHER",
+      "title": "Leeching Blood Tether",
+      "school": "Death",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Red laser that drains health from an enemy to heal you.",
+      "runes": [
+        "Gol",
+        "Vel",
+        "Ohm"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_v",
+        "rune_o"
+      ],
+      "formula": "Gol + Vel + Ohm",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Drain target life essence to restore your own health using blood leech, piercing laser tether, and soul extraction."
+    },
+    {
+      "id": "withering_death_nova",
+      "enumName": "WITHERING_DEATH_NOVA",
+      "title": "Withering Death Nova",
+      "school": "Death",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Dark death pulse that gives nearby enemies Wither and Weakness.",
+      "runes": [
+        "Gol",
+        "En",
+        "Jom"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_e",
+        "rune_j"
+      ],
+      "formula": "Gol + En + Jom",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Unleash a pulse of pure decay that inflicts wither and weakness using necrotic blood, expanding nova ring, and dark hexes."
+    },
+    {
+      "id": "soul_harvest_aegis",
+      "enumName": "SOUL_HARVEST_AEGIS",
+      "title": "Soul Harvest Aegis",
+      "school": "Death",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Mist around you that gives you mana whenever an enemy dies.",
+      "runes": [
+        "Gol",
+        "La",
+        "Ohm",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_l",
+        "rune_o",
+        "rune_z"
+      ],
+      "formula": "Gol + La + Ohm + Zet",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Reap soul essence from slain enemies to continuously restore mana using blood leech, warding shields, souls, and temporal haste."
+    },
+    {
+      "id": "event_horizon_singularity",
+      "enumName": "EVENT_HORIZON_SINGULARITY",
+      "title": "Event Horizon Singularity",
+      "school": "Void",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Mini black hole with a glowing ring that sucks in all nearby mobs.",
+      "runes": [
+        "Mon",
+        "Sel",
+        "Ohm"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_s",
+        "rune_o"
+      ],
+      "formula": "Mon + Sel + Ohm",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Open a miniature gravitational black hole that pulls all matter inward using void singularity, vortex wind, and soul density."
+    },
+    {
+      "id": "supermassive_starfall",
+      "enumName": "SUPERMASSIVE_STARFALL",
+      "title": "Supermassive Starfall",
+      "school": "Void",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Rains meteors from the sky that explode on the ground.",
+      "runes": [
+        "Yon",
+        "Vel",
+        "Xi"
+      ],
+      "runeIds": [
+        "rune_y",
+        "rune_v",
+        "rune_x"
+      ],
+      "formula": "Yon + Vel + Xi",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Bombard the battlefield with cosmic meteors called from deep orbit using cosmic star breath, orbital piercing beam, and starlight."
+    },
+    {
+      "id": "cosmic_rift_disc",
+      "enumName": "COSMIC_RIFT_DISC",
+      "title": "Cosmic Rift Disc",
+      "school": "Void",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Spinning purple disc that flies through walls and cuts enemies.",
+      "runes": [
+        "Mon",
+        "Reh",
+        "Vel"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_r",
+        "rune_v"
+      ],
+      "formula": "Mon + Reh + Vel",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Hurl a phased spatial disc that slices through obstacles and terrain using void essence, ballistic missile vector, and laser cutting."
+    },
+    {
+      "id": "stasis_temporal_mine",
+      "enumName": "STASIS_TEMPORAL_MINE",
+      "title": "Stasis Temporal Mine",
+      "school": "Void",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Time trap that freezes anyone who steps on it for 4 seconds.",
+      "runes": [
+        "Mon",
+        "Do",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_d",
+        "rune_z"
+      ],
+      "formula": "Mon + Do + Zet",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Arm a spatial rift mine that immobilizes trespassers using void distortion, kinetic detonation, and chronomancy stasis."
+    },
+    {
+      "id": "astral_projection_aegis",
+      "enumName": "ASTRAL_PROJECTION_AEGIS",
+      "title": "Astral Projection Aegis",
+      "school": "Void",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Ghostly shield that gives you a 35% chance to dodge attacks.",
+      "runes": [
+        "Mon",
+        "La",
+        "Yon",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_l",
+        "rune_y",
+        "rune_z"
+      ],
+      "formula": "Mon + La + Yon + Zet",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Phase your physical form between dimensions to dodge incoming attacks using void distortion, warding shields, star breath, and time acceleration."
+    },
+    {
+      "id": "judgement_solar_beam",
+      "enumName": "JUDGEMENT_SOLAR_BEAM",
+      "title": "Judgement Solar Beam",
+      "school": "Holy",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Giant beam of holy sunlight from the sky that vaporizes undead.",
+      "runes": [
+        "Xi",
+        "Vel",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_v",
+        "rune_t"
+      ],
+      "formula": "Xi + Vel + Tal",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Channel a focused orbital beam of sacred sunlight that vaporizes undead using holy sunlight, piercing laser ray, and divine mending."
+    },
+    {
+      "id": "sanctified_ground_sanctuary",
+      "enumName": "SANCTIFIED_GROUND_SANCTUARY",
+      "title": "Sanctified Ground Sanctuary",
+      "school": "Holy",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Golden circle on the ground where monsters cannot enter and friends heal.",
+      "runes": [
+        "Xi",
+        "La",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_l",
+        "rune_t"
+      ],
+      "formula": "Xi + La + Tal",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Sanctify holy ground that bars monster passage and regenerates allies using divine sunlight, warding barrier, and holy healing."
+    },
+    {
+      "id": "seraphic_heaven_nova",
+      "enumName": "SERAPHIC_HEAVEN_NOVA",
+      "title": "Seraphic Heaven Nova",
+      "school": "Holy",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Flash of golden light that heals friends and blinds enemies.",
+      "runes": [
+        "Xi",
+        "En",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_e",
+        "rune_t"
+      ],
+      "formula": "Xi + En + Tal",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Discharge a radiant burst of holy brilliance that blinds fiends and mends allies using sunlight, expanding nova ring, and sacred healing."
+    },
+    {
+      "id": "divine_intervention_sigil",
+      "enumName": "DIVINE_INTERVENTION_SIGIL",
+      "title": "Divine Intervention Sigil",
+      "school": "Holy",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Floor rune that fully heals an ally if they take fatal damage.",
+      "runes": [
+        "Xi",
+        "Do",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_d",
+        "rune_t"
+      ],
+      "formula": "Xi + Do + Tal",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Inscribe a floor sigil that triggers instant life-saving mending upon fatal injury using solar light, concussive trigger, and holy healing."
+    },
+    {
+      "id": "archangel_valor_aegis",
+      "enumName": "ARCHANGEL_VALOR_AEGIS",
+      "title": "Archangel Valor Aegis",
+      "school": "Holy",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Golden halo and wings that give you and friends extra strength and hearts.",
+      "runes": [
+        "Xi",
+        "La",
+        "Tal",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_l",
+        "rune_t",
+        "rune_z"
+      ],
+      "formula": "Xi + La + Tal + Zet",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Crown yourself with archangel halos that augment ally attack power and absorption hearts using sunlight, warding shields, healing, and time boost."
+    },
+    {
+      "id": "time_stop_distortion",
+      "enumName": "TIME_STOP_DISTORTION",
+      "title": "Time Stop Distortion",
+      "school": "Time",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Time bubble that stops arrows and freezes mobs in mid-air.",
+      "runes": [
+        "Zet",
+        "Mon",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_m",
+        "rune_q"
+      ],
+      "formula": "Zet + Mon + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Freeze all hostile entities and incoming projectiles in a localized temporal bubble using chronomancy, void warping, and sonic harmonics."
+    },
+    {
+      "id": "chrono_rewind_beacon",
+      "enumName": "CHRONO_REWIND_BEACON",
+      "title": "Chrono Rewind Beacon",
+      "school": "Time",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Sets a beacon that rewinds your health and position after 6 seconds.",
+      "runes": [
+        "Zet",
+        "La",
+        "Qun",
+        "Mon"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_l",
+        "rune_q",
+        "rune_m"
+      ],
+      "formula": "Zet + La + Qun + Mon",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Record your temporal coordinates to rewind position and health upon reactivation using time acceleration, warding shields, sonic pulses, and void tether."
+    },
+    {
+      "id": "transmutation_sigil",
+      "enumName": "TRANSMUTATION_SIGIL",
+      "title": "Transmutation Sigil",
+      "school": "Time",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Turns enemy weapons and armor into gold nuggets and iron ore.",
+      "runes": [
+        "Zet",
+        "Do",
+        "Iri"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_d",
+        "rune_i"
+      ],
+      "formula": "Zet + Do + Iri",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Transmute enemy metal weapons and armor into mineral wealth using time acceleration, concussive strike, and alchemical acid."
+    },
+    {
+      "id": "verdant_growth_bloom",
+      "enumName": "VERDANT_GROWTH_BLOOM",
+      "title": "Verdant Growth Bloom",
+      "school": "Nature",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Nature wave that instantly grows all crops and flowers around you.",
+      "runes": [
+        "Zet",
+        "En",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_e",
+        "rune_t"
+      ],
+      "formula": "Zet + En + Tal",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Accelerate organic botanical growth in an instantaneous radius using temporal boost, expanding nova ring, and holy vitality."
+    },
+    {
+      "id": "prismatic_beam_of_ancients",
+      "enumName": "PRISMATIC_BEAM_OF_ANCIENTS",
+      "title": "Prismatic Beam of the Ancients",
+      "school": "Time",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Rainbow laser that shoots Fire, Ice, Lightning, and Earth at once!",
+      "runes": [
+        "Zet",
+        "Vel",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_v",
+        "rune_q"
+      ],
+      "formula": "Zet + Vel + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Focus primordial ancient magic into a multi-element rainbow laser using temporal acceleration, piercing laser focus, and sonic pulses."
+    },
+    {
+      "id": "primal_haste_warcry",
+      "enumName": "PRIMAL_HASTE_WARCRY",
+      "title": "Primal Haste Warcry",
+      "school": "Fire",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "War cry that gives you and nearby friends major attack speed and run speed.",
+      "runes": [
+        "Hal",
+        "Sel",
+        "Cel",
+        "En"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_s",
+        "rune_c",
+        "rune_e"
+      ],
+      "formula": "Hal + Sel + Cel + En + Blaze Rod",
+      "catalysts": [
+        "Blaze Rod"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Sound a blazing warcry that grants your team extreme attack and movement speed using flame, swirling wind, lightning sparks, and a blaze rod."
+    },
+    {
+      "id": "celestial_avatar_ascension",
+      "enumName": "CELESTIAL_AVATAR_ASCENSION",
+      "title": "Celestial Avatar Ascension",
+      "school": "Void",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Turns you into a glowing star warrior with laser attacks and bonus damage.",
+      "runes": [
+        "Yon",
+        "Xi",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_y",
+        "rune_x",
+        "rune_z"
+      ],
+      "formula": "Yon + Xi + Zet",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Transform into an ascended celestial avatar dealing bonus true damage by fusing cosmic star breath, solar light, and chronomancy acceleration."
+    },
+    {
+      "id": "retribution_spikes_aura",
+      "enumName": "RETRIBUTION_SPIKES_AURA",
+      "title": "Retribution Spikes Aura",
+      "school": "Earth",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Covers your armor in sharp spikes that reflect 150% melee damage back onto attackers.",
+      "runes": [
+        "Fer",
+        "La",
+        "Bes",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_l",
+        "rune_b",
+        "rune_d"
+      ],
+      "formula": "Fer + La + Bes + Do",
+      "catalysts": [],
+      "minForgeTier": 3,
+      "thematicHint": "Cover armor in razor stone spikes that reflect incoming melee strikes back onto foes using earth spikes, warding shield, hot ash, and kinetic force."
+    },
+    {
+      "id": "solar_cauterize_brand",
+      "enumName": "SOLAR_CAUTERIZE_BRAND",
+      "title": "Solar Cauterize Brand",
+      "school": "Fire",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Burns an enemy with sunlight so they cannot heal, and explode when killed.",
+      "runes": [
+        "Hal",
+        "Xi",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_x",
+        "rune_d"
+      ],
+      "formula": "Hal + Xi + Do",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Brand a foe with solar fire to prevent them from healing and cause an explosion on death using flame, sunlight, and kinetic strikes."
+    },
+    {
+      "id": "echoing_power_surge",
+      "enumName": "ECHOING_POWER_SURGE",
+      "title": "Echoing Power Surge",
+      "school": "Lightning",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Supercharges you or an ally so every attack zaps chain lightning to extra enemies.",
+      "runes": [
+        "Cel",
+        "Zet",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_z",
+        "rune_q"
+      ],
+      "formula": "Cel + Zet + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Supercharge your squad's spell rhythm to chain electric arcs on all attacks using lightning sparks, chronomancy, and sonic pulses."
+    },
+    {
+      "id": "tempest_windfury_shroud",
+      "enumName": "TEMPEST_WINDFURY_SHROUD",
+      "title": "Tempest Windfury Shroud",
+      "school": "Wind",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Wind aura around your team that gives your attacks a chance to hit twice.",
+      "runes": [
+        "Sel",
+        "La",
+        "Cel"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_l",
+        "rune_c"
+      ],
+      "formula": "Sel + La + Cel",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Envelope allies in a whirlwind aura that grants double-strike chances using wind whirl, warding shield, and lightning sparks."
+    },
+    {
+      "id": "abyssal_frenzy_covenant",
+      "enumName": "ABYSSAL_FRENZY_COVENANT",
+      "title": "Abyssal Frenzy Covenant",
+      "school": "Death",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Drains a bit of your health for crazy attack speed and life steal.",
+      "runes": [
+        "Gol",
+        "Ohm",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_o",
+        "rune_z"
+      ],
+      "formula": "Gol + Ohm + Zet",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Sacrifice a portion of health to enter a savage frenzy with major lifesteal using blood leech, souls, and temporal acceleration."
+    },
+    {
+      "id": "radiant_retribution_brand",
+      "enumName": "RADIANT_RETRIBUTION_BRAND",
+      "title": "Radiant Retribution Brand",
+      "school": "Holy",
+      "category": "Category A: Offensive Buffs & Combat Auras",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Golden angel wings that give your attacks critical hits and holy power.",
+      "runes": [
+        "Xi",
+        "Zet",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_z",
+        "rune_d"
+      ],
+      "formula": "Xi + Zet + Do",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Imbue attacks with divine critical strikes and armor bypass using holy sunlight, time boost, and kinetic strikes."
+    },
+    {
+      "id": "crystalline_stasis_aegis",
+      "enumName": "CRYSTALLINE_STASIS_AEGIS",
+      "title": "Crystalline Stasis Aegis",
+      "school": "Frost",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Freezes you in an ice block: you take zero damage for 3.5 seconds and heal up.",
+      "runes": [
+        "Kup",
+        "La",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_l",
+        "rune_t"
+      ],
+      "formula": "Kup + La + Tal",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Freeze yourself in an invulnerable ice block that absorbs all damage and heals using frost, warding shield, and holy mending."
+    },
+    {
+      "id": "invulnerability_sanctum",
+      "enumName": "INVULNERABILITY_SANCTUM",
+      "title": "Invulnerability Sanctum",
+      "school": "Holy",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Divine shield that makes you completely immune to all damage for 4 seconds.",
+      "runes": [
+        "Xi",
+        "La",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_l",
+        "rune_t"
+      ],
+      "formula": "Xi + La + Tal + Totem",
+      "catalysts": [
+        "Totem of Undying"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Invoke total divine immunity to all harm and debuffs using radiant sunlight, warding shields, sacred restoration, and a Totem of Undying."
+    },
+    {
+      "id": "golden_stasis_cascade",
+      "enumName": "GOLDEN_STASIS_CASCADE",
+      "title": "Golden Stasis Cascade",
+      "school": "Time",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Freezes all enemies around you in golden time stasis for 3.5 seconds.",
+      "runes": [
+        "Zet",
+        "Xi",
+        "En"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_x",
+        "rune_e"
+      ],
+      "formula": "Zet + Xi + En",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Freeze all hostile entities and incoming projectiles in golden time stasis using temporal acceleration, sunlight, and nova ring."
+    },
+    {
+      "id": "aero_bulwark_deflector",
+      "enumName": "AERO_BULWARK_DEFLECTOR",
+      "title": "Aero Bulwark Deflector",
+      "school": "Wind",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Creates a wind wall in front of you that blocks and destroys all incoming arrows.",
+      "runes": [
+        "Sel",
+        "La",
+        "Vel"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_l",
+        "rune_v"
+      ],
+      "formula": "Sel + La + Vel",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Conjure a vertical gale wall that deflects and vaporizes incoming arrows with wind whirl, warding shield, and piercing laser focus."
+    },
+    {
+      "id": "astral_absorption_ward",
+      "enumName": "ASTRAL_ABSORPTION_WARD",
+      "title": "Astral Absorption Ward",
+      "school": "Void",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Shield of starlight around a friend that absorbs damage and gives them run speed.",
+      "runes": [
+        "Yon",
+        "La",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_y",
+        "rune_l",
+        "rune_z"
+      ],
+      "formula": "Yon + La + Zet",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Shield an ally in starlight that absorbs incoming damage and grants speed using cosmic star breath, defensive ward, and chronomancy."
+    },
+    {
+      "id": "nether_void_antimagic_carapace",
+      "enumName": "NETHER_VOID_ANTIMAGIC_CARAPACE",
+      "title": "Nether Void Antimagic Carapace",
+      "school": "Death",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Dark shell that blocks all magic and dragon breath, turning it into mana.",
+      "runes": [
+        "Mon",
+        "La",
+        "Gol"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_l",
+        "rune_g"
+      ],
+      "formula": "Mon + La + Gol",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Don a dark carapace that absorbs hostile spells and dragon breath to restore mana using void darkness, warding shield, and blood leech."
+    },
+    {
+      "id": "kinetic_riposte_reflector",
+      "enumName": "KINETIC_RIPOSTE_REFLECTOR",
+      "title": "Kinetic Riposte Reflector",
+      "school": "Lightning",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Parrying stance that blocks attacks, bounces arrows, and stuns attackers.",
+      "runes": [
+        "Cel",
+        "Qun",
+        "La"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_q",
+        "rune_l"
+      ],
+      "formula": "Cel + Qun + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Enter a parrying stance that blocks attacks, bounces arrows, and stuns attackers using lightning sparks, sonic deflection, and warding shield."
+    },
+    {
+      "id": "magnetic_repulsion_sphere",
+      "enumName": "MAGNETIC_REPULSION_SPHERE",
+      "title": "Magnetic Repulsion Sphere",
+      "school": "Lightning",
+      "category": "Category B: Defensive Wards & Immunities",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Magnetic field that pushes monsters away and deflects arrows.",
+      "runes": [
+        "Cel",
+        "La",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_l",
+        "rune_d"
+      ],
+      "formula": "Cel + La + Do",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Emit a magnetic pulse field that knocks monsters back and deflects missiles using lightning sparks, warding shields, and kinetic force."
+    },
+    {
+      "id": "transmutation_beast_curse",
+      "enumName": "TRANSMUTATION_BEAST_CURSE",
+      "title": "Transmutation Beast Curse",
+      "school": "Time",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Turns an enemy into a harmless sheep or rabbit so they cannot attack.",
+      "runes": [
+        "Tal",
+        "Iri",
+        "Mon"
+      ],
+      "runeIds": [
+        "rune_t",
+        "rune_i",
+        "rune_m"
+      ],
+      "formula": "Tal + Iri + Mon",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Polymorph an enemy into a harmless animal to neutralize their threat using transfiguration mending, caustic mutagens, and void warping."
+    },
+    {
+      "id": "frailty_curse_miasma",
+      "enumName": "FRAILTY_CURSE_MIASMA",
+      "title": "Frailty Curse Miasma",
+      "school": "Death",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Poison cloud that melts enemy armor and makes them take more damage.",
+      "runes": [
+        "Iri",
+        "Ar",
+        "Gol"
+      ],
+      "runeIds": [
+        "rune_i",
+        "rune_a",
+        "rune_g"
+      ],
+      "formula": "Iri + Ar + Gol",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Create an armor-shredding poison fog that amplifies all damage taken by foes using acid slime, smoke screen, and blood leech."
+    },
+    {
+      "id": "enfeebling_wither_hex",
+      "enumName": "ENFEEBLING_WITHER_HEX",
+      "title": "Enfeebling Wither Hex",
+      "school": "Death",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Hexes an enemy, cutting their damage in half and slowing them down.",
+      "runes": [
+        "Gol",
+        "Ar",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_a",
+        "rune_z"
+      ],
+      "formula": "Gol + Ar + Zet",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Curse an enemy to halve their attack power and slow their movement using blood wither, blinding smoke, and chronomancy."
+    },
+    {
+      "id": "osseous_cage_trap",
+      "enumName": "OSSEOUS_CAGE_TRAP",
+      "title": "Osseous Cage Trap",
+      "school": "Earth",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Spawns a rib cage of bones around an enemy, trapping them inside.",
+      "runes": [
+        "Fer",
+        "Do",
+        "Pex"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_d",
+        "rune_p"
+      ],
+      "formula": "Fer + Do + Pex",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Erect a rib cage of calcified bone pillars around an enemy to trap them using earth spikes, kinetic strikes, and fungal decay."
+    },
+    {
+      "id": "temporal_stasis_bubble",
+      "enumName": "TEMPORAL_STASIS_BUBBLE",
+      "title": "Temporal Stasis Bubble",
+      "school": "Time",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Time bubble that slows down enemies and arrows by 90%.",
+      "runes": [
+        "Zet",
+        "Qun",
+        "En"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_q",
+        "rune_e"
+      ],
+      "formula": "Zet + Qun + En",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Enclose an area in a severe time dilation field that slows enemies and arrows by 90% with chronomancy, sonic frequencies, and nova ring."
+    },
+    {
+      "id": "arcane_silence_sigil",
+      "enumName": "ARCANE_SILENCE_SIGIL",
+      "title": "Arcane Silence Sigil",
+      "school": "Lightning",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Magic circle on the ground that stops creepers from exploding and mobs from casting.",
+      "runes": [
+        "Cel",
+        "Zet",
+        "La"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_z",
+        "rune_l"
+      ],
+      "formula": "Cel + Zet + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Inscribe a suppressing ward that mutes creeper explosions and hostile spells using lightning sparks, chronomancy, and warding shield."
+    },
+    {
+      "id": "cryoradiant_flash_burst",
+      "enumName": "CRYORADIANT_FLASH_BURST",
+      "title": "Cryoradiant Flash Burst",
+      "school": "Frost",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Blinding flash of frost light that blinds enemies and freezes their feet.",
+      "runes": [
+        "Kup",
+        "Xi",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_x",
+        "rune_d"
+      ],
+      "formula": "Kup + Xi + Do",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Trigger a blinding flash of freezing light that blinds enemies and locks their feet using frost chill, sunlight, and kinetic strikes."
+    },
+    {
+      "id": "petrifying_gorgon_gaze",
+      "enumName": "PETRIFYING_GORGON_GAZE",
+      "title": "Petrifying Gorgon Gaze",
+      "school": "Earth",
+      "category": "Category C: Crowd Control & Disruptions",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Medusa stare that turns enemies looking at you into solid stone statues.",
+      "runes": [
+        "Fer",
+        "Vel",
+        "Jom"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_v",
+        "rune_j"
+      ],
+      "formula": "Fer + Vel + Jom",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Project a gorgon gaze beam that turns looking enemies into solid stone using earth petrification, piercing laser vector, and dark hexes."
+    },
+    {
+      "id": "void_phase_step",
+      "enumName": "VOID_PHASE_STEP",
+      "title": "Void Phase Step",
+      "school": "Void",
+      "category": "Category D: Tactical Mobility & Repositioning",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Teleports you directly behind an enemy and gives you invisibility for a sneak attack.",
+      "runes": [
+        "Mon",
+        "Ar",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_a",
+        "rune_q"
+      ],
+      "formula": "Mon + Ar + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Teleport instantly behind an adversary under invisibility shroud using void rift, smoke screen, and sonic dash pulses."
+    },
+    {
+      "id": "abyssal_chain_harpoon",
+      "enumName": "ABYSSAL_CHAIN_HARPOON",
+      "title": "Abyssal Chain Harpoon",
+      "school": "Water",
+      "category": "Category D: Tactical Mobility & Repositioning",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Shoots a water chain that hooks an enemy and yanks them right to your feet.",
+      "runes": [
+        "Uru",
+        "Vel",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_u",
+        "rune_v",
+        "rune_q"
+      ],
+      "formula": "Uru + Vel + Qun",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Fire a pressurized water chain that hooks and drags an enemy to your feet using deep ocean, laser piercing vector, and sonic velocity."
+    },
+    {
+      "id": "zephyr_rush_wardrive",
+      "enumName": "ZEPHYR_RUSH_WARDRIVE",
+      "title": "Zephyr Rush Wardrive",
+      "school": "Wind",
+      "category": "Category D: Tactical Mobility & Repositioning",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Blows a horn that gives your whole team a huge run speed boost and knocks mobs back.",
+      "runes": [
+        "Sel",
+        "En",
+        "La"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_e",
+        "rune_l"
+      ],
+      "formula": "Sel + En + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Sound a tempest horn granting extreme team sprint speed and knockback resistance using wind whirl, nova wave, and warding shield."
+    },
+    {
+      "id": "soul_beacon_tether",
+      "enumName": "SOUL_BEACON_TETHER",
+      "title": "Soul Beacon Tether",
+      "school": "Void",
+      "category": "Category D: Tactical Mobility & Repositioning",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Throws a lantern: an ally can right-click it to instantly dash to you and get a shield.",
+      "runes": [
+        "Ohm",
+        "Mon",
+        "La"
+      ],
+      "runeIds": [
+        "rune_o",
+        "rune_m",
+        "rune_l"
+      ],
+      "formula": "Ohm + Mon + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Tether a spirit lantern allowing allies to dash directly to your position with an absorption barrier using souls, void beacon, and shield."
+    },
+    {
+      "id": "earthen_colosseum_leap",
+      "enumName": "EARTHEN_COLOSSEUM_LEAP",
+      "title": "Earthen Colosseum Leap",
+      "school": "Earth",
+      "category": "Category D: Tactical Mobility & Repositioning",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Jumps high into the air and slams down, raising a circular stone arena around enemies.",
+      "runes": [
+        "Fer",
+        "Qun",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_q",
+        "rune_d"
+      ],
+      "formula": "Fer + Qun + Do",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Leap high into the air and slam the earth to erect a circular stone arena around targets using earth spikes, sonic launch, and heavy impact."
+    },
+    {
+      "id": "aerial_disengage_vault",
+      "enumName": "AERIAL_DISENGAGE_VAULT",
+      "title": "Aerial Disengage Vault",
+      "school": "Wind",
+      "category": "Category D: Tactical Mobility & Repositioning",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Backflips 14 blocks backwards, breaks you out of traps, and slows pursuers.",
+      "runes": [
+        "Sel",
+        "Qun",
+        "Ar"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_q",
+        "rune_a"
+      ],
+      "formula": "Sel + Qun + Ar",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Backflip 14 blocks backwards while breaking free of movement traps using wind gusts, sonic velocity, and smoke concealment."
+    },
+    {
+      "id": "twin_rift_portal_waypoint",
+      "enumName": "TWIN_RIFT_PORTAL_WAYPOINT",
+      "title": "Twin Rift Portal Waypoint",
+      "school": "Void",
+      "category": "Category D: Tactical Mobility & Repositioning",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Opens two portals: you and your team can walk through them to teleport back and forth.",
+      "runes": [
+        "Mon",
+        "Vel",
+        "Zet",
+        "En"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_v",
+        "rune_z",
+        "rune_e"
+      ],
+      "formula": "Mon + Vel + Zet + En + Eye of Ender",
+      "catalysts": [
+        "Ender Eye"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Open a two-way spatial gateway linking two points for fast team transit using void rift, laser focus, chronomancy, and an eye of ender."
+    },
+    {
+      "id": "verdant_chain_mending",
+      "enumName": "VERDANT_CHAIN_MENDING",
+      "title": "Verdant Chain Mending",
+      "school": "Nature",
+      "category": "Category E: Restorative & Cooperative Support",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Heals an ally with living vines, then bounces to heal 3 more wounded friends.",
+      "runes": [
+        "Tal",
+        "Cel",
+        "Uru",
+        "En"
+      ],
+      "runeIds": [
+        "rune_t",
+        "rune_c",
+        "rune_u",
+        "rune_e"
+      ],
+      "formula": "Tal + Cel + Uru + En + Glistering Melon",
+      "catalysts": [
+        "Glistering Melon Slice"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Heal an ally with bouncing revitalizing water currents that leap to 3 more wounded companions using holy healing, sparks, water, and melon."
+    },
+    {
+      "id": "temporal_revival_sigil",
+      "enumName": "TEMPORAL_REVIVAL_SIGIL",
+      "title": "Temporal Revival Sigil",
+      "school": "Time",
+      "category": "Category E: Restorative & Cooperative Support",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Life-saver buff: if you or a friend would die, it revives you with 50% health.",
+      "runes": [
+        "Zet",
+        "Tal",
+        "La"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_t",
+        "rune_l"
+      ],
+      "formula": "Zet + Tal + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Bestow a life-saving cheat death blessing that revives targets to 50% vitality upon taking fatal harm using time boost, healing, and shield."
+    },
+    {
+      "id": "purifying_aurora_burst",
+      "enumName": "PURIFYING_AURORA_BURST",
+      "title": "Purifying Aurora Burst",
+      "school": "Holy",
+      "category": "Category E: Restorative & Cooperative Support",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Rainbow burst that removes all poisons, slow effects, and curses from your team.",
+      "runes": [
+        "Xi",
+        "Qun",
+        "En"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_q",
+        "rune_e"
+      ],
+      "formula": "Xi + Qun + En",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Release a prismatic aurora pulse that purges all curses, poisons, and movement debuffs using sunlight, sonic purification, and nova ring."
+    },
+    {
+      "id": "sacred_font_of_life",
+      "enumName": "SACRED_FONT_OF_LIFE",
+      "title": "Sacred Font of Life",
+      "school": "Nature",
+      "category": "Category E: Restorative & Cooperative Support",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Verdant spring on the ground that continuously heals health and mana for nearby friends.",
+      "runes": [
+        "Tal",
+        "Uru",
+        "La"
+      ],
+      "runeIds": [
+        "rune_t",
+        "rune_u",
+        "rune_l"
+      ],
+      "formula": "Tal + Uru + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Sanctify a healing spring that continuously restores health and mana for all nearby allies using holy healing, deep water, and warding shield."
+    },
+    {
+      "id": "spiritual_conduit_link",
+      "enumName": "SPIRITUAL_CONDUIT_LINK",
+      "title": "Spiritual Conduit Link",
+      "school": "Holy",
+      "category": "Category E: Restorative & Cooperative Support",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Links your team together with spirit lines, sharing damage equally so no one dies.",
+      "runes": [
+        "Tal",
+        "Ohm",
+        "La"
+      ],
+      "runeIds": [
+        "rune_t",
+        "rune_o",
+        "rune_l"
+      ],
+      "formula": "Tal + Ohm + La",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Tether allies together with luminous spirit bonds, distributing damage taken equally so no one falls in battle using healing, souls, and shield."
+    },
+    {
+      "id": "aura_of_martyrdom",
+      "enumName": "AURA_OF_MARTYRDOM",
+      "title": "Aura of Martyrdom",
+      "school": "Holy",
+      "category": "Category E: Restorative & Cooperative Support",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Takes half the damage an ally would take and redirects it safely onto you.",
+      "runes": [
+        "Gol",
+        "Tal",
+        "Xi"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_t",
+        "rune_x"
+      ],
+      "formula": "Gol + Tal + Xi",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Sacrificially redirect half the damage an ally would receive onto yourself using blood sacrifice, holy restoration, and radiant sunlight."
+    },
+    {
+      "id": "celestial_tranquility_hymn",
+      "enumName": "CELESTIAL_TRANQUILITY_HYMN",
+      "title": "Celestial Tranquility Hymn",
+      "school": "Holy",
+      "category": "Category E: Restorative & Cooperative Support",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Plays holy music that gives your whole team fast healing and heavy armor.",
+      "runes": [
+        "Xi",
+        "Tal",
+        "La",
+        "En"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_t",
+        "rune_l",
+        "rune_e"
+      ],
+      "formula": "Xi + Tal + La + En + Golden Apple",
+      "catalysts": [
+        "Golden Apple"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Channel a sacred hymn granting fast team health restoration and heavy armor fortification using sunlight, holy healing, warding shield, and a golden apple."
+    },
+    {
+      "id": "doomsday_judgement_call",
+      "enumName": "DOOMSDAY_JUDGEMENT_CALL",
+      "title": "Doomsday Judgement Call",
+      "school": "Void",
+      "category": "Category F: Global & High-Impact Ultimates",
+      "isUtility": true,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Channels for 3 seconds, then strikes all enemies in 10 blocks with holy lightning.",
+      "runes": [
+        "Xi",
+        "Mon",
+        "Vel",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_m",
+        "rune_v",
+        "rune_z"
+      ],
+      "formula": "Xi + Mon + Vel + Zet + Nether Star",
+      "catalysts": [
+        "Nether Star"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Channel a catastrophic orbital beam that strikes all enemies within 10 blocks using sunlight, void, laser piercing, and chronomancy centered around a Nether Star."
+    },
+    {
+      "id": "tectonic_rupture_quake",
+      "enumName": "TECTONIC_RUPTURE_QUAKE",
+      "title": "Tectonic Rupture Quake",
+      "school": "Earth",
+      "category": "Category F: Global & High-Impact Ultimates",
+      "isUtility": true,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Slams the ground, stunning enemies and causing shockwaves to bounce between them.",
+      "runes": [
+        "Fer",
+        "Do",
+        "En",
+        "Wen"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_d",
+        "rune_e",
+        "rune_w"
+      ],
+      "formula": "Fer + Do + En + Wen + Anvil",
+      "catalysts": [
+        "Anvil"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Slam the earth to stun all surrounding targets and trigger bouncing seismic echo waves with earth spikes, kinetic impact, blast ring, and soul fire forged on a heavy anvil."
+    },
+    {
+      "id": "abyssal_blackout_veil",
+      "enumName": "ABYSSAL_BLACKOUT_VEIL",
+      "title": "Abyssal Blackout Veil",
+      "school": "Void",
+      "category": "Category F: Global & High-Impact Ultimates",
+      "isUtility": true,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Makes the whole area pitch black for mobs while giving your team night vision.",
+      "runes": [
+        "Mon",
+        "Ar",
+        "Ohm",
+        "En"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_a",
+        "rune_o",
+        "rune_e"
+      ],
+      "formula": "Mon + Ar + Ohm + En + Sculk Catalyst",
+      "catalysts": [
+        "Sculk Catalyst"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Engulf the entire combat zone in deep sculk blackout, blinding monsters while granting your team night vision and critical focus."
+    },
+    {
+      "id": "chrono_reversal_stasis",
+      "enumName": "CHRONO_REVERSAL_STASIS",
+      "title": "Chrono Reversal Stasis",
+      "school": "Time",
+      "category": "Category F: Global & High-Impact Ultimates",
+      "isUtility": true,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Rewinds your health and position 5 seconds back in time and blasts nearby enemies.",
+      "runes": [
+        "Zet",
+        "Qun",
+        "Mon"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_q",
+        "rune_m"
+      ],
+      "formula": "Zet + Qun + Mon + Clock",
+      "catalysts": [
+        "Clock"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Rewind your physical state and coordinates 5 seconds back in time while releasing a high-damage temporal shockwave with chronomancy, sonic frequencies, void, and a clock."
+    },
+    {
+      "id": "primordial_blast_cataclysm",
+      "enumName": "PRIMORDIAL_BLAST_CATACLYSM",
+      "title": "Primordial Blast Cataclysm",
+      "school": "Fire",
+      "category": "Category F: Global & High-Impact Ultimates",
+      "isUtility": true,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Shatters the ground across the battlefield, making lava geysers shoot under enemies.",
+      "runes": [
+        "Hal",
+        "Bes",
+        "Fer",
+        "En"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_b",
+        "rune_f",
+        "rune_e"
+      ],
+      "formula": "Hal + Bes + Fer + En + Lava Bucket",
+      "catalysts": [
+        "Lava Bucket"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Shatter the subterranean crust across the battlefield to trigger erupting magma geysers using fire, volcanic ash, earth stone, blast ring, and molten lava."
+    },
+    {
+      "id": "glacial_age_cryofreeze",
+      "enumName": "GLACIAL_AGE_CRYOFREEZE",
+      "title": "Glacial Age Cryofreeze",
+      "school": "Frost",
+      "category": "Category F: Global & High-Impact Ultimates",
+      "isUtility": true,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Giant frost blast that freezes water and traps nearby enemies in solid ice blocks.",
+      "runes": [
+        "Kup",
+        "Nos",
+        "En",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_n",
+        "rune_e",
+        "rune_d"
+      ],
+      "formula": "Kup + Nos + En + Do + Blue Ice",
+      "catalysts": [
+        "Blue Ice"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Flash freeze the surrounding atmosphere to entomb all nearby targets in solid ice blocks using frost, water currents, expanding nova ring, and blue ice."
+    },
+    {
+      "id": "supernova_event_singularity",
+      "enumName": "SUPERNOVA_EVENT_SINGULARITY",
+      "title": "Supernova Event Singularity",
+      "school": "Void",
+      "category": "Category F: Global & High-Impact Ultimates",
+      "isUtility": true,
+      "isUltimate": true,
+      "isTransformation": false,
+      "description": "Creates a giant black hole that sucks in all enemies, silences them, and explodes.",
+      "runes": [
+        "Mon",
+        "Sel",
+        "Do",
+        "En"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_s",
+        "rune_d",
+        "rune_e"
+      ],
+      "formula": "Mon + Sel + Do + En + Eye of Ender",
+      "catalysts": [
+        "Ender Eye"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Spawn a catastrophic singularity that draws in, silences, and detonates all entities with void black hole, gale vortex, kinetic impact, and an eye of ender."
+    },
+    {
+      "id": "celestial_solar_chakram",
+      "enumName": "CELESTIAL_SOLAR_CHAKRAM",
+      "title": "Solar Chakram",
+      "school": "Fire",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Launches a spinning fire blade that cuts enemies and bounces off walls.",
+      "runes": [
+        "Hal",
+        "Xi",
+        "Reh"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_x",
+        "rune_r"
+      ],
+      "formula": "Hal + Xi + Reh",
+      "catalysts": [],
+      "minForgeTier": 2,
+      "thematicHint": "Launch spinning sunfire chakram blades that slice through enemies and bounce off walls using flame, sunlight nova, and projectile momentum."
+    },
+    {
+      "id": "prismatic_crystal_spire",
+      "enumName": "PRISMATIC_CRYSTAL_SPIRE",
+      "title": "Crystal Spire",
+      "school": "Earth",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Erupts a quartz crystal spire that pulses shockwaves and deflects arrows.",
+      "runes": [
+        "Fer",
+        "La",
+        "En"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_l",
+        "rune_e"
+      ],
+      "formula": "Fer + La + En + Amethyst Shard",
+      "catalysts": [
+        "Amethyst Shard"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Erupt a sharp quartz crystal spire from the ground that pulses resonant shockwaves to slow foes and deflect arrows using earth, warding shield, and nova burst."
+    },
+    {
+      "id": "void_singularity_rift",
+      "enumName": "VOID_SINGULARITY_RIFT",
+      "title": "Void Rift",
+      "school": "Void",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Opens a cosmic gravity rift that pulls enemies inward and implodes.",
+      "runes": [
+        "Mon",
+        "Vel",
+        "Zet"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_v",
+        "rune_z"
+      ],
+      "formula": "Mon + Vel + Zet + Eye of Ender",
+      "catalysts": [
+        "Ender Eye"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Tear open a dark cosmic reality rift that draws in nearby monsters and silences their powers using void gravity, laser vectors, and time warping."
+    },
+    {
+      "id": "thunder_storm_conduit",
+      "enumName": "THUNDER_STORM_CONDUIT",
+      "title": "Storm Conduit",
+      "school": "Lightning",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Places a lightning rod that repeatedly zaps nearby enemies with electric arcs.",
+      "runes": [
+        "Cel",
+        "Bes",
+        "Sel"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_b",
+        "rune_s"
+      ],
+      "formula": "Cel + Bes + Sel + Copper Ingot",
+      "catalysts": [
+        "Copper Ingot"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Deploy an ionized copper lightning rod that periodically discharges chain lightning arcs onto nearby monsters using electric sparks, volcanic ash, and swirling wind."
+    },
+    {
+      "id": "glacial_frost_wall",
+      "enumName": "GLACIAL_FROST_WALL",
+      "title": "Frost Wall",
+      "school": "Frost",
+      "category": "Combat",
+      "isUtility": false,
+      "isUltimate": false,
+      "isTransformation": false,
+      "description": "Creates an ice wall that blocks enemy arrows and freezes mobs that touch it.",
+      "runes": [
+        "Kup",
+        "La",
+        "Fer"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_l",
+        "rune_f"
+      ],
+      "formula": "Kup + La + Fer + Packed Ice",
+      "catalysts": [
+        "Packed Ice"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Raise a thick crystalline ice rampart that completely blocks enemy arrows and freezes hostile mobs that touch it using frost chill, warding shield, and earth stone."
+    },
+    {
+      "id": "infernal_wolf_avatar",
+      "enumName": "INFERNAL_WOLF_AVATAR",
+      "title": "Infernal Wolf Avatar",
+      "school": "Fire",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into a crimson Infernal Wolf reserving mana or health, scorching foes and blazing terrain.",
+      "runes": [
+        "Hal",
+        "Bes",
+        "Sel",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_h",
+        "rune_b",
+        "rune_s",
+        "rune_d"
+      ],
+      "formula": "Hal + Bes + Sel + Do + Bone",
+      "catalysts": [
+        "Bone"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Assume the burning crimson form of an Infernal Wolf using flame, ember, gale speed, kinetic strike, and a wolf's bone catalyst."
+    },
+    {
+      "id": "glacial_bear_avatar",
+      "enumName": "GLACIAL_BEAR_AVATAR",
+      "title": "Glacial Bear Avatar",
+      "school": "Frost",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into a cyan Glacial Ursus reserving mana or health, freezing attackers and mauling foes.",
+      "runes": [
+        "Kup",
+        "Fer",
+        "La",
+        "Do"
+      ],
+      "runeIds": [
+        "rune_k",
+        "rune_f",
+        "rune_l",
+        "rune_d"
+      ],
+      "formula": "Kup + Fer + La + Do + Salmon",
+      "catalysts": [
+        "Salmon"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Channel permafrost ferocity to become a Glacial Ursus using frost, stone, warding bastion, heavy impact, and arctic salmon."
+    },
+    {
+      "id": "voltaic_raptor_avatar",
+      "enumName": "VOLTAIC_RAPTOR_AVATAR",
+      "title": "Voltaic Raptor Avatar",
+      "school": "Lightning",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into an electrified Voltaic Raptor reserving mana or health, gaining flight and shock arcs.",
+      "runes": [
+        "Cel",
+        "Vel",
+        "Sel",
+        "Qun"
+      ],
+      "runeIds": [
+        "rune_c",
+        "rune_v",
+        "rune_s",
+        "rune_q"
+      ],
+      "formula": "Cel + Vel + Sel + Qun + Phantom Membrane",
+      "catalysts": [
+        "Phantom Membrane"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Ascend into an electrified Voltaic Raptor using lightning, velocity vector, tempest wind, sonic surge, and a phantom membrane."
+    },
+    {
+      "id": "tectonic_titan_avatar",
+      "enumName": "TECTONIC_TITAN_AVATAR",
+      "title": "Tectonic Titan Avatar",
+      "school": "Earth",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into an earthen Tectonic Colossus reserving mana or health, gaining colossal poise and shockwave stomps.",
+      "runes": [
+        "Fer",
+        "La",
+        "Do",
+        "En"
+      ],
+      "runeIds": [
+        "rune_f",
+        "rune_l",
+        "rune_d",
+        "rune_e"
+      ],
+      "formula": "Fer + La + Do + En + Iron Block",
+      "catalysts": [
+        "Iron Block"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Forge your body into a towering Tectonic Colossus using earth, fortification, kinetic quake, radial shockwave, and an iron block."
+    },
+    {
+      "id": "abyssal_leviathan_avatar",
+      "enumName": "ABYSSAL_LEVIATHAN_AVATAR",
+      "title": "Abyssal Predator Avatar",
+      "school": "Water",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into an oceanic Abyssal Beast reserving mana or health, granting water mastery and tidal strikes.",
+      "runes": [
+        "Nos",
+        "Uru",
+        "Kup",
+        "Sel"
+      ],
+      "runeIds": [
+        "rune_n",
+        "rune_u",
+        "rune_k",
+        "rune_s"
+      ],
+      "formula": "Nos + Uru + Kup + Sel + Prismarine Shard",
+      "catalysts": [
+        "Prismarine Shard"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Invoke the deep ocean to become an Abyssal Predator using water, tidal surge, deep chill, swift current, and prismarine."
+    },
+    {
+      "id": "tempest_gale_avatar",
+      "enumName": "TEMPEST_GALE_AVATAR",
+      "title": "Tempest Gale Avatar",
+      "school": "Wind",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into an emerald-white Tempest Beast reserving mana or health, gaining supersonic speed and wind leaps.",
+      "runes": [
+        "Sel",
+        "Reh",
+        "Qun",
+        "En"
+      ],
+      "runeIds": [
+        "rune_s",
+        "rune_r",
+        "rune_q",
+        "rune_e"
+      ],
+      "formula": "Sel + Reh + Qun + En + Feather",
+      "catalysts": [
+        "Feather"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Dissolve into a supersonic Tempest Beast using wind, swift dart, sonic wave, radial gust, and a wind-touched feather."
+    },
+    {
+      "id": "necrotic_dread_avatar",
+      "enumName": "NECROTIC_DREAD_AVATAR",
+      "title": "Necrotic Dread Avatar",
+      "school": "Death",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into a venomous Necrotic Beast reserving mana or health, draining life and spreading blight.",
+      "runes": [
+        "Gol",
+        "Pex",
+        "Jom",
+        "Wen"
+      ],
+      "runeIds": [
+        "rune_g",
+        "rune_p",
+        "rune_j",
+        "rune_w"
+      ],
+      "formula": "Gol + Pex + Jom + Wen + Spider Eye",
+      "catalysts": [
+        "Spider Eye"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Embrace venomous necrosis as a Necrotic Dread Avatar using blood siphon, toxic spore, hex, soulfire, and a spider eye."
+    },
+    {
+      "id": "astral_phase_avatar",
+      "enumName": "ASTRAL_PHASE_AVATAR",
+      "title": "Astral Phase Avatar",
+      "school": "Void",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into a nebula violet Astral Beast reserving mana or health, phase dodging attacks and warping.",
+      "runes": [
+        "Mon",
+        "Yon",
+        "Ar",
+        "Vel"
+      ],
+      "runeIds": [
+        "rune_m",
+        "rune_y",
+        "rune_a",
+        "rune_v"
+      ],
+      "formula": "Mon + Yon + Ar + Vel + Ender Pearl",
+      "catalysts": [
+        "Ender Pearl"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Step between dimensions as an Astral Phase Avatar using void gravity, stardust, shadow veil, phase vector, and an ender pearl."
+    },
+    {
+      "id": "seraphic_guardian_avatar",
+      "enumName": "SERAPHIC_GUARDIAN_AVATAR",
+      "title": "Seraphic Guardian Avatar",
+      "school": "Holy",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into a radiant Seraphic Beast reserving mana or health, emitting a healing halo and smiting.",
+      "runes": [
+        "Xi",
+        "Tal",
+        "La",
+        "Yon"
+      ],
+      "runeIds": [
+        "rune_x",
+        "rune_t",
+        "rune_l",
+        "rune_y"
+      ],
+      "formula": "Xi + Tal + La + Yon + Glowstone Dust",
+      "catalysts": [
+        "Glowstone Dust"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Manifest a luminous Seraphic Guardian Avatar using sunlight, mending light, sacred ward, starlight, and glowstone dust."
+    },
+    {
+      "id": "chrono_aeon_avatar",
+      "enumName": "CHRONO_AEON_AVATAR",
+      "title": "Chrono Aeon Avatar",
+      "school": "Time",
+      "category": "Category G: Primal Elemental Transformations",
+      "isUtility": true,
+      "isUltimate": false,
+      "isTransformation": true,
+      "description": "Transforms into a temporal Chrono Beast reserving mana or health, slowing nearby enemies in time.",
+      "runes": [
+        "Zet",
+        "Mon",
+        "Qun",
+        "Tal"
+      ],
+      "runeIds": [
+        "rune_z",
+        "rune_m",
+        "rune_q",
+        "rune_t"
+      ],
+      "formula": "Zet + Mon + Qun + Tal + Clock",
+      "catalysts": [
+        "Clock"
+      ],
+      "minForgeTier": 4,
+      "thematicHint": "Transcend linear time as a Chrono Aeon Avatar using temporal empowerment, rift gravity, resonance, restoration, and a clock."
+    }
+  ],
+  "elementalCombos": [
+    {
+      "id": "frostfire",
+      "elementA": "FIRE",
+      "elementB": "FROST",
+      "name": "Frostfire",
+      "bannerText": "* FROSTFIRE!",
+      "description": "Cold combustion that freezes water into ice while setting foes ablaze.",
+      "color": "#40BFFF",
+      "mechanic": "FROSTFIRE"
+    },
+    {
+      "id": "plasma_overload",
+      "elementA": "FIRE",
+      "elementB": "LIGHTNING",
+      "name": "Plasma Overload",
+      "bannerText": "* PLASMA OVERLOAD!",
+      "description": "Superheated ionized lightning that shreds armor and triggers electrical bursts.",
+      "color": "#FF6600",
+      "mechanic": "PLASMA_OVERLOAD"
+    },
+    {
+      "id": "scalding_steam",
+      "elementA": "FIRE",
+      "elementB": "WATER",
+      "name": "Scalding Steam",
+      "bannerText": "* SCALDING STEAM!",
+      "description": "Thermal vaporization creating blinding steam and pressurized knockback.",
+      "color": "#F0F8FF",
+      "mechanic": "SCALDING_STEAM"
+    },
+    {
+      "id": "firestorm",
+      "elementA": "FIRE",
+      "elementB": "WIND",
+      "name": "Firestorm",
+      "bannerText": "* FIRESTORM!",
+      "description": "Convection gale feeding oxygen into an expanding fiery vortex.",
+      "color": "#FF3300",
+      "mechanic": "FIRESTORM"
+    },
+    {
+      "id": "volcanic_magma",
+      "elementA": "FIRE",
+      "elementB": "EARTH",
+      "name": "Volcanic Magma",
+      "bannerText": "* VOLCANIC MAGMA!",
+      "description": "Erupting molten stone that pools on the earth and launches targets.",
+      "color": "#CC2200",
+      "mechanic": "VOLCANIC_MAGMA"
+    },
+    {
+      "id": "wildfire_bloom",
+      "elementA": "FIRE",
+      "elementB": "LIFE",
+      "name": "Wildfire Bloom",
+      "bannerText": "* WILDFIRE BLOOM!",
+      "description": "Combustive floral spores that burst upon ignition and spread flames.",
+      "color": "#FF8800",
+      "mechanic": "WILDFIRE_BLOOM"
+    },
+    {
+      "id": "shadowflame",
+      "elementA": "FIRE",
+      "elementB": "VOID",
+      "name": "Shadowflame",
+      "bannerText": "* SHADOWFLAME!",
+      "description": "Dark abyss fire that bypasses armor and pulls victims inward.",
+      "color": "#4A0E4E",
+      "mechanic": "SHADOWFLAME"
+    },
+    {
+      "id": "consecrated_purge",
+      "elementA": "FIRE",
+      "elementB": "HOLY",
+      "name": "Consecrated Purge",
+      "bannerText": "* CONSECRATED PURGE!",
+      "description": "Blinding solar fire that incinerates undead and cleanses debuffs.",
+      "color": "#FFF44F",
+      "mechanic": "SOLAR_FLARE"
+    },
+    {
+      "id": "bloodflame",
+      "elementA": "FIRE",
+      "elementB": "BLOOD",
+      "name": "Bloodflame",
+      "bannerText": "* BLOODFLAME!",
+      "description": "Arterial crimson blaze feeding on enemy blood to heal the caster.",
+      "color": "#8A0303",
+      "mechanic": "BLOODFLAME"
+    },
+    {
+      "id": "thermal_acceleration",
+      "elementA": "FIRE",
+      "elementB": "TIME",
+      "name": "Thermal Acceleration",
+      "bannerText": "* THERMAL ACCELERATION!",
+      "description": "Chronally accelerated burn that compresses damage into rapid-fire ticks.",
+      "color": "#E5A100",
+      "mechanic": "THERMAL_ACCELERATION"
+    },
+    {
+      "id": "superconductor",
+      "elementA": "FROST",
+      "elementB": "LIGHTNING",
+      "name": "Superconductor",
+      "bannerText": "* SUPERCONDUCTOR!",
+      "description": "Zero-resistance electrical conduction shattering frozen targets with chaining arcs.",
+      "color": "#00E5FF",
+      "mechanic": "SUPERCONDUCTOR"
+    },
+    {
+      "id": "glacial_torrent",
+      "elementA": "FROST",
+      "elementB": "WATER",
+      "name": "Glacial Torrent",
+      "bannerText": "* GLACIAL TORRENT!",
+      "description": "Crushing sub-zero tidal wave that hardens water into solid packed ice.",
+      "color": "#0055A5",
+      "mechanic": "GLACIAL_TORRENT"
+    },
+    {
+      "id": "blizzard",
+      "elementA": "FROST",
+      "elementB": "WIND",
+      "name": "Blizzard",
+      "bannerText": "* BLIZZARD!",
+      "description": "Dense whiteout squall blinding vision, lifting targets, and inflicting frostbite.",
+      "color": "#D4F1F4",
+      "mechanic": "BLIZZARD"
+    },
+    {
+      "id": "glacial_shatter",
+      "elementA": "FROST",
+      "elementB": "EARTH",
+      "name": "Glacial Shatter",
+      "bannerText": "* GLACIAL SHATTER!",
+      "description": "Subterranean ice spires rupturing upward to fracture physical armor.",
+      "color": "#7EC8E3",
+      "mechanic": "GLACIAL_SHATTER"
+    },
+    {
+      "id": "winter_blossom",
+      "elementA": "FROST",
+      "elementB": "LIFE",
+      "name": "Winter Blossom",
+      "bannerText": "* WINTER BLOSSOM!",
+      "description": "Ancient frosted brambles locking foes in brittle cryo-roots.",
+      "color": "#40E0D0",
+      "mechanic": "WINTER_BLOSSOM"
+    },
+    {
+      "id": "absolute_zero",
+      "elementA": "FROST",
+      "elementB": "VOID",
+      "name": "Absolute Zero",
+      "bannerText": "* ABSOLUTE ZERO!",
+      "description": "Total kinetic cessation locking targets in complete immobile cold stasis.",
+      "color": "#1A0033",
+      "mechanic": "ABSOLUTE_ZERO"
+    },
+    {
+      "id": "aurora_borealis",
+      "elementA": "FROST",
+      "elementB": "HOLY",
+      "name": "Aurora Borealis",
+      "bannerText": "* AURORA BOREALIS!",
+      "description": "Prismatic cryo-refraction barrier reflecting hostile attacks.",
+      "color": "#B2FFFF",
+      "mechanic": "AURORA_BOREALIS"
+    },
+    {
+      "id": "crimson_rime",
+      "elementA": "FROST",
+      "elementB": "BLOOD",
+      "name": "Crimson Rime",
+      "bannerText": "* CRIMSON RIME!",
+      "description": "Vascular freezing crystallizing blood into brittle critical vulnerabilities.",
+      "color": "#9E1B32",
+      "mechanic": "CRIMSON_RIME"
+    },
+    {
+      "id": "cryo_stasis",
+      "elementA": "FROST",
+      "elementB": "TIME",
+      "name": "Cryo-Stasis",
+      "bannerText": "* CRYO-STASIS!",
+      "description": "Temporal ice suspension freezing actions and storing impact damage.",
+      "color": "#6CA0DC",
+      "mechanic": "CRYO_STASIS"
+    },
+    {
+      "id": "electro_shock",
+      "elementA": "LIGHTNING",
+      "elementB": "WATER",
+      "name": "Electro-Shock",
+      "bannerText": "* ELECTRO-SHOCK!",
+      "description": "Massive electrical propagation through water stunning and chain-shocking enemies.",
+      "color": "#0099FF",
+      "mechanic": "ELECTRO_SHOCK"
+    },
+    {
+      "id": "thunderhead_tempest",
+      "elementA": "LIGHTNING",
+      "elementB": "WIND",
+      "name": "Thunderhead Tempest",
+      "bannerText": "* THUNDERHEAD TEMPEST!",
+      "description": "Cyclonic updraft launching targets and striking them at the apex with lightning.",
+      "color": "#FFF275",
+      "mechanic": "THUNDERHEAD_TEMPEST"
+    },
+    {
+      "id": "tectonic_fulgurite",
+      "elementA": "LIGHTNING",
+      "elementB": "EARTH",
+      "name": "Tectonic Fulgurite",
+      "bannerText": "* TECTONIC FULGURITE!",
+      "description": "Vitrified electrified ground spikes radiating continuous shock fields.",
+      "color": "#D4AF37",
+      "mechanic": "TECTONIC_FULGURITE"
+    },
+    {
+      "id": "bio_electric_surge",
+      "elementA": "LIGHTNING",
+      "elementB": "LIFE",
+      "name": "Bio-Electric Surge",
+      "bannerText": "* BIO-ELECTRIC SURGE!",
+      "description": "Galvanic vines entangling foes and shocking them to disarm attacks.",
+      "color": "#76FF03",
+      "mechanic": "BIO_ELECTRIC_SURGE"
+    },
+    {
+      "id": "null_arc",
+      "elementA": "LIGHTNING",
+      "elementB": "VOID",
+      "name": "Null Arc",
+      "bannerText": "* NULL ARC!",
+      "description": "Dark matter lightning pulling struck targets inward along its arc corridor.",
+      "color": "#6A0DAD",
+      "mechanic": "NULL_ARC"
+    },
+    {
+      "id": "divine_smite",
+      "elementA": "LIGHTNING",
+      "elementB": "HOLY",
+      "name": "Divine Smite",
+      "bannerText": "* DIVINE SMITE!",
+      "description": "Celestial pillar of judgment thunder dealing double damage to dark foes.",
+      "color": "#FFF8DC",
+      "mechanic": "DIVINE_SMITE"
+    },
+    {
+      "id": "neural_shock",
+      "elementA": "LIGHTNING",
+      "elementB": "BLOOD",
+      "name": "Neural Shock",
+      "bannerText": "* NEURAL SHOCK!",
+      "description": "Drains target nervous vitality to hyper-boost caster attack and cast speed.",
+      "color": "#FF1744",
+      "mechanic": "NEURAL_SHOCK"
+    },
+    {
+      "id": "tachyon_flash",
+      "elementA": "LIGHTNING",
+      "elementB": "TIME",
+      "name": "Tachyon Flash",
+      "bannerText": "* TACHYON FLASH!",
+      "description": "Instantaneous hitscan lightning with zero travel time, resetting cooldowns on crit.",
+      "color": "#FFC400",
+      "mechanic": "TACHYON_FLASH"
+    },
+    {
+      "id": "typhoon",
+      "elementA": "WATER",
+      "elementB": "WIND",
+      "name": "Typhoon",
+      "bannerText": "* TYPHOON!",
+      "description": "Vortical cyclone trapping enemies in its water funnel and tossing them high.",
+      "color": "#20B2AA",
+      "mechanic": "TYPHOON"
+    },
+    {
+      "id": "quagmire",
+      "elementA": "WATER",
+      "elementB": "EARTH",
+      "name": "Quagmire",
+      "bannerText": "* QUAGMIRE!",
+      "description": "Suffocating quicksand mud grounding flyers and inflicting heavy slowness.",
+      "color": "#556B2F",
+      "mechanic": "QUAGMIRE"
+    },
+    {
+      "id": "verdant_bloom",
+      "elementA": "WATER",
+      "elementB": "LIFE",
+      "name": "Verdant Bloom",
+      "bannerText": "* VERDANT BLOOM!",
+      "description": "Aquatic flora pulse healing allies and choking foes in strangling kelp.",
+      "color": "#2E8B57",
+      "mechanic": "VERDANT_BLOOM"
+    },
+    {
+      "id": "abyssal_trench",
+      "elementA": "WATER",
+      "elementB": "VOID",
+      "name": "Abyssal Trench",
+      "bannerText": "* ABYSSAL TRENCH!",
+      "description": "Crushing ocean deep pressure dragging enemies downwards into a sinkhole.",
+      "color": "#0A1128",
+      "mechanic": "ABYSSAL_TRENCH"
+    },
+    {
+      "id": "consecrated_tide",
+      "elementA": "WATER",
+      "elementB": "HOLY",
+      "name": "Consecrated Tide",
+      "bannerText": "* CONSECRATED TIDE!",
+      "description": "Blessed holy spring washing away harmful curses and smiting the unholy.",
+      "color": "#7FFFD4",
+      "mechanic": "CONSECRATED_TIDE"
+    },
+    {
+      "id": "sanguine_pool",
+      "elementA": "WATER",
+      "elementB": "BLOOD",
+      "name": "Sanguine Pool",
+      "bannerText": "* SANGUINE POOL!",
+      "description": "Slippery arterial tide draining vitality and causing targets to bleed.",
+      "color": "#660014",
+      "mechanic": "SANGUINE_POOL"
+    },
+    {
+      "id": "river_of_time",
+      "elementA": "WATER",
+      "elementB": "TIME",
+      "name": "River of Time",
+      "bannerText": "* RIVER OF TIME!",
+      "description": "Flowing temporal currents slowing enemy missiles by 80% and speeding friendly shots.",
+      "color": "#48D1CC",
+      "mechanic": "RIVER_OF_TIME"
+    },
+    {
+      "id": "sandstorm",
+      "elementA": "WIND",
+      "elementB": "EARTH",
+      "name": "Sandstorm",
+      "bannerText": "* SANDSTORM!",
+      "description": "Abrasive particulate vortex blinding targets, shredding armor, and disrupting aim.",
+      "color": "#C2B280",
+      "mechanic": "SANDSTORM"
+    },
+    {
+      "id": "razor_leaf",
+      "elementA": "WIND",
+      "elementB": "LIFE",
+      "name": "Razor Leaf",
+      "bannerText": "* RAZOR LEAF!",
+      "description": "High-speed foliage gale inflicting bleeding lacerations and sleeping pollen.",
+      "color": "#228B22",
+      "mechanic": "RAZOR_LEAF"
+    },
+    {
+      "id": "vacuum_implosion",
+      "elementA": "WIND",
+      "elementB": "VOID",
+      "name": "Vacuum Implosion",
+      "bannerText": "* VACUUM IMPLOSION!",
+      "description": "Rapid atmospheric evacuation sucking targets to center before violent repelling blast.",
+      "color": "#1F2421",
+      "mechanic": "VACUUM_IMPLOSION"
+    },
+    {
+      "id": "seraphic_zephyr",
+      "elementA": "WIND",
+      "elementB": "HOLY",
+      "name": "Seraphic Zephyr",
+      "bannerText": "* SERAPHIC ZEPHYR!",
+      "description": "Angelic uplifting gale granting graceful flight, speed boost, and no fall damage.",
+      "color": "#FDFBF7",
+      "mechanic": "SERAPHIC_ZEPHYR"
+    },
+    {
+      "id": "crimson_mist",
+      "elementA": "WIND",
+      "elementB": "BLOOD",
+      "name": "Crimson Mist",
+      "bannerText": "* CRIMSON MIST!",
+      "description": "Dissolves caster into surging blood vapor dashing through foes with full evasion.",
+      "color": "#D9381E",
+      "mechanic": "CRIMSON_MIST"
+    },
+    {
+      "id": "chrono_draft",
+      "elementA": "WIND",
+      "elementB": "TIME",
+      "name": "Chrono-Draft",
+      "bannerText": "* CHRONO-DRAFT!",
+      "description": "Spacetime slipstream accelerating party move speed by +60% and reducing cooldowns.",
+      "color": "#B0C4DE",
+      "mechanic": "CHRONO_DRAFT"
+    },
+    {
+      "id": "living_roots",
+      "elementA": "EARTH",
+      "elementB": "LIFE",
+      "name": "Living Roots",
+      "bannerText": "* LIVING ROOTS!",
+      "description": "Petrified root spires bursting from ground to entangle colliding enemies.",
+      "color": "#3B5323",
+      "mechanic": "LIVING_ROOTS"
+    },
+    {
+      "id": "gravitational_core",
+      "elementA": "EARTH",
+      "elementB": "VOID",
+      "name": "Gravitational Core",
+      "bannerText": "* GRAVITATIONAL CORE!",
+      "description": "Super-dense mineral singularity pinning enemies flat to the ground.",
+      "color": "#1B1B1B",
+      "mechanic": "GRAVITATIONAL_CORE"
+    },
+    {
+      "id": "sanctified_bastion",
+      "elementA": "EARTH",
+      "elementB": "HOLY",
+      "name": "Sanctified Bastion",
+      "bannerText": "* SANCTIFIED BASTION!",
+      "description": "Impenetrable golden quartz rampart absorbing damage and reflecting projectiles.",
+      "color": "#F5DEB3",
+      "mechanic": "SANCTIFIED_BASTION"
+    },
+    {
+      "id": "ossuary_rupture",
+      "elementA": "EARTH",
+      "elementB": "BLOOD",
+      "name": "Ossuary Rupture",
+      "bannerText": "* OSSUARY RUPTURE!",
+      "description": "Slain enemies erupt into jagged bone spikes impaling nearby survivors.",
+      "color": "#8B0000",
+      "mechanic": "OSSUARY_RUPTURE"
+    },
+    {
+      "id": "petrification",
+      "elementA": "EARTH",
+      "elementB": "TIME",
+      "name": "Petrification",
+      "bannerText": "* PETRIFICATION!",
+      "description": "Accelerates target aging to turn them into solid immobile stone for 3 seconds.",
+      "color": "#708090",
+      "mechanic": "PETRIFICATION"
+    },
+    {
+      "id": "abyssal_blight",
+      "elementA": "LIFE",
+      "elementB": "VOID",
+      "name": "Abyssal Blight",
+      "bannerText": "* ABYSSAL BLIGHT!",
+      "description": "Virulent necrotic spores reducing max HP and jumping between foes on death.",
+      "color": "#4B0082",
+      "mechanic": "ABYSSAL_BLIGHT"
+    },
+    {
+      "id": "yggdrasil_blessing",
+      "elementA": "LIFE",
+      "elementB": "HOLY",
+      "name": "Yggdrasil Blessing",
+      "bannerText": "* YGGDRASIL BLESSING!",
+      "description": "Sacred world tree aura radiating party health regeneration and cleansing debuffs.",
+      "color": "#32CD32",
+      "mechanic": "YGGDRASIL_BLESSING"
+    },
+    {
+      "id": "carnivorous_brambles",
+      "elementA": "LIFE",
+      "elementB": "BLOOD",
+      "name": "Carnivorous Brambles",
+      "bannerText": "* CARNIVOROUS BRAMBLES!",
+      "description": "Parasitic blood thorns choking targets and channeling bleed damage into caster health.",
+      "color": "#800000",
+      "mechanic": "CARNIVOROUS_BRAMBLES"
+    },
+    {
+      "id": "decay_acceleration",
+      "elementA": "LIFE",
+      "elementB": "TIME",
+      "name": "Decay Acceleration",
+      "bannerText": "* DECAY ACCELERATION!",
+      "description": "Accelerates plant lifecycle causing all active poison and bleed DoTs to detonate at once.",
+      "color": "#FFC107",
+      "mechanic": "DECAY_ACCELERATION"
+    },
+    {
+      "id": "twilight_eclipse",
+      "elementA": "VOID",
+      "elementB": "HOLY",
+      "name": "Twilight Eclipse",
+      "bannerText": "* TWILIGHT ECLIPSE!",
+      "description": "Primordial convergence pulling targets into a void core before radiant solar burst.",
+      "color": "#480048",
+      "mechanic": "TWILIGHT_ECLIPSE"
+    },
+    {
+      "id": "event_collapse",
+      "elementA": "VOID",
+      "elementB": "BLOOD",
+      "name": "Event Collapse",
+      "bannerText": "* EVENT COLLAPSE!",
+      "description": "Abyssal lifedrain executing weak enemies and fueling black hole expansion.",
+      "color": "#2B0000",
+      "mechanic": "EVENT_COLLAPSE"
+    },
+    {
+      "id": "spacetime_rift",
+      "elementA": "VOID",
+      "elementB": "TIME",
+      "name": "Spacetime Rift",
+      "bannerText": "* SPACETIME RIFT!",
+      "description": "Dimensional tear halting projectile and entity flow, storing impact damage for collapse.",
+      "color": "#301934",
+      "mechanic": "SPACETIME_RIFT"
+    },
+    {
+      "id": "sanguine_martyrdom",
+      "elementA": "HOLY",
+      "elementB": "BLOOD",
+      "name": "Sanguine Martyrdom",
+      "bannerText": "* SANGUINE MARTYRDOM!",
+      "description": "Sacrifices current vitality to channel immense radiant judgment waves and brief invulnerability.",
+      "color": "#FF2400",
+      "mechanic": "SANGUINE_MARTYRDOM"
+    },
+    {
+      "id": "divine_miracle",
+      "elementA": "HOLY",
+      "elementB": "TIME",
+      "name": "Divine Miracle",
+      "bannerText": "* DIVINE MIRACLE!",
+      "description": "Heavenly grace ward: rewinds fatal player damage and restores health.",
+      "color": "#FAF0E6",
+      "mechanic": "DIVINE_MIRACLE"
+    },
+    {
+      "id": "hemorrhage_delay",
+      "elementA": "BLOOD",
+      "elementB": "TIME",
+      "name": "Hemorrhage Delay",
+      "bannerText": "* HEMORRHAGE DELAY!",
+      "description": "Stores all damage dealt over 4 seconds before catastrophic +40% critical detonation.",
+      "color": "#722F37",
+      "mechanic": "HEMORRHAGE_DELAY"
+    }
+  ],
+  "supportGems": [
+    {
+      "id": "support_gem_echo",
+      "enumName": "ECHO_STRIKE",
+      "displayName": "Echo Strike Support",
+      "shortTag": "Echo",
+      "description": "Triggers a secondary echo strike 0.35s later dealing 70% damage.",
+      "color": "#BD00FF",
+      "damageMultiplier": 1.0,
+      "costMultiplier": 1.15,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.7,
+      "echoRepeatCount": 2,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "ECHO",
+      "gemRequirementName": "Echo Shard or Amethyst",
+      "acceptedGems": [
+        "Echo Shard",
+        "Amethyst Shard"
+      ],
+      "requiredRunes": [
+        "Do",
+        "Qun"
+      ],
+      "runeFormula": "Do + Qun",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_echo.png"
+    },
+    {
+      "id": "support_gem_area",
+      "enumName": "GREATER_AREA",
+      "displayName": "Greater Impact Support",
+      "shortTag": "Area",
+      "description": "Expands spell blast radius, arc width, and reach by +40%.",
+      "color": "#FF5500",
+      "damageMultiplier": 1.05,
+      "costMultiplier": 1.2,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.4,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "AREA",
+      "gemRequirementName": "Nether Quartz or Diamond",
+      "acceptedGems": [
+        "Quartz",
+        "Diamond"
+      ],
+      "requiredRunes": [
+        "En",
+        "Sel"
+      ],
+      "runeFormula": "En + Sel",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_area.png"
+    },
+    {
+      "id": "support_gem_chain",
+      "enumName": "CHAIN_DISCHARGE",
+      "displayName": "Chain Discharge Support",
+      "shortTag": "Chain",
+      "description": "Causes spell hits and projectiles to chain to 2 additional nearby targets.",
+      "color": "#FFDD00",
+      "damageMultiplier": 0.9,
+      "costMultiplier": 1.25,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 2,
+      "categoryTag": "CHAIN",
+      "gemRequirementName": "Amethyst Shard or Quartz",
+      "acceptedGems": [
+        "Amethyst Shard",
+        "Quartz"
+      ],
+      "requiredRunes": [
+        "Cel",
+        "Qun"
+      ],
+      "runeFormula": "Cel + Qun",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_chain.png"
+    },
+    {
+      "id": "support_gem_leech",
+      "enumName": "VAMPIRIC_LEECH",
+      "displayName": "Vampiric Leech Support",
+      "shortTag": "Sustain",
+      "description": "Converts 15% of all spell damage dealt into instant player health restoration.",
+      "color": "#DC2626",
+      "damageMultiplier": 1.0,
+      "costMultiplier": 1.1,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.15,
+      "chainCount": 0,
+      "categoryTag": "LEECH",
+      "gemRequirementName": "Redstone Dust or Emerald",
+      "acceptedGems": [
+        "Redstone",
+        "Emerald"
+      ],
+      "requiredRunes": [
+        "Gol",
+        "Ohm"
+      ],
+      "runeFormula": "Gol + Ohm",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_leech.png"
+    },
+    {
+      "id": "support_gem_swiftflow",
+      "enumName": "SWIFTFLOW_SURGE",
+      "displayName": "Swiftflow Surge Support",
+      "shortTag": "Haste",
+      "description": "Reduces spell cooldown by 30% and accelerates windup / cast delay by 50%.",
+      "color": "#00D0FF",
+      "damageMultiplier": 0.95,
+      "costMultiplier": 1.05,
+      "cooldownMultiplier": 0.7,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "SWIFT",
+      "gemRequirementName": "Lapis Lazuli or Prismarine Shard",
+      "acceptedGems": [
+        "Lapis Lazuli",
+        "Prismarine Shard"
+      ],
+      "requiredRunes": [
+        "Sel",
+        "Qun"
+      ],
+      "runeFormula": "Sel + Qun",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_swiftflow.png"
+    },
+    {
+      "id": "support_gem_conduit",
+      "enumName": "CONDUIT_EFFICIENCY",
+      "displayName": "Conduit Efficiency Support",
+      "shortTag": "Economy",
+      "description": "Reduces spell resource costs (Mana / Energy / Rage) by 35%.",
+      "color": "#38BDF8",
+      "damageMultiplier": 1.0,
+      "costMultiplier": 0.65,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "EFFICIENCY",
+      "gemRequirementName": "Diamond or Lapis Lazuli",
+      "acceptedGems": [
+        "Diamond",
+        "Lapis Lazuli"
+      ],
+      "requiredRunes": [
+        "Ohm",
+        "La"
+      ],
+      "runeFormula": "Ohm + La",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_conduit.png"
+    },
+    {
+      "id": "support_gem_critical",
+      "enumName": "CRITICAL_LETHALITY",
+      "displayName": "Critical Lethality Support",
+      "shortTag": "Critical",
+      "description": "Grants +25% Critical Strike Chance and +50% Critical Strike Damage to the spell.",
+      "color": "#F59E0B",
+      "damageMultiplier": 1.1,
+      "costMultiplier": 1.15,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "CRITICAL",
+      "gemRequirementName": "Diamond",
+      "acceptedGems": [
+        "Diamond"
+      ],
+      "requiredRunes": [
+        "Zet",
+        "Do"
+      ],
+      "runeFormula": "Zet + Do",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_critical.png"
+    },
+    {
+      "id": "support_gem_pyre",
+      "enumName": "PYRE_INFUSION",
+      "displayName": "Pyre Infusion Support",
+      "shortTag": "Fire",
+      "description": "Infuses spell with +30% Fire damage and inflicts Burning for 4s.",
+      "color": "#EF4444",
+      "damageMultiplier": 1.3,
+      "costMultiplier": 1.2,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.1,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "FIRE",
+      "gemRequirementName": "Redstone Dust or Nether Quartz",
+      "acceptedGems": [
+        "Redstone",
+        "Quartz"
+      ],
+      "requiredRunes": [
+        "Hal",
+        "Bes"
+      ],
+      "runeFormula": "Hal + Bes",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_pyre.png"
+    },
+    {
+      "id": "support_gem_frost",
+      "enumName": "FROST_INFUSION",
+      "displayName": "Frost Infusion Support",
+      "shortTag": "Frost",
+      "description": "Infuses spell with +30% Frost damage and inflicts 40% Chilled Slowness.",
+      "color": "#06B6D4",
+      "damageMultiplier": 1.3,
+      "costMultiplier": 1.2,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "FROST",
+      "gemRequirementName": "Prismarine Shard or Lapis Lazuli",
+      "acceptedGems": [
+        "Prismarine Shard",
+        "Lapis Lazuli"
+      ],
+      "requiredRunes": [
+        "Kup",
+        "Nos"
+      ],
+      "runeFormula": "Kup + Nos",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_frost.png"
+    },
+    {
+      "id": "support_gem_holy",
+      "enumName": "HOLY_INFUSION",
+      "displayName": "Holy Infusion Support",
+      "shortTag": "Holy",
+      "description": "Infuses spell with +30% Holy radiant damage and restores 10% damage dealt as player healing.",
+      "color": "#FBBF24",
+      "damageMultiplier": 1.3,
+      "costMultiplier": 1.2,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.1,
+      "chainCount": 0,
+      "categoryTag": "HOLY",
+      "gemRequirementName": "Emerald or Diamond",
+      "acceptedGems": [
+        "Emerald",
+        "Diamond"
+      ],
+      "requiredRunes": [
+        "Xi",
+        "Tal"
+      ],
+      "runeFormula": "Xi + Tal",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_holy.png"
+    },
+    {
+      "id": "support_gem_lightning",
+      "enumName": "LIGHTNING_INFUSION",
+      "displayName": "Lightning Infusion Support",
+      "shortTag": "Shock",
+      "description": "Infuses spell with +30% Lightning damage and shocks targets for 25% amplified damage taken.",
+      "color": "#60A5FA",
+      "damageMultiplier": 1.3,
+      "costMultiplier": 1.2,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "LIGHTNING",
+      "gemRequirementName": "Nether Quartz or Amethyst Shard",
+      "acceptedGems": [
+        "Quartz",
+        "Amethyst Shard"
+      ],
+      "requiredRunes": [
+        "Cel",
+        "Vel"
+      ],
+      "runeFormula": "Cel + Vel",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_lightning.png"
+    },
+    {
+      "id": "support_gem_void",
+      "enumName": "VOID_INFUSION",
+      "displayName": "Void Infusion Support",
+      "shortTag": "Decay",
+      "description": "Infuses spell with +30% Void decay damage and inflicts Wither II for 4s.",
+      "color": "#7C3AED",
+      "damageMultiplier": 1.3,
+      "costMultiplier": 1.2,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "VOID",
+      "gemRequirementName": "Echo Shard or Amethyst Shard",
+      "acceptedGems": [
+        "Echo Shard",
+        "Amethyst Shard"
+      ],
+      "requiredRunes": [
+        "Mon",
+        "Jom"
+      ],
+      "runeFormula": "Mon + Jom",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_void.png"
+    },
+    {
+      "id": "support_gem_multishot",
+      "enumName": "MULTISHOT_SUPPORT",
+      "displayName": "Multishot Support",
+      "shortTag": "Volley",
+      "description": "Fires additional projectile or shockwave bursts covering a wider cone.",
+      "color": "#10B981",
+      "damageMultiplier": 0.85,
+      "costMultiplier": 1.3,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.25,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "MULTISHOT",
+      "gemRequirementName": "Emerald or Nether Quartz",
+      "acceptedGems": [
+        "Emerald",
+        "Quartz"
+      ],
+      "requiredRunes": [
+        "Reh",
+        "Pex"
+      ],
+      "runeFormula": "Reh + Pex",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_multishot.png"
+    },
+    {
+      "id": "support_gem_fortify",
+      "enumName": "FORTIFY_SUPPORT",
+      "displayName": "Fortification Support",
+      "shortTag": "Defense",
+      "description": "Hitting enemies grants Fortify for 5s, reducing incoming damage by 20%.",
+      "color": "#64748B",
+      "damageMultiplier": 1.0,
+      "costMultiplier": 1.1,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "DEFENSE",
+      "gemRequirementName": "Diamond or Emerald",
+      "acceptedGems": [
+        "Diamond",
+        "Emerald"
+      ],
+      "requiredRunes": [
+        "La",
+        "Fer"
+      ],
+      "runeFormula": "La + Fer",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_fortify.png"
+    },
+    {
+      "id": "support_gem_vortex",
+      "enumName": "VORTEX_SUPPORT",
+      "displayName": "Gravitational Vortex Support",
+      "shortTag": "Control",
+      "description": "Implodes the impact point, pulling nearby enemies inward.",
+      "color": "#8B5CF6",
+      "damageMultiplier": 1.05,
+      "costMultiplier": 1.25,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.3,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "VORTEX",
+      "gemRequirementName": "Echo Shard or Lapis Lazuli",
+      "acceptedGems": [
+        "Echo Shard",
+        "Lapis Lazuli"
+      ],
+      "requiredRunes": [
+        "Mon",
+        "Sel"
+      ],
+      "runeFormula": "Mon + Sel",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_vortex.png"
+    },
+    {
+      "id": "support_gem_executioner",
+      "enumName": "EXECUTIONER_SUPPORT",
+      "displayName": "Executioner's Mark Support",
+      "shortTag": "Finisher",
+      "description": "Deals +60% amplified execute damage to foes below 35% health.",
+      "color": "#991B1B",
+      "damageMultiplier": 1.15,
+      "costMultiplier": 1.2,
+      "cooldownMultiplier": 1.0,
+      "aoeMultiplier": 1.0,
+      "echoDamageRatio": 0.0,
+      "echoRepeatCount": 0,
+      "leechRatio": 0.0,
+      "chainCount": 0,
+      "categoryTag": "EXECUTION",
+      "gemRequirementName": "Redstone Dust or Diamond",
+      "acceptedGems": [
+        "Redstone",
+        "Diamond"
+      ],
+      "requiredRunes": [
+        "Gol",
+        "Zet"
+      ],
+      "runeFormula": "Gol + Zet",
+      "minTier": 1,
+      "icon": "icons/support_gems/support_gem_executioner.png"
+    }
+  ],
+  "mobDropSpells": [
+    {
+      "id": "glacier_striders_bridge",
+      "displayName": "Glacier Strider's Bridge",
+      "category": "UTILITY",
+      "school": "FROST",
+      "sourceMob": "Glacial Crab",
+      "dropItemId": "adventurepack_rpg:glacial_crab_carapace",
+      "dropItemName": "Glacial Crab Carapace",
+      "dropCount": 2,
+      "manaCost": 20,
+      "cooldownTicks": 160,
+      "cooldownSeconds": 8.0,
+      "description": "Conjures an 8-block frosted-ice bridge across water or chasms that safely fades after 7s.",
+      "flavor": "Walk where the tundra meets the abyss.",
+      "icon": "icons/mob_arts/glacial_crab_carapace.png"
+    },
+    {
+      "id": "solar_sentinels_beacon",
+      "displayName": "Solar Sentinel's Beacon",
+      "category": "UTILITY",
+      "school": "HOLY",
+      "sourceMob": "Ancient Sun Golem",
+      "dropItemId": "adventurepack_rpg:solar_core_relic",
+      "dropItemName": "Solar Core Relic",
+      "dropCount": 1,
+      "manaCost": 25,
+      "cooldownTicks": 240,
+      "cooldownSeconds": 12.0,
+      "description": "Summons a 12s floating sun-beacon that lights dark areas, heals allies, and sears undead.",
+      "flavor": "A fragment of the sun, tethered to your command.",
+      "icon": "icons/mob_arts/solar_core_relic.png"
+    },
+    {
+      "id": "mycelial_canopy_pad",
+      "displayName": "Mycelial Canopy Pad",
+      "category": "UTILITY",
+      "school": "EARTH",
+      "sourceMob": "Spore Crawler",
+      "dropItemId": "adventurepack_rpg:spore_crawler_cap",
+      "dropItemName": "Spore Crawler Cap",
+      "dropCount": 2,
+      "manaCost": 18,
+      "cooldownTicks": 140,
+      "cooldownSeconds": 7.0,
+      "description": "Spawns a 10s glowing bouncy spore pad that launches you & allies skyward with Slow Falling.",
+      "flavor": "Spring off the deep cavern's living trampoline.",
+      "icon": "icons/mob_arts/spore_crawler_cap.png"
+    },
+    {
+      "id": "chrono_weavers_anchor",
+      "displayName": "Chrono Weaver's Anchor",
+      "category": "UTILITY",
+      "school": "TIME",
+      "sourceMob": "Chrono Weaver",
+      "dropItemId": "adventurepack_rpg:chrono_weaver_hourglass",
+      "dropItemName": "Chrono Weaver Hourglass",
+      "dropCount": 1,
+      "manaCost": 28,
+      "cooldownTicks": 260,
+      "cooldownSeconds": 13.0,
+      "description": "1st cast plants a 10s clockwork anchor saving pos & HP; 2nd cast rewinds you safely back.",
+      "flavor": "Borrow ten seconds from fate, and spend them twice.",
+      "icon": "icons/mob_arts/chrono_weaver_hourglass.png"
+    },
+    {
+      "id": "earthshakers_ore_resonance",
+      "displayName": "Earthshaker's Ore Resonance",
+      "category": "UTILITY",
+      "school": "EARTH",
+      "sourceMob": "Cavern Gorger",
+      "dropItemId": "adventurepack_rpg:gorger_granite_tusk",
+      "dropItemName": "Gorger Granite Tusk",
+      "dropCount": 2,
+      "manaCost": 22,
+      "cooldownTicks": 220,
+      "cooldownSeconds": 11.0,
+      "description": "Seismic ground pulse highlighting nearby ores within 18m + grants Haste II & Night Vision.",
+      "flavor": "Every vein beneath the stone sings when struck.",
+      "icon": "icons/mob_arts/gorger_granite_tusk.png"
+    },
+    {
+      "id": "phantom_wraiths_magnet",
+      "displayName": "Phantom Wraith's Magnet",
+      "category": "UTILITY",
+      "school": "VOID",
+      "sourceMob": "Void Phantom",
+      "dropItemId": "adventurepack_rpg:void_phantom_membrane",
+      "dropItemName": "Void Phantom Membrane",
+      "dropCount": 2,
+      "manaCost": 16,
+      "cooldownTicks": 140,
+      "cooldownSeconds": 7.0,
+      "description": "Spectral void vortex pulling all dropped items & XP within 20m directly to you + reveals mobs.",
+      "flavor": "The void yields back everything it touches.",
+      "icon": "icons/mob_arts/void_phantom_membrane.png"
+    },
+    {
+      "id": "broodmothers_silk_grapple",
+      "displayName": "Broodmother's Silk Grapple",
+      "category": "MOBILITY",
+      "school": "DEATH",
+      "sourceMob": "Tangleweb Spitter",
+      "dropItemId": "adventurepack_rpg:tangleweb_silk",
+      "dropItemName": "Tangleweb Silk",
+      "dropCount": 3,
+      "manaCost": 18,
+      "cooldownTicks": 120,
+      "cooldownSeconds": 6.0,
+      "description": "22m razor silk tether: zips you cleanly to terrain, or yanks & snares an enemy in silk.",
+      "flavor": "One thread to scale a cliff, or reel in prey.",
+      "icon": "icons/mob_arts/tangleweb_silk.png"
+    },
+    {
+      "id": "void_stalkers_shadowstep",
+      "displayName": "Void Stalker's Shadowstep",
+      "category": "MOBILITY",
+      "school": "VOID",
+      "sourceMob": "Dire Shadowstalker",
+      "dropItemId": "adventurepack_rpg:shadowstalker_pelt",
+      "dropItemName": "Shadowstalker Pelt",
+      "dropCount": 2,
+      "manaCost": 22,
+      "cooldownTicks": 150,
+      "cooldownSeconds": 7.5,
+      "description": "Teleports behind your aimed foe within 16m, granting 2.5s Invisibility, Speed & backstab fury.",
+      "flavor": "Step through the shadow they cast.",
+      "icon": "icons/mob_arts/shadowstalker_pelt.png"
+    },
+    {
+      "id": "phoenix_ash_glide",
+      "displayName": "Phoenix Ash-Glide",
+      "category": "MOBILITY",
+      "school": "FIRE",
+      "sourceMob": "Ash Demon",
+      "dropItemId": "adventurepack_rpg:ash_demon_horn",
+      "dropItemName": "Ash Demon Horn",
+      "dropCount": 2,
+      "manaCost": 20,
+      "cooldownTicks": 160,
+      "cooldownSeconds": 8.0,
+      "description": "Launches you upward on an ember thermal with 6s Slow Falling glide & fiery wing trails.",
+      "flavor": "Rise from cinder and drift on scorching thermals.",
+      "icon": "icons/mob_arts/ash_demon_horn.png"
+    },
+    {
+      "id": "sand_wyrms_burrow_surge",
+      "displayName": "Sand Wyrm's Burrow Surge",
+      "category": "MOBILITY",
+      "school": "EARTH",
+      "sourceMob": "Dune Sandcrawler",
+      "dropItemId": "adventurepack_rpg:sandcrawler_stinger",
+      "dropItemName": "Sandcrawler Stinger",
+      "dropCount": 2,
+      "manaCost": 24,
+      "cooldownTicks": 160,
+      "cooldownSeconds": 8.0,
+      "description": "10m forward earth-surge dash with Resistance IV that erupts basalt spikes & knocks foes up.",
+      "flavor": "Surge like desert stone splitting the dunes.",
+      "icon": "icons/mob_arts/sandcrawler_stinger.png"
+    },
+    {
+      "id": "crimson_bats_sanguine_dash",
+      "displayName": "Crimson Bat's Sanguine Dash",
+      "category": "MOBILITY",
+      "school": "DEATH",
+      "sourceMob": "Gloom Bat",
+      "dropItemId": "adventurepack_rpg:gloom_bat_wing",
+      "dropItemName": "Gloom Bat Wing",
+      "dropCount": 2,
+      "manaCost": 22,
+      "cooldownTicks": 140,
+      "cooldownSeconds": 7.0,
+      "description": "Swift crimson shadow dash piercing through foes, draining vitality & healing you per target hit.",
+      "flavor": "Cut through the dark and drink the red mist.",
+      "icon": "icons/mob_arts/gloom_bat_wing.png"
+    },
+    {
+      "id": "ancient_golems_tectonic_rampart",
+      "displayName": "Ancient Golem's Tectonic Rampart",
+      "category": "DEFENSE",
+      "school": "EARTH",
+      "sourceMob": "Runic Golem Guardian",
+      "dropItemId": "adventurepack_rpg:runic_guardian_heart",
+      "dropItemName": "Runic Guardian Heart",
+      "dropCount": 1,
+      "manaCost": 26,
+      "cooldownTicks": 200,
+      "cooldownSeconds": 10.0,
+      "description": "6s crescent basalt energy shield arc that destroys hostile projectiles & slams attackers back.",
+      "flavor": "An immovable bastion of runic stone.",
+      "icon": "icons/mob_arts/runic_guardian_heart.png"
+    },
+    {
+      "id": "gorgons_petrifying_gaze",
+      "displayName": "Gorgon's Petrifying Gaze",
+      "category": "CONTROL",
+      "school": "EARTH",
+      "sourceMob": "Venom Basilisk",
+      "dropItemId": "adventurepack_rpg:basilisk_venom_sac",
+      "dropItemName": "Basilisk Venom Sac",
+      "dropCount": 2,
+      "manaCost": 24,
+      "cooldownTicks": 180,
+      "cooldownSeconds": 9.0,
+      "description": "Emerald-stone gaze cone petrifying enemies solid for 3.5s & priming them for Shatter combos.",
+      "flavor": "Meet its eyes and turn to brittle marble.",
+      "icon": "icons/mob_arts/basilisk_venom_sac.png"
+    },
+    {
+      "id": "abyssal_leviathans_whirlpool",
+      "displayName": "Abyssal Leviathan's Whirlpool",
+      "category": "CONTROL",
+      "school": "WATER",
+      "sourceMob": "Abyssal Leviathan Spawn",
+      "dropItemId": "adventurepack_rpg:abyssal_leviathan_fin",
+      "dropItemName": "Abyssal Leviathan Fin",
+      "dropCount": 2,
+      "manaCost": 26,
+      "cooldownTicks": 200,
+      "cooldownSeconds": 10.0,
+      "description": "4s swirling oceanic vortex pulling enemies inward & priming WATER for Electro-Shock/Vaporize.",
+      "flavor": "The trench remembers every current.",
+      "icon": "icons/mob_arts/abyssal_leviathan_fin.png"
+    },
+    {
+      "id": "bone_vanguards_osseous_cage",
+      "displayName": "Bone Vanguard's Osseous Cage",
+      "category": "CONTROL",
+      "school": "DEATH",
+      "sourceMob": "Bone Vanguard",
+      "dropItemId": "adventurepack_rpg:executioner_bones",
+      "dropItemName": "Executioner Bones",
+      "dropCount": 3,
+      "manaCost": 24,
+      "cooldownTicks": 180,
+      "cooldownSeconds": 9.0,
+      "description": "Erupts a 4s skeletal bone-spike cage around your target, immobilizing them & sundering armor.",
+      "flavor": "Ribs of iron bone rise to seal their fate.",
+      "icon": "icons/mob_arts/executioner_bones.png"
+    },
+    {
+      "id": "mantis_razor_parry",
+      "displayName": "Mantis Razor-Parry",
+      "category": "DEFENSE",
+      "school": "WIND",
+      "sourceMob": "Ender Mantis",
+      "dropItemId": "adventurepack_rpg:ender_mantis_scythe",
+      "dropItemName": "Ender Mantis Scythe",
+      "dropCount": 1,
+      "manaCost": 20,
+      "cooldownTicks": 150,
+      "cooldownSeconds": 7.5,
+      "description": "2.5s reflective guard stance: negates the next melee hit & unleashes a razor counter-cleave.",
+      "flavor": "Stillness before the twin scythes flash.",
+      "icon": "icons/mob_arts/ender_mantis_scythe.png"
+    },
+    {
+      "id": "abyssal_eyes_gravity_pocket",
+      "displayName": "Abyssal Eye's Gravity Pocket",
+      "category": "DAMAGE",
+      "school": "VOID",
+      "sourceMob": "Abyssal Eye",
+      "dropItemId": "adventurepack_rpg:abyssal_iris_trophy",
+      "dropItemName": "Abyssal Iris Trophy",
+      "dropCount": 1,
+      "manaCost": 30,
+      "cooldownTicks": 200,
+      "cooldownSeconds": 10.0,
+      "description": "Launches a slow singularity orb that drags nearby mobs inward before imploding with VOID.",
+      "flavor": "A pupil of collapsed starlight.",
+      "icon": "icons/mob_arts/abyssal_iris_trophy.png"
+    },
+    {
+      "id": "infernal_drakes_molten_dive",
+      "displayName": "Infernal Drake's Molten Dive",
+      "category": "DAMAGE",
+      "school": "FIRE",
+      "sourceMob": "Pyre Drake",
+      "dropItemId": "adventurepack_rpg:pyre_drake_scale",
+      "dropItemName": "Pyre Drake Scale",
+      "dropCount": 2,
+      "manaCost": 28,
+      "cooldownTicks": 180,
+      "cooldownSeconds": 9.0,
+      "description": "Vaulted flaming leap crashing down in an explosive molten fissure that ignites & primes FIRE.",
+      "flavor": "Descend like a comet from the caldera.",
+      "icon": "icons/mob_arts/pyre_drake_scale.png"
+    },
+    {
+      "id": "thunderbirds_storm_talon_chain",
+      "displayName": "Thunderbird's Storm-Talon Chain",
+      "category": "DAMAGE",
+      "school": "LIGHTNING",
+      "sourceMob": "Storm Roc",
+      "dropItemId": "adventurepack_rpg:roc_storm_feather",
+      "dropItemName": "Roc Storm Feather",
+      "dropCount": 2,
+      "manaCost": 26,
+      "cooldownTicks": 150,
+      "cooldownSeconds": 7.5,
+      "description": "Forked lightning bolt arcing across up to 5 enemies with LIGHTNING priming + caster Speed.",
+      "flavor": "Sky-born talons crackling from foe to foe.",
+      "icon": "icons/mob_arts/roc_storm_feather.png"
+    },
+    {
+      "id": "cursed_lichs_corpse_detonation",
+      "displayName": "Cursed Lich's Corpse Detonation",
+      "category": "DAMAGE",
+      "school": "DEATH",
+      "sourceMob": "Crypt Devourer",
+      "dropItemId": "adventurepack_rpg:devourer_skull_trophy",
+      "dropItemName": "Devourer Skull Trophy",
+      "dropCount": 1,
+      "manaCost": 28,
+      "cooldownTicks": 180,
+      "cooldownSeconds": 9.0,
+      "description": "Detonates recent slain corpses or low-HP foes in chaining necrotic soul-fire blasts.",
+      "flavor": "Even in death, their bones still serve.",
+      "icon": "icons/mob_arts/devourer_skull_trophy.png"
+    },
+    {
+      "id": "hydras_acidic_volley",
+      "displayName": "Hydra's Acidic Volley",
+      "category": "DAMAGE",
+      "school": "DEATH",
+      "sourceMob": "Toxic Strangler",
+      "dropItemId": "adventurepack_rpg:strangler_vine_tendril",
+      "dropItemName": "Strangler Vine Tendril",
+      "dropCount": 2,
+      "manaCost": 25,
+      "cooldownTicks": 140,
+      "cooldownSeconds": 7.0,
+      "description": "Fires 3 converging corrosive venom orbs that shred armor & leave bubbling caustic sludge.",
+      "flavor": "Three heads spitting liquid ruin.",
+      "icon": "icons/mob_arts/strangler_vine_tendril.png"
+    },
+    {
+      "id": "frost_monarchs_shatter_lance",
+      "displayName": "Frost Monarch's Shatter Lance",
+      "category": "DAMAGE",
+      "school": "FROST",
+      "sourceMob": "Frost Revenant Behemoth",
+      "dropItemId": "adventurepack_rpg:frost_revenant_crown",
+      "dropItemName": "Frost Revenant Crown",
+      "dropCount": 1,
+      "manaCost": 26,
+      "cooldownTicks": 150,
+      "cooldownSeconds": 7.5,
+      "description": "Piercing crystalline ice lance dealing +75% shatter damage to Slowed, Frosted, or Petrified foes.",
+      "flavor": "One clean thrust to splinter frozen monarchs.",
+      "icon": "icons/mob_arts/frost_revenant_crown.png"
+    },
+    {
+      "id": "celestial_seraphs_judgement_ray",
+      "displayName": "Celestial Seraph's Judgement Ray",
+      "category": "DAMAGE",
+      "school": "HOLY",
+      "sourceMob": "Astral Seraph",
+      "dropItemId": "adventurepack_rpg:astral_seraph_halo",
+      "dropItemName": "Astral Seraph Halo",
+      "dropCount": 1,
+      "manaCost": 32,
+      "cooldownTicks": 200,
+      "cooldownSeconds": 10.0,
+      "description": "Calls down a golden sun-beam smiting foes with HOLY priming while healing allies inside.",
+      "flavor": "Mercy for the faithful, incineration for the dark.",
+      "icon": "icons/mob_arts/astral_seraph_halo.png"
+    },
+    {
+      "id": "obsidian_colossuss_rolling_fissure",
+      "displayName": "Obsidian Colossus's Rolling Fissure",
+      "category": "DAMAGE",
+      "school": "EARTH",
+      "sourceMob": "Obsidian Colossus",
+      "dropItemId": "adventurepack_rpg:obsidian_colossus_core",
+      "dropItemName": "Obsidian Colossus Core",
+      "dropCount": 1,
+      "manaCost": 30,
+      "cooldownTicks": 200,
+      "cooldownSeconds": 10.0,
+      "description": "Sends a 14m seismic fissure racing forward in 5 staggered eruptions launching foes skyward.",
+      "flavor": "Five heartbeats of tectonic fury.",
+      "icon": "icons/mob_arts/obsidian_colossus_core.png"
+    }
+  ]
+}

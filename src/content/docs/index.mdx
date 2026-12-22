@@ -1,0 +1,146 @@
+---
+title: AdventurePack — Royal Codex Wiki
+description: Official Royal Codex Wiki for AdventurePack v2.0.2 — Handcrafted Medieval Fantasy ARPG for Minecraft 1.20.1.
+template: splash
+hero:
+  title: AdventurePack v2.0.2
+  tagline: The Royal Codex for Minecraft 1.20.1 — Ascend to the floating sanctuary of Karsheim, master 997 skill nodes and 110 synthesized spells, conquer 20 enclosed biome dungeons, and brave the metallic frontier of The Wyrd.
+  image:
+    html: '<img src="/Adventure-Pack/images/cf_icon.png" alt="AdventurePack Royal Codex Crest" width="320" height="320" style="border-radius:18px;border:2px solid rgba(212,168,75,0.55);box-shadow:0 16px 40px rgba(0,0,0,0.65);" />'
+  actions:
+    - text: Begin Your Journey
+      link: /Adventure-Pack/start-here/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Join Our Discord
+      link: https://discord.gg/B2K5RxzT9k
+      icon: discord
+      variant: secondary
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import BannerHeader from '../../components/BannerHeader.astro';
+import ShowcaseGallery from '../../components/ShowcaseGallery.astro';
+import StatPill from '../../components/StatPill.astro';
+import manifest from '../../data/manifest.json';
+
+<BannerHeader
+  banner="images/banner_00_whats_new.png"
+  title={`What's New in AdventurePack v${manifest.version}`}
+  subtitle="Royal Codex UI Overhaul, Quest Codex v10, 20 Enclosed 5-Player Biome Dungeons, 60 Lost Artisan Blueprints & Masons' Square Builders' Exchange"
+  stats={[
+    { label: 'Quests', value: String(manifest.counts.quests) },
+    { label: 'Dungeons', value: String(manifest.counts.dungeons) },
+    { label: 'Skill Nodes', value: String(manifest.counts.skillNodes) },
+    { label: 'Spells', value: String(manifest.counts.archetypes) },
+    { label: 'Professions', value: String(manifest.counts.professions) },
+    { label: 'Blueprints', value: String(manifest.counts.blueprints) },
+    { label: 'Mounts', value: String(manifest.counts.mounts) },
+    { label: 'Familiars', value: String(manifest.counts.familiars) },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Minecraft" value="1.20.1 Fabric" tone="gold" />
+  <StatPill label="Unique Items" value={`${manifest.counts.uniques} Uniques`} tone="amethyst" />
+  <StatPill label="Gear Sets" value={`${manifest.counts.gearSets} Sets`} tone="emerald" />
+  <StatPill label="Wyrd Biomes" value={`${manifest.counts.wyrdBiomes} Metallic Realms`} tone="crimson" />
+  <StatPill label="Bestiary Cards" value={`${manifest.counts.cards} Cards`} tone="frost" />
+</div>
+
+## Animated Gameplay Showcase
+
+Click any preview below to open the full-screen lightbox viewer and inspect live v2.0.2 gameplay captured under Iris + Bliss v2.1.2 shaders.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/gifs/gif_01_karsheim_aerial.gif',
+      caption: 'Karsheim — The Vanished City floating high above the mist',
+      alt: 'Aerial flyover of Karsheim floating sky-citadel',
+    },
+    {
+      src: 'images/gifs/gif_02_wyrd_dimension.gif',
+      caption: 'The Wyrd — 15 alien metallic biomes and endgame mega-dungeons',
+      alt: 'Gameplay showcase of The Wyrd metallic endgame dimension',
+    },
+    {
+      src: 'images/gifs/gif_03_mounts_and_colossal_boss.gif',
+      caption: '3D Mounts & 5× Colossal Dungeon Bosses in enclosed cathedrals',
+      alt: 'Riding custom 3D mounts and fighting colossal biome dungeon bosses',
+    },
+    {
+      src: 'images/gifs/gif_04_royal_codex_ui_tour.gif',
+      caption: 'Royal Codex Master Hub [U] — 11 integrated medieval RPG menus',
+      alt: 'Tour of the Royal Codex Master Hub interface',
+    },
+  ]}
+/>
+
+## Explore the Eight Pillars of the Royal Codex
+
+<CardGrid>
+  <LinkCard
+    title="1. Start Here"
+    description="CurseForge installation, 6–8 GB RAM & Bliss shader setup, the Lv. 1–10 Awakening roadmap, Master Hub [U], and all 41 keybindings."
+    href="/Adventure-Pack/start-here/installation/"
+  />
+  <LinkCard
+    title="2. Karsheim Sanctuary"
+    description="Unlock the Vanished City at Lv. 10, browse 31 NPCs & 260 merchant offers, trade in Masons' Square, and open 8 Hall of Realms sanctums."
+    href="/Adventure-Pack/karsheim/overview/"
+  />
+  <LinkCard
+    title="3. Combat & Magic"
+    description="Directional melee stances, 997 skill tree nodes, 26 ancient runes, 110 Spellforge archetypes, 55 elemental combos, and 16 support gems."
+    href="/Adventure-Pack/combat/tactical-combat/"
+  />
+  <LinkCard
+    title="4. Gear & Runewords"
+    description="Craftable tiers I–V, 232 Uniques, 45 Monster Anatomy Reliquaries, 52 Gear Sets, 311 procedural affixes, 141 gem sockets, and 69 Runewords."
+    href="/Adventure-Pack/gear/tiers-and-sets/"
+  />
+  <LinkCard
+    title="5. Dungeons & Realms"
+    description="20 enclosed Biome Dungeons, Ptericlea, 20 Jumping Puzzle Trials, 23 scaled dimensions, 1-week dynamic Seasons, and The Wyrd."
+    href="/Adventure-Pack/dungeons/biome-dungeons/"
+  />
+  <LinkCard
+    title="6. Professions & Economy"
+    description="12 interlocking professions, 33 supply-web links, interactive crafting workshops, and 60 Discoverable Lost Artisan Blueprints."
+    href="/Adventure-Pack/professions/overview-and-supply-web/"
+  />
+  <LinkCard
+    title="7. Companions & Collectibles"
+    description="17 3D mounts with active abilities, 15 elemental familiars, 361 collectible cards, 6 fireproof backpacks, and 74 prestige titles."
+    href="/Adventure-Pack/companions/mounts/"
+  />
+  <LinkCard
+    title="8. Quests & Multiplayer"
+    description="Browse all 380 Quest Codex v10 entries across 37 categories, 5-player Warbands (/party), Lootr etiquette, Royal Post, and player FAQ."
+    href="/Adventure-Pack/quests/codex/"
+  />
+</CardGrid>
+
+## Join the AdventurePack Community
+
+Find Warband teammates, share Runeword and Spellforge builds, report bugs, and follow live development dispatches on our official Discord server.
+
+<div class="not-content" style="margin-block: 1.25rem;">
+  <a
+    href="https://discord.gg/B2K5RxzT9k"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Join the Official AdventurePack Discord Server"
+    style="display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(212,168,75,0.45);box-shadow:0 12px 32px rgba(4,3,8,0.6);transition:transform 180ms ease,border-color 180ms ease;"
+  >
+    <img
+      src="/Adventure-Pack/images/banner_07_discord_cta.png"
+      alt="Join the Official AdventurePack Discord Community"
+      style="display:block;width:100%;height:auto;"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+</div>

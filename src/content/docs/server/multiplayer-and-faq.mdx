@@ -1,0 +1,111 @@
+---
+title: Multiplayer, Warbands & Player FAQ
+description: Multiplayer guide for 5-Player Warbands (/party), Shared Biome Dungeon etiquette & 45-minute reset cycles, Lootr chests, Skinning corpse priority locks, Royal Post, server performance, and common player FAQ.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import StatPill from '../../../components/StatPill.astro';
+
+<div class="ap-stat-row">
+  <StatPill label="Warband Size" value="Up to 5 Players" tone="gold" />
+  <StatPill label="Dungeon Reset" value="45-Minute Cycle" tone="amethyst" />
+  <StatPill label="Chests" value="Lootr Per-Player" tone="emerald" />
+  <StatPill label="Corpse Priority" value="15s Mob / 30s Boss" tone="frost" />
+</div>
+
+AdventurePack v2.0.2 is engineered from the ground up for cooperative multiplayer—whether you are running a 2-player co-op LAN realm or a bustling dedicated server—with strict client/server safety, zero loot-stealing friction, and shared 5-player raid progression.
+
+---
+
+## 5-Player Warbands (`/party`)
+
+Form a **Warband** of up to **5 players** before diving into Biome Dungeons, Ptericlea, Fracture Maps, or Wyrd Mega-Dungeons:
+
+| Command | Effect |
+| :--- | :--- |
+| **`/party create`** | Creates a new Warband with you as Party Leader. |
+| **`/party invite <player>`** | Sends a Warband invitation to another online player. |
+| **`/party accept` / `/party decline`** | Accepts or declines a pending Warband invitation. |
+| **`/party info`** | Lists all Warband members (`X/5`) and displays the active Party Leader. |
+| **`/party inspect <player>`** | Opens the equipment & stat inspection panel (privacy-locked to self, same-party members, or OP Lv. 2+). |
+| **`/party leader <player>`** | Transfers Party Leader crown to another Warband member. |
+| **`/party kick <player>`** / **`/party leave`** | Removes a member or exits the Warband cleanly. |
+
+- **Party HUD Overlay & `[O]`**: Your Warband's live health bars and status appear on your HUD, and pressing **`O`** opens the quick **Party Overview**.
+- **Shared Credit**: Coordinated Warbands share dungeon boss progression, unlock shared physical progression gates together, and never fight over chest rolls.
+
+---
+
+## Shared Biome Dungeon Etiquette & 45-Minute Reset Cycles
+
+All **20 Enclosed Biome Dungeons** (including [Ptericlea](/Adventure-Pack/dungeons/ptericlea/)) operate as shared, non-destructive `231 × 231` subterranean fortress realms tuned for **~20-minute 5-player runs**:
+
+1. **Three Wing Wardens First**: Every dungeon contains **3 Wing Wardens** (`~4.5m` tall, `2.5×` player height) guarding physical progression gates (`wing1`, `boss`, `treasury`, `vault`). All 3 Wing Wardens must fall before the **5× Colossal Apex Boss (`~9.0m`)** awakens.
+2. **Locked Treasury Tiers**: Chests inside each wing are guarded by Lootr-safe `ChestLockTier` seals (`UNLOCKED`, `WING_1`, `WING_2`, `WING_3`, `BOSS_TREASURY`). Defeat each Wing Warden and the Apex Boss to unseal their respective treasuries for everyone in the dungeon.
+3. **45-Minute Non-Destructive Cycle Reset**: Exactly **45 minutes** (`CYCLE_RESET_MS`) after the Apex Boss is defeated, the dungeon automatically refreshes its gates, re-locks treasuries, regenerates its 64-mob active cap, and spawns a fresh boss cycle—without ever wiping world data!
+4. **Warband Etiquette**: Call out when pulling a Wing Warden or starting the 3-Pedestal Puzzle so teammates can enter the wing before doors engage, and let everyone loot the **Boss Treasury** before the 45-minute cycle timer flips.
+
+---
+
+## Lootr Per-Player Chests & Skinning Corpse Priority
+
+AdventurePack eliminates classic SMP loot-ninja frustrations through two complementary protection systems:
+
+- **Lootr Per-Player Chests**: Dungeon chests, Mega-Dungeon hoards, Wyrd Secret Caches, and structure vaults generate **independent per-player loot instances** via Lootr—including independent rolls for **Discoverable Blueprint Scrolls**! Opening a chest never deprives your teammates of their own full loot roll.
+- **Skinning Corpse Priority Locks (`SkinningCorpseHandler`)**: When a beast or monster leaves a skinnable corpse for the **Precision Flensing** minigame:
+  - **Normal Corpses**: Reserved exclusively for the **killer** (and party) for **15 seconds** (`300 ticks`).
+  - **Boss & Elite Corpses**: Reserved for **damage contributors** for **30 seconds** (`600 ticks`).
+  - Only one player can actively flense a corpse at a time; disconnecting cleanly releases the lock so corpses never soft-lock.
+
+---
+
+## Royal Post & Cross-Realm Mailbox
+
+Stay connected with friends even when they are offline or adventuring in another dimension:
+
+- **Karsheim Post Office**: Visit **Postmaster Konrad** in Karsheim's **Artisan Quarter** to access public **Royal Post Mailboxes** and complete Royal Courier quests.
+- **Homestead Mailboxes**: Craft and place your own **Mailbox** at your Safe Overworld or Building Dimension base to send and receive **letters, gear, crafting reagents, and coins** asynchronously to any player on the server.
+- **Chat Item Linking**: Type **`[i]`** in multiplayer chat while holding an item to share a hoverable, rarity-colored tooltip link showing its exact affixes, gems, and stats!
+
+---
+
+## Server Performance Tips
+
+For smooth `20 TPS` multiplayer hosting with 5–20+ concurrent players:
+
+- **Heap & GC**: Allocate **`6–10 GB`** RAM on **Java 17** with `-XX:+UseG1GC` (avoid `> 12 GB` heaps unless running 30+ players).
+- **View & Simulation Distance**: Set `view-distance=8` (or `10`) and `simulation-distance=6` (or `8`) in `server.properties`. AdventurePack's dungeon mob caps (`64` active mobs per dungeon within `165` blocks) and anti-clumping AI already minimize tick overhead.
+- **Never Wipe Dimension Data**: Upgrades to Karsheim, The Wyrd, and Biome Dungeons are designed as non-destructive additive updates. Always keep full world backups before updating jars and **never** delete `dimensions/` or `playerdata/`.
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+### Where did vanilla enchanting go?
+**Vanilla enchanting has been completely removed by design.** Enchanting Tables, Enchanted Books, and `/enchant` progression are disabled across AdventurePack so gear power is never gated behind villager-reroll RNG. Instead, build power through:
+- **Weapon & Armor Skill Trees** (`[I]` / `[U]` → Skill Trees, 997 nodes)
+- **Gem Socketing** (141 gem socket effects across 4 sockets per item)
+- **Procedural Affix Orbs** (311 affixes + 50 Mythic Combo Affixes)
+- **Runewords** (69 chestplate & weapon Runewords)
+- **Spellforge Magic** (26 runes, 110 synthesized spells, 16 support gems)
+
+### Why did my gear turn "Broken" instead of disappearing?
+AdventurePack's **Broken State** system protects your hard-earned weapons and armor from ever shattering at `0` durability. A Broken item loses its combat effectiveness until repaired, but **keeps 100% of its affixes, quality, socketed gems, and Runewords**. Repair it anytime at a **Repair Station**, with a **Smithing Hammer**, or using craftable **Clockwork Repair Kits**.
+
+### Why aren't custom mobs spawning near spawn?
+That is intentional! You start in the peaceful **Safe Overworld**, and once you enter the **RPG Overworld**, the first **`0–300` blocks** around `(0, 0)` form the **Starter Safe Zone** (`Lv. 1–2`, `0%` custom AP mobs, `0%` mutations, `0%` elites, `0%` bosses, `0%` mob spells). Travel past **`300m`** to enter the Inner Ramp, past **`900m`** for world bosses, and past **`2,500m`** for the Full Frontier!
+
+### Do I lose my equipped gear if I die?
+No! **KeepGear** preserves your worn armor, equipped weapon, and bound worn backpack on death so a tough boss wipe never sets you back to square one—only loose general inventory items drop at your death marker.
+
+### Why won't `/karsheim` teleport me to the city?
+Survival travel to **Karsheim — The Vanished City** is strictly item-based. Reach **Combat Level 10**, craft the **Citadel Waystone** (`4× Stone Bricks + 2× Amethyst Shard + 2× Gold Ingot + 1× Compass`), and right-click to channel for **3 seconds** while standing still out of combat.
+
+### Why didn't a monster cast any spells at me?
+All standard mobs and bosses obey AdventurePack's **Strict Below-Full-HP Cast Gate**: a creature **cannot** cast RPG spells while at **`100% HP`**. It always engages with normal attacks first, unlocking its spell triggers only after you deal damage—and mobs inside the `0–300m` RPG Overworld Safe Zone never cast spells at all.
+
+### My Backpack or Hotbar Slot 1 behaves differently—why?
+- **Hotbar Slot 1 (`MAIN` Badge)**: Keep your main weapon in Slot 1. Drinking potions, eating food, or placing torches in slots 2–9 will **never** trigger the 15-second combat weapon-swap cooldown.
+- **Dedicated Backpack Slot**: Equip your AdventurePack Backpack in its dedicated slot and press **`B`** (or Wedge `8` on the `[0]` Radial Wheel) to open it from anywhere—and remember **Tier IV+ Backpacks** are fireproof!
+
+Still have questions or want to find a Warband? Join us on the [Official AdventurePack Discord](https://discord.gg/B2K5RxzT9k)!

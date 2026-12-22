@@ -1,0 +1,5041 @@
+{
+  "mounts": [
+    {
+      "id": "direwolf",
+      "displayName": "Direwolf Mount",
+      "maxHealth": 40.0,
+      "baseSpeed": 0.35,
+      "jumpStrength": 0.85,
+      "storageSlots": 9,
+      "variants": [
+        "timber",
+        "frost",
+        "shadow"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/direwolf_token.png"
+    },
+    {
+      "id": "bear",
+      "displayName": "Grizzly Bear Mount",
+      "maxHealth": 55.0,
+      "baseSpeed": 0.31,
+      "jumpStrength": 0.7,
+      "storageSlots": 9,
+      "variants": [
+        "grizzly",
+        "polar"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/bear_token.png"
+    },
+    {
+      "id": "boar",
+      "displayName": "Great Boar Mount",
+      "maxHealth": 48.0,
+      "baseSpeed": 0.36,
+      "jumpStrength": 0.7,
+      "storageSlots": 9,
+      "variants": [
+        "great",
+        "war"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/boar_token.png"
+    },
+    {
+      "id": "panther",
+      "displayName": "Night Panther Mount",
+      "maxHealth": 38.0,
+      "baseSpeed": 0.38,
+      "jumpStrength": 0.95,
+      "storageSlots": 9,
+      "variants": [
+        "night",
+        "snow"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/panther_token.png"
+    },
+    {
+      "id": "fox",
+      "displayName": "Great Fox Mount",
+      "maxHealth": 36.0,
+      "baseSpeed": 0.39,
+      "jumpStrength": 0.9,
+      "storageSlots": 9,
+      "variants": [
+        "red",
+        "arctic"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/fox_token.png"
+    },
+    {
+      "id": "spider",
+      "displayName": "Giant Spider Mount",
+      "maxHealth": 42.0,
+      "baseSpeed": 0.36,
+      "jumpStrength": 0.9,
+      "storageSlots": 9,
+      "variants": [
+        "giant",
+        "cave"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/spider_token.png"
+    },
+    {
+      "id": "dolphin",
+      "displayName": "Ocean Dolphin Mount",
+      "maxHealth": 45.0,
+      "baseSpeed": 0.42,
+      "jumpStrength": 0.95,
+      "storageSlots": 9,
+      "variants": [
+        "ocean",
+        "pink"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/dolphin_token.png"
+    },
+    {
+      "id": "turtle",
+      "displayName": "Armored Turtle Mount",
+      "maxHealth": 60.0,
+      "baseSpeed": 0.3,
+      "jumpStrength": 0.6,
+      "storageSlots": 9,
+      "variants": [
+        "sea",
+        "ancient"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/turtle_token.png"
+    },
+    {
+      "id": "bird",
+      "displayName": "Thunderbird Mount",
+      "maxHealth": 38.0,
+      "baseSpeed": 0.4,
+      "jumpStrength": 1.0,
+      "storageSlots": 9,
+      "variants": [
+        "thunder",
+        "scarlet",
+        "tempest_gale",
+        "astral_seraph"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/bird_token.png"
+    },
+    {
+      "id": "bat",
+      "displayName": "Nightwing Bat Mount",
+      "maxHealth": 35.0,
+      "baseSpeed": 0.41,
+      "jumpStrength": 1.0,
+      "storageSlots": 9,
+      "variants": [
+        "nightwing",
+        "vampire"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/bat_token.png"
+    },
+    {
+      "id": "bee",
+      "displayName": "Royal Bumblebee Mount",
+      "maxHealth": 36.0,
+      "baseSpeed": 0.38,
+      "jumpStrength": 1.0,
+      "storageSlots": 9,
+      "variants": [
+        "royal",
+        "nectar"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/bee_token.png"
+    },
+    {
+      "id": "wyrd_skimmer",
+      "displayName": "Wyrd Runestone Skimmer",
+      "maxHealth": 48.0,
+      "baseSpeed": 0.42,
+      "jumpStrength": 1.0,
+      "storageSlots": 9,
+      "variants": [
+        "verdigris",
+        "quicksilver"
+      ],
+      "isWyrdLineage": true,
+      "icon": "icons/mounts/wyrd_skimmer_token.png"
+    },
+    {
+      "id": "wyrd_strider",
+      "displayName": "Verdigris Clockwork Strider",
+      "maxHealth": 52.0,
+      "baseSpeed": 0.39,
+      "jumpStrength": 0.95,
+      "storageSlots": 9,
+      "variants": [
+        "patina",
+        "obsidian"
+      ],
+      "isWyrdLineage": true,
+      "icon": "icons/mounts/wyrd_strider_token.png"
+    },
+    {
+      "id": "wyrd_juggernaut",
+      "displayName": "Foundry Forge Juggernaut",
+      "maxHealth": 75.0,
+      "baseSpeed": 0.34,
+      "jumpStrength": 0.75,
+      "storageSlots": 9,
+      "variants": [
+        "foundry",
+        "adamantine"
+      ],
+      "isWyrdLineage": true,
+      "icon": "icons/mounts/wyrd_juggernaut_token.png"
+    },
+    {
+      "id": "wyrd_leviathan",
+      "displayName": "Deepsilver Hydro-Nautilus",
+      "maxHealth": 62.0,
+      "baseSpeed": 0.45,
+      "jumpStrength": 0.95,
+      "storageSlots": 9,
+      "variants": [
+        "deepsilver",
+        "slag"
+      ],
+      "isWyrdLineage": true,
+      "icon": "icons/mounts/wyrd_leviathan_token.png"
+    },
+    {
+      "id": "wyrd_drake",
+      "displayName": "Runebound Aether-Drake",
+      "maxHealth": 65.0,
+      "baseSpeed": 0.44,
+      "jumpStrength": 1.0,
+      "storageSlots": 9,
+      "variants": [
+        "neural",
+        "gilded",
+        "cinder_lord"
+      ],
+      "isWyrdLineage": true,
+      "icon": "icons/mounts/wyrd_drake_token.png"
+    },
+    {
+      "id": "ptericlea_scarab",
+      "displayName": "Gilded Sun-Scarab of Ptericlea",
+      "maxHealth": 42.0,
+      "baseSpeed": 0.34,
+      "jumpStrength": 0.78,
+      "storageSlots": 9,
+      "variants": [
+        "gilded_sun",
+        "obsidian_mirage",
+        "clockwork_wyrd"
+      ],
+      "isWyrdLineage": false,
+      "icon": "icons/mounts/ptericlea_scarab_token.png"
+    }
+  ],
+  "mountDimRules": [
+    {
+      "dimensionId": "minecraft:overworld",
+      "dimensionLabel": "Overworld",
+      "profileName": "OVERWORLD_PROFILE",
+      "speedMultiplier": 1.0,
+      "maxWingFlaps": 6,
+      "airRechargeTicks": 45,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:rpg_overworld",
+      "dimensionLabel": "Rpg Overworld",
+      "profileName": "OVERWORLD_PROFILE",
+      "speedMultiplier": 1.0,
+      "maxWingFlaps": 6,
+      "airRechargeTicks": 45,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:building_dimension",
+      "dimensionLabel": "Building Dimension",
+      "profileName": "OVERWORLD_PROFILE",
+      "speedMultiplier": 1.0,
+      "maxWingFlaps": 6,
+      "airRechargeTicks": 45,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:lost_city",
+      "dimensionLabel": "Lost City",
+      "profileName": "LOST_CITY_PROFILE",
+      "speedMultiplier": 1.0,
+      "maxWingFlaps": 0,
+      "airRechargeTicks": 60,
+      "allowFlight": false,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:trial_gauntlet",
+      "dimensionLabel": "Trial Gauntlet",
+      "profileName": "LOST_CITY_PROFILE",
+      "speedMultiplier": 1.0,
+      "maxWingFlaps": 0,
+      "airRechargeTicks": 60,
+      "allowFlight": false,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_cards:pocket_dimension",
+      "dimensionLabel": "Pocket Dimension",
+      "profileName": "OVERWORLD_PROFILE",
+      "speedMultiplier": 1.0,
+      "maxWingFlaps": 6,
+      "airRechargeTicks": 45,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "minecraft:the_nether",
+      "dimensionLabel": "The Nether",
+      "profileName": "NETHER_PROFILE",
+      "speedMultiplier": 0.95,
+      "maxWingFlaps": 4,
+      "airRechargeTicks": 50,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_dungeonmaster:dungeon_tube",
+      "dimensionLabel": "Dungeon Tube",
+      "profileName": "CORRIDOR_DUNGEON_PROFILE",
+      "speedMultiplier": 0.85,
+      "maxWingFlaps": 2,
+      "airRechargeTicks": 60,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:ptericlea",
+      "dimensionLabel": "Ptericlea",
+      "profileName": "CORRIDOR_DUNGEON_PROFILE",
+      "speedMultiplier": 0.85,
+      "maxWingFlaps": 2,
+      "airRechargeTicks": 60,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:biome_dungeons_overworld",
+      "dimensionLabel": "Biome Dungeons Overworld",
+      "profileName": "CORRIDOR_DUNGEON_PROFILE",
+      "speedMultiplier": 0.85,
+      "maxWingFlaps": 2,
+      "airRechargeTicks": 60,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:biome_dungeons_nether",
+      "dimensionLabel": "Biome Dungeons Nether",
+      "profileName": "CORRIDOR_DUNGEON_PROFILE",
+      "speedMultiplier": 0.85,
+      "maxWingFlaps": 2,
+      "airRechargeTicks": 60,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:biome_dungeons_end",
+      "dimensionLabel": "Biome Dungeons End",
+      "profileName": "CORRIDOR_DUNGEON_PROFILE",
+      "speedMultiplier": 0.85,
+      "maxWingFlaps": 2,
+      "airRechargeTicks": 60,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:biome_dungeons_wyrd",
+      "dimensionLabel": "Biome Dungeons Wyrd",
+      "profileName": "CORRIDOR_DUNGEON_PROFILE",
+      "speedMultiplier": 0.85,
+      "maxWingFlaps": 2,
+      "airRechargeTicks": 60,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "minecraft:the_end",
+      "dimensionLabel": "The End",
+      "profileName": "END_PROFILE",
+      "speedMultiplier": 1.05,
+      "maxWingFlaps": 6,
+      "airRechargeTicks": 40,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:ancient_dimension",
+      "dimensionLabel": "Ancient Dimension",
+      "profileName": "ANCIENT_REALM_PROFILE",
+      "speedMultiplier": 1.08,
+      "maxWingFlaps": 6,
+      "airRechargeTicks": 38,
+      "allowFlight": true,
+      "wyrdResonance": false
+    },
+    {
+      "dimensionId": "adventurepack_realm:the_wyrd",
+      "dimensionLabel": "The Wyrd",
+      "profileName": "WYRD_FRACTURE_PROFILE",
+      "speedMultiplier": 1.12,
+      "maxWingFlaps": 7,
+      "airRechargeTicks": 35,
+      "allowFlight": true,
+      "wyrdResonance": true
+    },
+    {
+      "dimensionId": "ancient_maps:fracture_realm",
+      "dimensionLabel": "Fracture Realm",
+      "profileName": "WYRD_FRACTURE_PROFILE",
+      "speedMultiplier": 1.12,
+      "maxWingFlaps": 7,
+      "airRechargeTicks": 35,
+      "allowFlight": true,
+      "wyrdResonance": true
+    }
+  ],
+  "familiars": [
+    {
+      "id": "cinderwing_sprite",
+      "displayName": "Cinderwing Sprite",
+      "bracket": 1,
+      "acquisition": "WILD_TAMED",
+      "archetype": "FEY_MOTH",
+      "primaryElement": "FIRE",
+      "primaryColor": "#E8531E",
+      "secondaryColor": "#FFB732",
+      "glowColor": "#FF7A1A",
+      "baseStrikeDamage": 5.0,
+      "passiveSummary": "+Fire Spell Power & Ignite Priming",
+      "acquisitionHint": "Wild-tamed in Overworld & RPG Overworld with Blaze Powder or Sundrop Orchid.",
+      "favoriteFoods": [
+        "Firefin Snapper",
+        "Sun-Drop Orchid",
+        "Sunfrost Lotus"
+      ],
+      "tameItems": [
+        "Blaze Powder",
+        "Sun-Drop Orchid"
+      ],
+      "icon": "icons/familiars/cinderwing_sprite_token.png"
+    },
+    {
+      "id": "clockwork_spark_owl",
+      "displayName": "Clockwork Spark-Owl",
+      "bracket": 1,
+      "acquisition": "CRAFTED",
+      "archetype": "CLOCKWORK_OWL",
+      "primaryElement": "LIGHTNING",
+      "primaryColor": "#C6933A",
+      "secondaryColor": "#45D9E8",
+      "glowColor": "#63F5FF",
+      "baseStrikeDamage": 5.5,
+      "passiveSummary": "+Lightning Spell Power & Crit Chance",
+      "acquisitionHint": "Crafted via Engineering (Lv. 12).",
+      "favoriteFoods": [
+        "Thunderfin Tuna",
+        "Lightning Eel",
+        "Stormleaf Frond"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/clockwork_spark_owl_token.png"
+    },
+    {
+      "id": "tidecrest_hatchling",
+      "displayName": "Tidecrest Hatchling",
+      "bracket": 1,
+      "acquisition": "SUMMONED",
+      "archetype": "DRAKELING",
+      "primaryElement": "WATER",
+      "primaryColor": "#1D8A99",
+      "secondaryColor": "#78E6EB",
+      "glowColor": "#3CF2FF",
+      "baseStrikeDamage": 5.5,
+      "passiveSummary": "+Mana Regen & Tidal Reaction Priming",
+      "acquisitionHint": "Summon token dropped by Aquatic Elites & Titan of the Deep.",
+      "favoriteFoods": [
+        "Grilled Sagefish",
+        "Lustrous River Pearl"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/tidecrest_hatchling_token.png"
+    },
+    {
+      "id": "soulfire_lantern_wisp",
+      "displayName": "Soulfire Lantern-Wisp",
+      "bracket": 2,
+      "acquisition": "WILD_TAMED",
+      "archetype": "WISP_SERAPH",
+      "primaryElement": "SOUL",
+      "primaryColor": "#2299A8",
+      "secondaryColor": "#9EF7FF",
+      "glowColor": "#2CF5E1",
+      "baseStrikeDamage": 6.5,
+      "passiveSummary": "+Soul Spell Power & Ethereal Priming",
+      "acquisitionHint": "Wild-tamed in the Nether with Soul Fragment or Soul Sand.",
+      "favoriteFoods": [
+        "Magma Guppy",
+        "Soul Fragment"
+      ],
+      "tameItems": [
+        "Soul Fragment",
+        "Soul Sand"
+      ],
+      "icon": "icons/familiars/soulfire_lantern_wisp_token.png"
+    },
+    {
+      "id": "brimstone_homunculus",
+      "displayName": "Brimstone Homunculus",
+      "bracket": 2,
+      "acquisition": "CRAFTED",
+      "archetype": "WISP_SERAPH",
+      "primaryElement": "MAGMA",
+      "primaryColor": "#8F2214",
+      "secondaryColor": "#FF6B1A",
+      "glowColor": "#FF4F12",
+      "baseStrikeDamage": 7.0,
+      "passiveSummary": "+Fire Spell Power & Elemental Resistance",
+      "acquisitionHint": "Crafted via Alchemy (Lv. 32).",
+      "favoriteFoods": [
+        "Obsidian Snapper",
+        "Bloodthorn Briar"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/brimstone_homunculus_token.png"
+    },
+    {
+      "id": "crimson_blood_seraph",
+      "displayName": "Crimson Blood-Seraph",
+      "bracket": 2,
+      "acquisition": "SUMMONED",
+      "archetype": "WISP_SERAPH",
+      "primaryElement": "BLOOD",
+      "primaryColor": "#9E1428",
+      "secondaryColor": "#E3B64B",
+      "glowColor": "#FF2948",
+      "baseStrikeDamage": 7.5,
+      "passiveSummary": "+Health Regen & Sanguine Priming",
+      "acquisitionHint": "Summon token dropped by Pyre Drake & Brimstone Golem.",
+      "favoriteFoods": [
+        "Glistering Melon Slice",
+        "Bloodthorn Briar"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/crimson_blood_seraph_token.png"
+    },
+    {
+      "id": "chorus_void_moth",
+      "displayName": "Chorus Void-Moth",
+      "bracket": 3,
+      "acquisition": "WILD_TAMED",
+      "archetype": "FEY_MOTH",
+      "primaryElement": "VOID",
+      "primaryColor": "#6B23A8",
+      "secondaryColor": "#DF66F2",
+      "glowColor": "#C04DFF",
+      "baseStrikeDamage": 8.5,
+      "passiveSummary": "+Arcane Spell Power & Void Priming",
+      "acquisitionHint": "Wild-tamed in The End with Chorus Fruit.",
+      "favoriteFoods": [
+        "Voidtail Minnow",
+        "Voidblossom Bulb"
+      ],
+      "tameItems": [
+        "Chorus Fruit"
+      ],
+      "icon": "icons/familiars/chorus_void_moth_token.png"
+    },
+    {
+      "id": "runic_gale_tome",
+      "displayName": "Runic Gale-Tome",
+      "bracket": 3,
+      "acquisition": "CRAFTED",
+      "archetype": "CLOCKWORK_OWL",
+      "primaryElement": "WIND",
+      "primaryColor": "#9BB5BD",
+      "secondaryColor": "#59DBA8",
+      "glowColor": "#8EFCE0",
+      "baseStrikeDamage": 8.5,
+      "passiveSummary": "+Cooldown Reduction & Gale Swirl Priming",
+      "acquisitionHint": "Crafted via Inscribing (Lv. 45).",
+      "favoriteFoods": [
+        "Moonfin Snapper",
+        "Phantom Membrane"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/runic_gale_tome_token.png"
+    },
+    {
+      "id": "glacial_rime_wyrmling",
+      "displayName": "Glacial Rime-Wyrmling",
+      "bracket": 3,
+      "acquisition": "SUMMONED",
+      "archetype": "DRAKELING",
+      "primaryElement": "FROST",
+      "primaryColor": "#3E9DC9",
+      "secondaryColor": "#E3F8FF",
+      "glowColor": "#7CEBFF",
+      "baseStrikeDamage": 9.0,
+      "passiveSummary": "+Frost Spell Power & Shatter Priming",
+      "acquisitionHint": "Summon token dropped by Frost Revenant Behemoth & Void Arbiter.",
+      "favoriteFoods": [
+        "Icefin Halibut",
+        "Halibut Chowder",
+        "Sunfrost Lotus"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/glacial_rime_wyrmling_token.png"
+    },
+    {
+      "id": "sylvan_heart_sprout",
+      "displayName": "Sylvan Heart-Sprout",
+      "bracket": 4,
+      "acquisition": "WILD_TAMED",
+      "archetype": "FEY_MOTH",
+      "primaryElement": "LIFE",
+      "primaryColor": "#249E52",
+      "secondaryColor": "#E8C84F",
+      "glowColor": "#54FF8D",
+      "baseStrikeDamage": 10.0,
+      "passiveSummary": "+Nature Spell Power & Vitality Regen",
+      "acquisitionHint": "Wild-tamed in the Ancient Realm with Mana Vine or Glow Berries.",
+      "favoriteFoods": [
+        "Four-Leaf Clover",
+        "Sylvan Dew",
+        "Gilded Ambrosia"
+      ],
+      "tameItems": [
+        "Mana Vine",
+        "Glow Berries"
+      ],
+      "icon": "icons/familiars/sylvan_heart_sprout_token.png"
+    },
+    {
+      "id": "terramancer_golemlet",
+      "displayName": "Terramancer Rune-Golemlet",
+      "bracket": 4,
+      "acquisition": "CRAFTED",
+      "archetype": "CLOCKWORK_OWL",
+      "primaryElement": "EARTH",
+      "primaryColor": "#545058",
+      "secondaryColor": "#DE8F2A",
+      "glowColor": "#FFAE33",
+      "baseStrikeDamage": 10.5,
+      "passiveSummary": "+Elemental Resistance & Seismic Priming",
+      "acquisitionHint": "Crafted via Engineering (Lv. 65).",
+      "favoriteFoods": [
+        "Sunbaked Fossil",
+        "Gilded Ambrosia"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/terramancer_golemlet_token.png"
+    },
+    {
+      "id": "solaris_dawn_phoenix",
+      "displayName": "Solaris Dawn-Phoenix",
+      "bracket": 4,
+      "acquisition": "SUMMONED",
+      "archetype": "DRAKELING",
+      "primaryElement": "HOLY",
+      "primaryColor": "#E09E1B",
+      "secondaryColor": "#FFF5D4",
+      "glowColor": "#FFE45E",
+      "baseStrikeDamage": 11.0,
+      "passiveSummary": "+Holy Spell Power & Consecrated Purge Priming",
+      "acquisitionHint": "Summon token dropped by Solar Phoenix, Celestial Archon & Rune Colossus.",
+      "favoriteFoods": [
+        "Sunscale Salmon",
+        "Gilded Ambrosia"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/solaris_dawn_phoenix_token.png"
+    },
+    {
+      "id": "voltaic_aether_jelly",
+      "displayName": "Voltaic Aether-Jelly",
+      "bracket": 5,
+      "acquisition": "WILD_TAMED",
+      "archetype": "VOID_JELLY",
+      "primaryElement": "TESLA",
+      "primaryColor": "#3D35B8",
+      "secondaryColor": "#45F0E2",
+      "glowColor": "#58E8FF",
+      "baseStrikeDamage": 12.0,
+      "passiveSummary": "+Lightning Spell Power & Arc Priming",
+      "acquisitionHint": "Wild-tamed in The Wyrd with Luminous Pearl or Amethyst Shard.",
+      "favoriteFoods": [
+        "Abyssal Angler",
+        "Luminous Pearl",
+        "Stormleaf Frond"
+      ],
+      "tameItems": [
+        "Luminous Pearl",
+        "Amethyst Shard"
+      ],
+      "icon": "icons/familiars/voltaic_aether_jelly_token.png"
+    },
+    {
+      "id": "chrono_astrolabe",
+      "displayName": "Chrono Astrolabe-Construct",
+      "bracket": 5,
+      "acquisition": "CRAFTED",
+      "archetype": "CLOCKWORK_OWL",
+      "primaryElement": "TIME",
+      "primaryColor": "#C49B3E",
+      "secondaryColor": "#2BB5A8",
+      "glowColor": "#63FFE8",
+      "baseStrikeDamage": 12.5,
+      "passiveSummary": "+Cooldown Reduction, Mana Regen & Chrono Priming",
+      "acquisitionHint": "Crafted via Inscribing (Lv. 85).",
+      "favoriteFoods": [
+        "Darkvoid Shell",
+        "Astral Nightshade"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/chrono_astrolabe_token.png"
+    },
+    {
+      "id": "primordial_eclipse_drake",
+      "displayName": "Primordial Eclipse-Drake",
+      "bracket": 5,
+      "acquisition": "SUMMONED",
+      "archetype": "DRAKELING",
+      "primaryElement": "ECLIPSE",
+      "primaryColor": "#251A36",
+      "secondaryColor": "#F2C14E",
+      "glowColor": "#B266FF",
+      "baseStrikeDamage": 13.5,
+      "passiveSummary": "+Arcane & Soul Power, Crit & Eclipse Priming",
+      "acquisitionHint": "Summon token dropped by Primordial Dragon, Chrono Weaver & Astral Seraph.",
+      "favoriteFoods": [
+        "Dragon Breath",
+        "Enchanted Golden Apple",
+        "Astral Nightshade"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/primordial_eclipse_drake_token.png"
+    }
+  ],
+  "backpacks": [
+    {
+      "id": "leather",
+      "displayName": "Leather",
+      "slots": 27,
+      "rows": 3,
+      "columns": 9,
+      "upgradeSlots": 1,
+      "color": "#9B5E34",
+      "fireproof": false
+    },
+    {
+      "id": "copper",
+      "displayName": "Copper",
+      "slots": 36,
+      "rows": 4,
+      "columns": 9,
+      "upgradeSlots": 1,
+      "color": "#C86E4B",
+      "fireproof": false
+    },
+    {
+      "id": "iron",
+      "displayName": "Iron",
+      "slots": 45,
+      "rows": 5,
+      "columns": 9,
+      "upgradeSlots": 2,
+      "color": "#D8D8D8",
+      "fireproof": false
+    },
+    {
+      "id": "gold",
+      "displayName": "Gold",
+      "slots": 54,
+      "rows": 6,
+      "columns": 9,
+      "upgradeSlots": 3,
+      "color": "#F8DF37",
+      "fireproof": false
+    },
+    {
+      "id": "diamond",
+      "displayName": "Diamond",
+      "slots": 63,
+      "rows": 7,
+      "columns": 9,
+      "upgradeSlots": 4,
+      "color": "#4AEDD9",
+      "fireproof": false
+    },
+    {
+      "id": "netherite",
+      "displayName": "Netherite",
+      "slots": 72,
+      "rows": 8,
+      "columns": 9,
+      "upgradeSlots": 5,
+      "color": "#4D4447",
+      "fireproof": true
+    }
+  ],
+  "backpackUpgrades": [
+    {
+      "id": "magnet",
+      "displayName": "Magnet Upgrade",
+      "description": "Pulls nearby item drops into backpack",
+      "color": "#36B37E"
+    },
+    {
+      "id": "auto_feed",
+      "displayName": "Auto-Feed Upgrade",
+      "description": "Consumes food from backpack when hungry",
+      "color": "#FFAB00"
+    },
+    {
+      "id": "crafting",
+      "displayName": "Crafting Upgrade",
+      "description": "Built-in 3x3 crafting grid tab",
+      "color": "#0052CC"
+    },
+    {
+      "id": "smelting",
+      "displayName": "Smelting Upgrade",
+      "description": "On-the-go portable mini-furnace",
+      "color": "#FF5630"
+    },
+    {
+      "id": "void",
+      "displayName": "Void Upgrade",
+      "description": "Destroys configured junk items",
+      "color": "#5243AA"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ancient_green_egg",
+      "name": "Verdant Dino Egg Card",
+      "category": "mythic_misc",
+      "categoryLabel": "Mythic Misc",
+      "rarity": "LEGENDARY",
+      "setNumber": 1,
+      "isHorizontal": false,
+      "icon": "icons/cards/ancient_green_egg.png"
+    },
+    {
+      "id": "ancient_black_egg",
+      "name": "Obsidian Dragon Egg Card",
+      "category": "mythic_misc",
+      "categoryLabel": "Mythic Misc",
+      "rarity": "MYTHIC",
+      "setNumber": 2,
+      "isHorizontal": false,
+      "icon": "icons/cards/ancient_black_egg.png"
+    },
+    {
+      "id": "ancient_blue_egg",
+      "name": "Celestial Leviathan Egg Card",
+      "category": "mythic_misc",
+      "categoryLabel": "Mythic Misc",
+      "rarity": "MYTHIC",
+      "setNumber": 3,
+      "isHorizontal": false,
+      "icon": "icons/cards/ancient_blue_egg.png"
+    },
+    {
+      "id": "deep_ocean",
+      "name": "Deep Ocean Biome",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 4,
+      "isHorizontal": true,
+      "icon": "icons/cards/deep_ocean.png"
+    },
+    {
+      "id": "plains_biome",
+      "name": "Plains Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 5,
+      "isHorizontal": true,
+      "icon": "icons/cards/plains_biome.png"
+    },
+    {
+      "id": "desert_biome",
+      "name": "Desert Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 6,
+      "isHorizontal": true,
+      "icon": "icons/cards/desert_biome.png"
+    },
+    {
+      "id": "forest_biome",
+      "name": "Forest Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 7,
+      "isHorizontal": true,
+      "icon": "icons/cards/forest_biome.png"
+    },
+    {
+      "id": "taiga_biome",
+      "name": "Taiga Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 8,
+      "isHorizontal": true,
+      "icon": "icons/cards/taiga_biome.png"
+    },
+    {
+      "id": "mountain_peaks",
+      "name": "Mountain Peaks Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 9,
+      "isHorizontal": true,
+      "icon": "icons/cards/mountain_peaks.png"
+    },
+    {
+      "id": "jungle_biome",
+      "name": "Jungle Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 10,
+      "isHorizontal": true,
+      "icon": "icons/cards/jungle_biome.png"
+    },
+    {
+      "id": "meadow_biome",
+      "name": "Meadow Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 11,
+      "isHorizontal": true,
+      "icon": "icons/cards/meadow_biome.png"
+    },
+    {
+      "id": "mushroom_fields",
+      "name": "Mushroom Fields Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "RARE",
+      "setNumber": 12,
+      "isHorizontal": true,
+      "icon": "icons/cards/mushroom_fields.png"
+    },
+    {
+      "id": "swamp_biome",
+      "name": "Swamp Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 13,
+      "isHorizontal": true,
+      "icon": "icons/cards/swamp_biome.png"
+    },
+    {
+      "id": "sunflower_plains",
+      "name": "Sunflower Plains Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 14,
+      "isHorizontal": true,
+      "icon": "icons/cards/sunflower_plains.png"
+    },
+    {
+      "id": "dark_forest",
+      "name": "Dark Forest Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 15,
+      "isHorizontal": true,
+      "icon": "icons/cards/dark_forest.png"
+    },
+    {
+      "id": "deep_dark_biome",
+      "name": "Deep Dark Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "EPIC",
+      "setNumber": 16,
+      "isHorizontal": true,
+      "icon": "icons/cards/deep_dark_biome.png"
+    },
+    {
+      "id": "lush_caves",
+      "name": "Lush Caves Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "RARE",
+      "setNumber": 17,
+      "isHorizontal": true,
+      "icon": "icons/cards/lush_caves.png"
+    },
+    {
+      "id": "river_biome",
+      "name": "River Biome",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 18,
+      "isHorizontal": true,
+      "icon": "icons/cards/river_biome.png"
+    },
+    {
+      "id": "badlands_biome",
+      "name": "Badlands Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 19,
+      "isHorizontal": true,
+      "icon": "icons/cards/badlands_biome.png"
+    },
+    {
+      "id": "savanna_biome",
+      "name": "Savanna Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 20,
+      "isHorizontal": true,
+      "icon": "icons/cards/savanna_biome.png"
+    },
+    {
+      "id": "canyon_biome",
+      "name": "Canyon Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 21,
+      "isHorizontal": true,
+      "icon": "icons/cards/canyon_biome.png"
+    },
+    {
+      "id": "hills_biome",
+      "name": "Hills Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 22,
+      "isHorizontal": true,
+      "icon": "icons/cards/hills_biome.png"
+    },
+    {
+      "id": "coral_reef",
+      "name": "Coral Reef Biome",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "RARE",
+      "setNumber": 23,
+      "isHorizontal": true,
+      "icon": "icons/cards/coral_reef.png"
+    },
+    {
+      "id": "warm_ocean",
+      "name": "Warm Ocean Biome",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 24,
+      "isHorizontal": true,
+      "icon": "icons/cards/warm_ocean.png"
+    },
+    {
+      "id": "frozen_ocean",
+      "name": "Frozen Ocean Biome",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 25,
+      "isHorizontal": true,
+      "icon": "icons/cards/frozen_ocean.png"
+    },
+    {
+      "id": "dripstone_caves",
+      "name": "Dripstone Caves Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 26,
+      "isHorizontal": true,
+      "icon": "icons/cards/dripstone_caves.png"
+    },
+    {
+      "id": "cave_biome",
+      "name": "Cavern Biome",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 27,
+      "isHorizontal": true,
+      "icon": "icons/cards/cave_biome.png"
+    },
+    {
+      "id": "nether_wastes",
+      "name": "Nether Wastes Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 28,
+      "isHorizontal": true,
+      "icon": "icons/cards/nether_wastes.png"
+    },
+    {
+      "id": "soul_sand_valley",
+      "name": "Soul Sand Valley Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 29,
+      "isHorizontal": true,
+      "icon": "icons/cards/soul_sand_valley.png"
+    },
+    {
+      "id": "crimson_forest",
+      "name": "Crimson Forest Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 30,
+      "isHorizontal": true,
+      "icon": "icons/cards/crimson_forest.png"
+    },
+    {
+      "id": "warped_forest",
+      "name": "Warped Forest Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 31,
+      "isHorizontal": true,
+      "icon": "icons/cards/warped_forest.png"
+    },
+    {
+      "id": "basalt_deltas",
+      "name": "Basalt Deltas Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 32,
+      "isHorizontal": true,
+      "icon": "icons/cards/basalt_deltas.png"
+    },
+    {
+      "id": "the_end_biome",
+      "name": "The End Island Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 33,
+      "isHorizontal": true,
+      "icon": "icons/cards/the_end_biome.png"
+    },
+    {
+      "id": "end_highlands",
+      "name": "End Highlands Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 34,
+      "isHorizontal": true,
+      "icon": "icons/cards/end_highlands.png"
+    },
+    {
+      "id": "end_city_biome",
+      "name": "End City Gateway Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "EPIC",
+      "setNumber": 35,
+      "isHorizontal": true,
+      "icon": "icons/cards/end_city_biome.png"
+    },
+    {
+      "id": "dragon_nest",
+      "name": "Ender Dragon Nest Biome",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "LEGENDARY",
+      "setNumber": 36,
+      "isHorizontal": true,
+      "icon": "icons/cards/dragon_nest.png"
+    },
+    {
+      "id": "black_cat",
+      "name": "Black Cat",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 37,
+      "isHorizontal": false,
+      "icon": "icons/cards/black_cat.png"
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 38,
+      "isHorizontal": false,
+      "icon": "icons/cards/chicken.png"
+    },
+    {
+      "id": "cod",
+      "name": "Cod",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 39,
+      "isHorizontal": false,
+      "icon": "icons/cards/cod.png"
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 40,
+      "isHorizontal": false,
+      "icon": "icons/cards/cow.png"
+    },
+    {
+      "id": "donkey",
+      "name": "Donkey",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 41,
+      "isHorizontal": false,
+      "icon": "icons/cards/donkey.png"
+    },
+    {
+      "id": "fox",
+      "name": "Fox",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 42,
+      "isHorizontal": false,
+      "icon": "icons/cards/fox.png"
+    },
+    {
+      "id": "glow_squid",
+      "name": "Glow Squid",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 43,
+      "isHorizontal": false,
+      "icon": "icons/cards/glow_squid.png"
+    },
+    {
+      "id": "horse",
+      "name": "Horse",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 44,
+      "isHorizontal": false,
+      "icon": "icons/cards/horse.png"
+    },
+    {
+      "id": "mooshroom",
+      "name": "Mooshroom",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 45,
+      "isHorizontal": false,
+      "icon": "icons/cards/mooshroom.png"
+    },
+    {
+      "id": "mule",
+      "name": "Mule",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 46,
+      "isHorizontal": false,
+      "icon": "icons/cards/mule.png"
+    },
+    {
+      "id": "ocelot",
+      "name": "Ocelot",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 47,
+      "isHorizontal": false,
+      "icon": "icons/cards/ocelot.png"
+    },
+    {
+      "id": "parrot",
+      "name": "Parrot",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 48,
+      "isHorizontal": false,
+      "icon": "icons/cards/parrot.png"
+    },
+    {
+      "id": "pig",
+      "name": "Pig",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 49,
+      "isHorizontal": false,
+      "icon": "icons/cards/pig.png"
+    },
+    {
+      "id": "pufferfish",
+      "name": "Pufferfish",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 50,
+      "isHorizontal": false,
+      "icon": "icons/cards/pufferfish.png"
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 51,
+      "isHorizontal": false,
+      "icon": "icons/cards/rabbit.png"
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 52,
+      "isHorizontal": false,
+      "icon": "icons/cards/sheep.png"
+    },
+    {
+      "id": "squid",
+      "name": "Squid",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 53,
+      "isHorizontal": false,
+      "icon": "icons/cards/squid.png"
+    },
+    {
+      "id": "strider",
+      "name": "Strider",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 54,
+      "isHorizontal": false,
+      "icon": "icons/cards/strider.png"
+    },
+    {
+      "id": "tropical_fish",
+      "name": "Tropical Fish",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 55,
+      "isHorizontal": false,
+      "icon": "icons/cards/tropical_fish.png"
+    },
+    {
+      "id": "turtle",
+      "name": "Sea Turtle",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 56,
+      "isHorizontal": false,
+      "icon": "icons/cards/turtle.png"
+    },
+    {
+      "id": "villager",
+      "name": "Plains Villager",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 57,
+      "isHorizontal": false,
+      "icon": "icons/cards/villager.png"
+    },
+    {
+      "id": "wandering_trader",
+      "name": "Wandering Trader",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 58,
+      "isHorizontal": false,
+      "icon": "icons/cards/wandering_trader.png"
+    },
+    {
+      "id": "bee",
+      "name": "Honey Bee",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 59,
+      "isHorizontal": false,
+      "icon": "icons/cards/bee.png"
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 60,
+      "isHorizontal": false,
+      "icon": "icons/cards/spider.png"
+    },
+    {
+      "id": "dolphin",
+      "name": "Dolphin",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 61,
+      "isHorizontal": false,
+      "icon": "icons/cards/dolphin.png"
+    },
+    {
+      "id": "enderman",
+      "name": "Enderman",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 62,
+      "isHorizontal": false,
+      "icon": "icons/cards/enderman.png"
+    },
+    {
+      "id": "goat",
+      "name": "Goat",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 63,
+      "isHorizontal": false,
+      "icon": "icons/cards/goat.png"
+    },
+    {
+      "id": "iron_golem",
+      "name": "Iron Golem",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 64,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_golem.png"
+    },
+    {
+      "id": "llama",
+      "name": "Llama",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 65,
+      "isHorizontal": false,
+      "icon": "icons/cards/llama.png"
+    },
+    {
+      "id": "panda",
+      "name": "Panda",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 66,
+      "isHorizontal": false,
+      "icon": "icons/cards/panda.png"
+    },
+    {
+      "id": "piglin",
+      "name": "Piglin",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 67,
+      "isHorizontal": false,
+      "icon": "icons/cards/piglin.png"
+    },
+    {
+      "id": "polar_bear",
+      "name": "Polar Bear",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 68,
+      "isHorizontal": false,
+      "icon": "icons/cards/polar_bear.png"
+    },
+    {
+      "id": "snow_golem",
+      "name": "Snow Golem",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 69,
+      "isHorizontal": false,
+      "icon": "icons/cards/snow_golem.png"
+    },
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 70,
+      "isHorizontal": false,
+      "icon": "icons/cards/wolf.png"
+    },
+    {
+      "id": "axolotl",
+      "name": "Axolotl",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "RARE",
+      "setNumber": 71,
+      "isHorizontal": false,
+      "icon": "icons/cards/axolotl.png"
+    },
+    {
+      "id": "bat",
+      "name": "Bat",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 72,
+      "isHorizontal": false,
+      "icon": "icons/cards/bat.png"
+    },
+    {
+      "id": "blaze",
+      "name": "Blaze",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 73,
+      "isHorizontal": false,
+      "icon": "icons/cards/blaze.png"
+    },
+    {
+      "id": "cave_spider",
+      "name": "Cave Spider",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 74,
+      "isHorizontal": false,
+      "icon": "icons/cards/cave_spider.png"
+    },
+    {
+      "id": "creeper",
+      "name": "Creeper",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 75,
+      "isHorizontal": false,
+      "icon": "icons/cards/creeper.png"
+    },
+    {
+      "id": "drowned",
+      "name": "Drowned",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 76,
+      "isHorizontal": false,
+      "icon": "icons/cards/drowned.png"
+    },
+    {
+      "id": "elder_guardian",
+      "name": "Elder Guardian",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "EPIC",
+      "setNumber": 77,
+      "isHorizontal": false,
+      "icon": "icons/cards/elder_guardian.png"
+    },
+    {
+      "id": "endermite",
+      "name": "Endermite",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 78,
+      "isHorizontal": false,
+      "icon": "icons/cards/endermite.png"
+    },
+    {
+      "id": "evoker",
+      "name": "Evoker",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "RARE",
+      "setNumber": 79,
+      "isHorizontal": false,
+      "icon": "icons/cards/evoker.png"
+    },
+    {
+      "id": "ghast",
+      "name": "Ghast",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 80,
+      "isHorizontal": false,
+      "icon": "icons/cards/ghast.png"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 81,
+      "isHorizontal": false,
+      "icon": "icons/cards/guardian.png"
+    },
+    {
+      "id": "hoglin",
+      "name": "Hoglin",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 82,
+      "isHorizontal": false,
+      "icon": "icons/cards/hoglin.png"
+    },
+    {
+      "id": "husk",
+      "name": "Husk",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 83,
+      "isHorizontal": false,
+      "icon": "icons/cards/husk.png"
+    },
+    {
+      "id": "magma_cube",
+      "name": "Magma Cube",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 84,
+      "isHorizontal": false,
+      "icon": "icons/cards/magma_cube.png"
+    },
+    {
+      "id": "phantom",
+      "name": "Phantom",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 85,
+      "isHorizontal": false,
+      "icon": "icons/cards/phantom.png"
+    },
+    {
+      "id": "piglin_brute",
+      "name": "Piglin Brute",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 86,
+      "isHorizontal": false,
+      "icon": "icons/cards/piglin_brute.png"
+    },
+    {
+      "id": "pillager",
+      "name": "Pillager",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 87,
+      "isHorizontal": false,
+      "icon": "icons/cards/pillager.png"
+    },
+    {
+      "id": "ravager",
+      "name": "Ravager",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "RARE",
+      "setNumber": 88,
+      "isHorizontal": false,
+      "icon": "icons/cards/ravager.png"
+    },
+    {
+      "id": "shulker",
+      "name": "Shulker",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 89,
+      "isHorizontal": false,
+      "icon": "icons/cards/shulker.png"
+    },
+    {
+      "id": "silverfish",
+      "name": "Silverfish",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 90,
+      "isHorizontal": false,
+      "icon": "icons/cards/silverfish.png"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 91,
+      "isHorizontal": false,
+      "icon": "icons/cards/skeleton.png"
+    },
+    {
+      "id": "slime",
+      "name": "Slime",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 92,
+      "isHorizontal": false,
+      "icon": "icons/cards/slime.png"
+    },
+    {
+      "id": "stray",
+      "name": "Stray",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 93,
+      "isHorizontal": false,
+      "icon": "icons/cards/stray.png"
+    },
+    {
+      "id": "vex",
+      "name": "Vex",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 94,
+      "isHorizontal": false,
+      "icon": "icons/cards/vex.png"
+    },
+    {
+      "id": "vindicator",
+      "name": "Vindicator",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 95,
+      "isHorizontal": false,
+      "icon": "icons/cards/vindicator.png"
+    },
+    {
+      "id": "witch",
+      "name": "Witch",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "RARE",
+      "setNumber": 96,
+      "isHorizontal": false,
+      "icon": "icons/cards/witch.png"
+    },
+    {
+      "id": "wither_skeleton",
+      "name": "Wither Skeleton",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 97,
+      "isHorizontal": false,
+      "icon": "icons/cards/wither_skeleton.png"
+    },
+    {
+      "id": "zoglin",
+      "name": "Zoglin",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 98,
+      "isHorizontal": false,
+      "icon": "icons/cards/zoglin.png"
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 99,
+      "isHorizontal": false,
+      "icon": "icons/cards/zombie.png"
+    },
+    {
+      "id": "zombie_villager",
+      "name": "Zombie Villager",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 100,
+      "isHorizontal": false,
+      "icon": "icons/cards/zombie_villager.png"
+    },
+    {
+      "id": "zombified_piglin",
+      "name": "Zombified Piglin",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 101,
+      "isHorizontal": false,
+      "icon": "icons/cards/zombified_piglin.png"
+    },
+    {
+      "id": "wither",
+      "name": "The Wither",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "LEGENDARY",
+      "setNumber": 102,
+      "isHorizontal": false,
+      "icon": "icons/cards/wither.png"
+    },
+    {
+      "id": "warden",
+      "name": "The Warden",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "MYTHIC",
+      "setNumber": 103,
+      "isHorizontal": false,
+      "icon": "icons/cards/warden.png"
+    },
+    {
+      "id": "ender_dragon",
+      "name": "Ender Dragon",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "MYTHIC",
+      "setNumber": 104,
+      "isHorizontal": false,
+      "icon": "icons/cards/ender_dragon.png"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 105,
+      "isHorizontal": false,
+      "icon": "icons/cards/apple.png"
+    },
+    {
+      "id": "golden_apple",
+      "name": "Golden Apple",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "RARE",
+      "setNumber": 106,
+      "isHorizontal": false,
+      "icon": "icons/cards/golden_apple.png"
+    },
+    {
+      "id": "enchanted_golden_apple",
+      "name": "Enchanted Golden Apple",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "EPIC",
+      "setNumber": 107,
+      "isHorizontal": false,
+      "icon": "icons/cards/enchanted_golden_apple.png"
+    },
+    {
+      "id": "bread",
+      "name": "Fresh Bread",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 108,
+      "isHorizontal": false,
+      "icon": "icons/cards/bread.png"
+    },
+    {
+      "id": "porkchop",
+      "name": "Raw Porkchop",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 109,
+      "isHorizontal": false,
+      "icon": "icons/cards/porkchop.png"
+    },
+    {
+      "id": "cooked_porkchop",
+      "name": "Cooked Porkchop",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 110,
+      "isHorizontal": false,
+      "icon": "icons/cards/cooked_porkchop.png"
+    },
+    {
+      "id": "beef",
+      "name": "Raw Beef",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 111,
+      "isHorizontal": false,
+      "icon": "icons/cards/beef.png"
+    },
+    {
+      "id": "cooked_beef",
+      "name": "Cooked Steak",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 112,
+      "isHorizontal": false,
+      "icon": "icons/cards/cooked_beef.png"
+    },
+    {
+      "id": "chicken_meat",
+      "name": "Raw Chicken",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 113,
+      "isHorizontal": false,
+      "icon": "icons/cards/chicken_meat.png"
+    },
+    {
+      "id": "cooked_chicken",
+      "name": "Cooked Chicken",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 114,
+      "isHorizontal": false,
+      "icon": "icons/cards/cooked_chicken.png"
+    },
+    {
+      "id": "mutton",
+      "name": "Raw Mutton",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 115,
+      "isHorizontal": false,
+      "icon": "icons/cards/mutton.png"
+    },
+    {
+      "id": "cooked_mutton",
+      "name": "Cooked Mutton",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 116,
+      "isHorizontal": false,
+      "icon": "icons/cards/cooked_mutton.png"
+    },
+    {
+      "id": "melon_slice",
+      "name": "Juicy Melon Slice",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 117,
+      "isHorizontal": false,
+      "icon": "icons/cards/melon_slice.png"
+    },
+    {
+      "id": "sweet_berries",
+      "name": "Sweet Berries",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 118,
+      "isHorizontal": false,
+      "icon": "icons/cards/sweet_berries.png"
+    },
+    {
+      "id": "glow_berries",
+      "name": "Glow Berries",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "UNCOMMON",
+      "setNumber": 119,
+      "isHorizontal": false,
+      "icon": "icons/cards/glow_berries.png"
+    },
+    {
+      "id": "chorus_fruit",
+      "name": "Chorus Fruit",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "UNCOMMON",
+      "setNumber": 120,
+      "isHorizontal": false,
+      "icon": "icons/cards/chorus_fruit.png"
+    },
+    {
+      "id": "carrot",
+      "name": "Crisp Carrot",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 121,
+      "isHorizontal": false,
+      "icon": "icons/cards/carrot.png"
+    },
+    {
+      "id": "golden_carrot",
+      "name": "Golden Carrot",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "RARE",
+      "setNumber": 122,
+      "isHorizontal": false,
+      "icon": "icons/cards/golden_carrot.png"
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 123,
+      "isHorizontal": false,
+      "icon": "icons/cards/potato.png"
+    },
+    {
+      "id": "baked_potato",
+      "name": "Baked Potato",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 124,
+      "isHorizontal": false,
+      "icon": "icons/cards/baked_potato.png"
+    },
+    {
+      "id": "poisonous_potato",
+      "name": "Poisonous Potato",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "UNCOMMON",
+      "setNumber": 125,
+      "isHorizontal": false,
+      "icon": "icons/cards/poisonous_potato.png"
+    },
+    {
+      "id": "beetroot",
+      "name": "Beetroot",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 126,
+      "isHorizontal": false,
+      "icon": "icons/cards/beetroot.png"
+    },
+    {
+      "id": "beetroot_soup",
+      "name": "Beetroot Soup",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 127,
+      "isHorizontal": false,
+      "icon": "icons/cards/beetroot_soup.png"
+    },
+    {
+      "id": "mushroom_stew",
+      "name": "Mushroom Stew",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 128,
+      "isHorizontal": false,
+      "icon": "icons/cards/mushroom_stew.png"
+    },
+    {
+      "id": "rabbit_stew",
+      "name": "Rabbit Stew",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "UNCOMMON",
+      "setNumber": 129,
+      "isHorizontal": false,
+      "icon": "icons/cards/rabbit_stew.png"
+    },
+    {
+      "id": "suspicious_stew",
+      "name": "Suspicious Stew",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "UNCOMMON",
+      "setNumber": 130,
+      "isHorizontal": false,
+      "icon": "icons/cards/suspicious_stew.png"
+    },
+    {
+      "id": "cookie",
+      "name": "Chocolate Chip Cookie",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 131,
+      "isHorizontal": false,
+      "icon": "icons/cards/cookie.png"
+    },
+    {
+      "id": "cake",
+      "name": "Celebration Cake",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "UNCOMMON",
+      "setNumber": 132,
+      "isHorizontal": false,
+      "icon": "icons/cards/cake.png"
+    },
+    {
+      "id": "pumpkin_pie",
+      "name": "Harvest Pumpkin Pie",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 133,
+      "isHorizontal": false,
+      "icon": "icons/cards/pumpkin_pie.png"
+    },
+    {
+      "id": "honey_bottle",
+      "name": "Pure Honey Bottle",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "UNCOMMON",
+      "setNumber": 134,
+      "isHorizontal": false,
+      "icon": "icons/cards/honey_bottle.png"
+    },
+    {
+      "id": "dried_kelp",
+      "name": "Dried Kelp",
+      "category": "famous_foodstuff",
+      "categoryLabel": "Famous Foodstuff",
+      "rarity": "COMMON",
+      "setNumber": 135,
+      "isHorizontal": false,
+      "icon": "icons/cards/dried_kelp.png"
+    },
+    {
+      "id": "oak_sapling",
+      "name": "Oak Sapling",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 136,
+      "isHorizontal": false,
+      "icon": "icons/cards/oak_sapling.png"
+    },
+    {
+      "id": "spruce_sapling",
+      "name": "Spruce Sapling",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 137,
+      "isHorizontal": false,
+      "icon": "icons/cards/spruce_sapling.png"
+    },
+    {
+      "id": "birch_sapling",
+      "name": "Birch Sapling",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 138,
+      "isHorizontal": false,
+      "icon": "icons/cards/birch_sapling.png"
+    },
+    {
+      "id": "jungle_sapling",
+      "name": "Jungle Sapling",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 139,
+      "isHorizontal": false,
+      "icon": "icons/cards/jungle_sapling.png"
+    },
+    {
+      "id": "acacia_sapling",
+      "name": "Acacia Sapling",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 140,
+      "isHorizontal": false,
+      "icon": "icons/cards/acacia_sapling.png"
+    },
+    {
+      "id": "dark_oak_sapling",
+      "name": "Dark Oak Sapling",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 141,
+      "isHorizontal": false,
+      "icon": "icons/cards/dark_oak_sapling.png"
+    },
+    {
+      "id": "mangrove_propagule",
+      "name": "Mangrove Propagule",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 142,
+      "isHorizontal": false,
+      "icon": "icons/cards/mangrove_propagule.png"
+    },
+    {
+      "id": "cherry_sapling",
+      "name": "Cherry Blossom Sapling",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 143,
+      "isHorizontal": false,
+      "icon": "icons/cards/cherry_sapling.png"
+    },
+    {
+      "id": "dandelion",
+      "name": "Dandelion",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 144,
+      "isHorizontal": false,
+      "icon": "icons/cards/dandelion.png"
+    },
+    {
+      "id": "poppy",
+      "name": "Poppy",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 145,
+      "isHorizontal": false,
+      "icon": "icons/cards/poppy.png"
+    },
+    {
+      "id": "blue_orchid",
+      "name": "Blue Orchid",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 146,
+      "isHorizontal": false,
+      "icon": "icons/cards/blue_orchid.png"
+    },
+    {
+      "id": "allium",
+      "name": "Allium",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 147,
+      "isHorizontal": false,
+      "icon": "icons/cards/allium.png"
+    },
+    {
+      "id": "azure_bluet",
+      "name": "Azure Bluet",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 148,
+      "isHorizontal": false,
+      "icon": "icons/cards/azure_bluet.png"
+    },
+    {
+      "id": "red_tulip",
+      "name": "Red Tulip",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 149,
+      "isHorizontal": false,
+      "icon": "icons/cards/red_tulip.png"
+    },
+    {
+      "id": "orange_tulip",
+      "name": "Orange Tulip",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 150,
+      "isHorizontal": false,
+      "icon": "icons/cards/orange_tulip.png"
+    },
+    {
+      "id": "white_tulip",
+      "name": "White Tulip",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 151,
+      "isHorizontal": false,
+      "icon": "icons/cards/white_tulip.png"
+    },
+    {
+      "id": "pink_tulip",
+      "name": "Pink Tulip",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 152,
+      "isHorizontal": false,
+      "icon": "icons/cards/pink_tulip.png"
+    },
+    {
+      "id": "oxeye_daisy",
+      "name": "Oxeye Daisy",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 153,
+      "isHorizontal": false,
+      "icon": "icons/cards/oxeye_daisy.png"
+    },
+    {
+      "id": "cornflower",
+      "name": "Cornflower",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 154,
+      "isHorizontal": false,
+      "icon": "icons/cards/cornflower.png"
+    },
+    {
+      "id": "lily_of_the_valley",
+      "name": "Lily of the Valley",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 155,
+      "isHorizontal": false,
+      "icon": "icons/cards/lily_of_the_valley.png"
+    },
+    {
+      "id": "wither_rose",
+      "name": "Wither Rose",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "RARE",
+      "setNumber": 156,
+      "isHorizontal": false,
+      "icon": "icons/cards/wither_rose.png"
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 157,
+      "isHorizontal": false,
+      "icon": "icons/cards/sunflower.png"
+    },
+    {
+      "id": "spore_blossom",
+      "name": "Spore Blossom",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "RARE",
+      "setNumber": 158,
+      "isHorizontal": false,
+      "icon": "icons/cards/spore_blossom.png"
+    },
+    {
+      "id": "brown_mushroom",
+      "name": "Brown Mushroom",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 159,
+      "isHorizontal": false,
+      "icon": "icons/cards/brown_mushroom.png"
+    },
+    {
+      "id": "red_mushroom",
+      "name": "Red Mushroom",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 160,
+      "isHorizontal": false,
+      "icon": "icons/cards/red_mushroom.png"
+    },
+    {
+      "id": "crimson_fungus",
+      "name": "Crimson Fungus",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 161,
+      "isHorizontal": false,
+      "icon": "icons/cards/crimson_fungus.png"
+    },
+    {
+      "id": "warped_fungus",
+      "name": "Warped Fungus",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 162,
+      "isHorizontal": false,
+      "icon": "icons/cards/warped_fungus.png"
+    },
+    {
+      "id": "sugar_cane",
+      "name": "Sugar Cane",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 163,
+      "isHorizontal": false,
+      "icon": "icons/cards/sugar_cane.png"
+    },
+    {
+      "id": "cactus",
+      "name": "Desert Cactus",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 164,
+      "isHorizontal": false,
+      "icon": "icons/cards/cactus.png"
+    },
+    {
+      "id": "bamboo",
+      "name": "Bamboo Shoot",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 165,
+      "isHorizontal": false,
+      "icon": "icons/cards/bamboo.png"
+    },
+    {
+      "id": "lily_pad",
+      "name": "Lily Pad",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 166,
+      "isHorizontal": false,
+      "icon": "icons/cards/lily_pad.png"
+    },
+    {
+      "id": "moss_block",
+      "name": "Lush Moss",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "COMMON",
+      "setNumber": 167,
+      "isHorizontal": false,
+      "icon": "icons/cards/moss_block.png"
+    },
+    {
+      "id": "sea_pickle",
+      "name": "Sea Pickle",
+      "category": "fascinating_flora",
+      "categoryLabel": "Fascinating Flora",
+      "rarity": "UNCOMMON",
+      "setNumber": 168,
+      "isHorizontal": false,
+      "icon": "icons/cards/sea_pickle.png"
+    },
+    {
+      "id": "wooden_sword",
+      "name": "Wooden Training Sword",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 169,
+      "isHorizontal": false,
+      "icon": "icons/cards/wooden_sword.png"
+    },
+    {
+      "id": "stone_sword",
+      "name": "Stone Broadsword",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 170,
+      "isHorizontal": false,
+      "icon": "icons/cards/stone_sword.png"
+    },
+    {
+      "id": "iron_sword",
+      "name": "Iron Longsword",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 171,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_sword.png"
+    },
+    {
+      "id": "golden_sword",
+      "name": "Golden Rapier",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "UNCOMMON",
+      "setNumber": 172,
+      "isHorizontal": false,
+      "icon": "icons/cards/golden_sword.png"
+    },
+    {
+      "id": "diamond_sword",
+      "name": "Diamond Blade",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 173,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_sword.png"
+    },
+    {
+      "id": "netherite_sword",
+      "name": "Netherite Sword",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 174,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_sword.png"
+    },
+    {
+      "id": "wooden_pickaxe",
+      "name": "Wooden Pickaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 175,
+      "isHorizontal": false,
+      "icon": "icons/cards/wooden_pickaxe.png"
+    },
+    {
+      "id": "stone_pickaxe",
+      "name": "Stone Pickaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 176,
+      "isHorizontal": false,
+      "icon": "icons/cards/stone_pickaxe.png"
+    },
+    {
+      "id": "iron_pickaxe",
+      "name": "Iron Pickaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 177,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_pickaxe.png"
+    },
+    {
+      "id": "golden_pickaxe",
+      "name": "Golden Pickaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "UNCOMMON",
+      "setNumber": 178,
+      "isHorizontal": false,
+      "icon": "icons/cards/golden_pickaxe.png"
+    },
+    {
+      "id": "diamond_pickaxe",
+      "name": "Diamond Pickaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 179,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_pickaxe.png"
+    },
+    {
+      "id": "netherite_pickaxe",
+      "name": "Netherite Pickaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 180,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_pickaxe.png"
+    },
+    {
+      "id": "diamond_axe",
+      "name": "Diamond Battleaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 181,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_axe.png"
+    },
+    {
+      "id": "netherite_axe",
+      "name": "Netherite Battleaxe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 182,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_axe.png"
+    },
+    {
+      "id": "diamond_shovel",
+      "name": "Diamond Excavator",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 183,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_shovel.png"
+    },
+    {
+      "id": "diamond_hoe",
+      "name": "Diamond Scythe",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 184,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_hoe.png"
+    },
+    {
+      "id": "iron_helmet",
+      "name": "Iron Knight Greathelm",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 185,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_helmet.png"
+    },
+    {
+      "id": "iron_chestplate",
+      "name": "Iron Knight Cuirass",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 186,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_chestplate.png"
+    },
+    {
+      "id": "iron_leggings",
+      "name": "Iron Knight Greaves",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 187,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_leggings.png"
+    },
+    {
+      "id": "iron_boots",
+      "name": "Iron Knight Sabatons",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 188,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_boots.png"
+    },
+    {
+      "id": "diamond_helmet",
+      "name": "Diamond Crown",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 189,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_helmet.png"
+    },
+    {
+      "id": "diamond_chestplate",
+      "name": "Diamond Chestplate",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 190,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_chestplate.png"
+    },
+    {
+      "id": "diamond_leggings",
+      "name": "Diamond Leggings",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 191,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_leggings.png"
+    },
+    {
+      "id": "diamond_boots",
+      "name": "Diamond Greaves",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 192,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond_boots.png"
+    },
+    {
+      "id": "netherite_helmet",
+      "name": "Netherite Hellplate Helm",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 193,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_helmet.png"
+    },
+    {
+      "id": "netherite_chestplate",
+      "name": "Netherite Hellplate Cuirass",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 194,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_chestplate.png"
+    },
+    {
+      "id": "netherite_leggings",
+      "name": "Netherite Hellplate Greaves",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 195,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_leggings.png"
+    },
+    {
+      "id": "netherite_boots",
+      "name": "Netherite Hellplate Boots",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 196,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_boots.png"
+    },
+    {
+      "id": "shield",
+      "name": "Hardened Shield",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 197,
+      "isHorizontal": false,
+      "icon": "icons/cards/shield.png"
+    },
+    {
+      "id": "bow",
+      "name": "Ranger Longbow",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "COMMON",
+      "setNumber": 198,
+      "isHorizontal": false,
+      "icon": "icons/cards/bow.png"
+    },
+    {
+      "id": "crossbow",
+      "name": "Heavy Crossbow",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "UNCOMMON",
+      "setNumber": 199,
+      "isHorizontal": false,
+      "icon": "icons/cards/crossbow.png"
+    },
+    {
+      "id": "trident",
+      "name": "Abyssal Trident",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "EPIC",
+      "setNumber": 200,
+      "isHorizontal": false,
+      "icon": "icons/cards/trident.png"
+    },
+    {
+      "id": "elytra",
+      "name": "Wings of the Void (Elytra)",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "LEGENDARY",
+      "setNumber": 201,
+      "isHorizontal": false,
+      "icon": "icons/cards/elytra.png"
+    },
+    {
+      "id": "turtle_helmet",
+      "name": "Turtle Shell Helmet",
+      "category": "grindy_gear",
+      "categoryLabel": "Grindy Gear",
+      "rarity": "RARE",
+      "setNumber": 202,
+      "isHorizontal": false,
+      "icon": "icons/cards/turtle_helmet.png"
+    },
+    {
+      "id": "redstone_dust",
+      "name": "Redstone Flux Dust",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 203,
+      "isHorizontal": false,
+      "icon": "icons/cards/redstone_dust.png"
+    },
+    {
+      "id": "redstone_torch",
+      "name": "Redstone Torch",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 204,
+      "isHorizontal": false,
+      "icon": "icons/cards/redstone_torch.png"
+    },
+    {
+      "id": "redstone_block",
+      "name": "Redstone Energy Block",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 205,
+      "isHorizontal": false,
+      "icon": "icons/cards/redstone_block.png"
+    },
+    {
+      "id": "repeater",
+      "name": "Pulse Repeater",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 206,
+      "isHorizontal": false,
+      "icon": "icons/cards/repeater.png"
+    },
+    {
+      "id": "comparator",
+      "name": "Signal Comparator",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 207,
+      "isHorizontal": false,
+      "icon": "icons/cards/comparator.png"
+    },
+    {
+      "id": "target",
+      "name": "Target Bullseye Block",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 208,
+      "isHorizontal": false,
+      "icon": "icons/cards/target.png"
+    },
+    {
+      "id": "lever",
+      "name": "Mechanic Switch Lever",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 209,
+      "isHorizontal": false,
+      "icon": "icons/cards/lever.png"
+    },
+    {
+      "id": "piston",
+      "name": "Mechanical Piston",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 210,
+      "isHorizontal": false,
+      "icon": "icons/cards/piston.png"
+    },
+    {
+      "id": "sticky_piston",
+      "name": "Slime Sticky Piston",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 211,
+      "isHorizontal": false,
+      "icon": "icons/cards/sticky_piston.png"
+    },
+    {
+      "id": "dispenser",
+      "name": "Automated Dispenser",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 212,
+      "isHorizontal": false,
+      "icon": "icons/cards/dispenser.png"
+    },
+    {
+      "id": "dropper",
+      "name": "Precision Dropper",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 213,
+      "isHorizontal": false,
+      "icon": "icons/cards/dropper.png"
+    },
+    {
+      "id": "observer",
+      "name": "State Observer",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 214,
+      "isHorizontal": false,
+      "icon": "icons/cards/observer.png"
+    },
+    {
+      "id": "hopper",
+      "name": "Funnel Hopper",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 215,
+      "isHorizontal": false,
+      "icon": "icons/cards/hopper.png"
+    },
+    {
+      "id": "daylight_detector",
+      "name": "Solar Daylight Detector",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 216,
+      "isHorizontal": false,
+      "icon": "icons/cards/daylight_detector.png"
+    },
+    {
+      "id": "tnt",
+      "name": "Explosive Dynamite TNT",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 217,
+      "isHorizontal": false,
+      "icon": "icons/cards/tnt.png"
+    },
+    {
+      "id": "rail",
+      "name": "Iron Railway",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 218,
+      "isHorizontal": false,
+      "icon": "icons/cards/rail.png"
+    },
+    {
+      "id": "powered_rail",
+      "name": "Electrified Speed Rail",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 219,
+      "isHorizontal": false,
+      "icon": "icons/cards/powered_rail.png"
+    },
+    {
+      "id": "minecart",
+      "name": "Steel Minecart",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 220,
+      "isHorizontal": false,
+      "icon": "icons/cards/minecart.png"
+    },
+    {
+      "id": "clock",
+      "name": "Chrono Clock",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 221,
+      "isHorizontal": false,
+      "icon": "icons/cards/clock.png"
+    },
+    {
+      "id": "compass",
+      "name": "Magnetic Compass",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 222,
+      "isHorizontal": false,
+      "icon": "icons/cards/compass.png"
+    },
+    {
+      "id": "recovery_compass",
+      "name": "Echo Recovery Compass",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "RARE",
+      "setNumber": 223,
+      "isHorizontal": false,
+      "icon": "icons/cards/recovery_compass.png"
+    },
+    {
+      "id": "spyglass",
+      "name": "Brass Spyglass",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "UNCOMMON",
+      "setNumber": 224,
+      "isHorizontal": false,
+      "icon": "icons/cards/spyglass.png"
+    },
+    {
+      "id": "lightning_rod",
+      "name": "Copper Lightning Rod",
+      "category": "tinkers_toolbox",
+      "categoryLabel": "Tinkers Toolbox",
+      "rarity": "COMMON",
+      "setNumber": 225,
+      "isHorizontal": false,
+      "icon": "icons/cards/lightning_rod.png"
+    },
+    {
+      "id": "prismarine_shard",
+      "name": "Prismarine Shard",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 226,
+      "isHorizontal": false,
+      "icon": "icons/cards/prismarine_shard.png"
+    },
+    {
+      "id": "prismarine_crystals",
+      "name": "Prismarine Crystals",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 227,
+      "isHorizontal": false,
+      "icon": "icons/cards/prismarine_crystals.png"
+    },
+    {
+      "id": "sea_lantern",
+      "name": "Luminescent Sea Lantern",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "RARE",
+      "setNumber": 228,
+      "isHorizontal": false,
+      "icon": "icons/cards/sea_lantern.png"
+    },
+    {
+      "id": "sponge",
+      "name": "Dry Sea Sponge",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "RARE",
+      "setNumber": 229,
+      "isHorizontal": false,
+      "icon": "icons/cards/sponge.png"
+    },
+    {
+      "id": "nautilus_shell",
+      "name": "Ancient Nautilus Shell",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "RARE",
+      "setNumber": 230,
+      "isHorizontal": false,
+      "icon": "icons/cards/nautilus_shell.png"
+    },
+    {
+      "id": "heart_of_the_sea",
+      "name": "Heart of the Sea",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "LEGENDARY",
+      "setNumber": 231,
+      "isHorizontal": false,
+      "icon": "icons/cards/heart_of_the_sea.png"
+    },
+    {
+      "id": "conduit",
+      "name": "Abyssal Conduit Core",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "EPIC",
+      "setNumber": 232,
+      "isHorizontal": false,
+      "icon": "icons/cards/conduit.png"
+    },
+    {
+      "id": "scute",
+      "name": "Turtle Scute Plate",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "UNCOMMON",
+      "setNumber": 233,
+      "isHorizontal": false,
+      "icon": "icons/cards/scute.png"
+    },
+    {
+      "id": "turtle_egg",
+      "name": "Sea Turtle Clutch",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "RARE",
+      "setNumber": 234,
+      "isHorizontal": false,
+      "icon": "icons/cards/turtle_egg.png"
+    },
+    {
+      "id": "water_bucket",
+      "name": "Crystal Water Bucket",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 235,
+      "isHorizontal": false,
+      "icon": "icons/cards/water_bucket.png"
+    },
+    {
+      "id": "axolotl_bucket",
+      "name": "Bucket of Axolotl",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "RARE",
+      "setNumber": 236,
+      "isHorizontal": false,
+      "icon": "icons/cards/axolotl_bucket.png"
+    },
+    {
+      "id": "tropical_fish_bucket",
+      "name": "Bucket of Tropical Fish",
+      "category": "opulent_oceans",
+      "categoryLabel": "Opulent Oceans",
+      "rarity": "COMMON",
+      "setNumber": 237,
+      "isHorizontal": false,
+      "icon": "icons/cards/tropical_fish_bucket.png"
+    },
+    {
+      "id": "netherrack",
+      "name": "Hellfire Netherrack",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 238,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherrack.png"
+    },
+    {
+      "id": "soul_sand",
+      "name": "Soul Sand",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 239,
+      "isHorizontal": false,
+      "icon": "icons/cards/soul_sand.png"
+    },
+    {
+      "id": "glowstone_dust",
+      "name": "Glowstone Dust",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 240,
+      "isHorizontal": false,
+      "icon": "icons/cards/glowstone_dust.png"
+    },
+    {
+      "id": "magma_block",
+      "name": "Magma Slag Block",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 241,
+      "isHorizontal": false,
+      "icon": "icons/cards/magma_block.png"
+    },
+    {
+      "id": "nether_wart",
+      "name": "Crimson Nether Wart",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 242,
+      "isHorizontal": false,
+      "icon": "icons/cards/nether_wart.png"
+    },
+    {
+      "id": "crying_obsidian",
+      "name": "Crying Void Obsidian",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 243,
+      "isHorizontal": false,
+      "icon": "icons/cards/crying_obsidian.png"
+    },
+    {
+      "id": "respawn_anchor",
+      "name": "Dimensional Respawn Anchor",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "EPIC",
+      "setNumber": 244,
+      "isHorizontal": false,
+      "icon": "icons/cards/respawn_anchor.png"
+    },
+    {
+      "id": "ancient_debris",
+      "name": "Ancient Debris Ore",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "EPIC",
+      "setNumber": 245,
+      "isHorizontal": false,
+      "icon": "icons/cards/ancient_debris.png"
+    },
+    {
+      "id": "netherite_scrap",
+      "name": "Refined Netherite Scrap",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 246,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_scrap.png"
+    },
+    {
+      "id": "netherite_ingot",
+      "name": "Forged Netherite Ingot",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "EPIC",
+      "setNumber": 247,
+      "isHorizontal": false,
+      "icon": "icons/cards/netherite_ingot.png"
+    },
+    {
+      "id": "blaze_rod",
+      "name": "Molten Blaze Rod",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 248,
+      "isHorizontal": false,
+      "icon": "icons/cards/blaze_rod.png"
+    },
+    {
+      "id": "ghast_tear",
+      "name": "Ethereal Ghast Tear",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 249,
+      "isHorizontal": false,
+      "icon": "icons/cards/ghast_tear.png"
+    },
+    {
+      "id": "magma_cream",
+      "name": "Magma Core Cream",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 250,
+      "isHorizontal": false,
+      "icon": "icons/cards/magma_cream.png"
+    },
+    {
+      "id": "ender_pearl",
+      "name": "Spatial Ender Pearl",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 251,
+      "isHorizontal": false,
+      "icon": "icons/cards/ender_pearl.png"
+    },
+    {
+      "id": "eye_of_ender",
+      "name": "Ocular Eye of Ender",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 252,
+      "isHorizontal": false,
+      "icon": "icons/cards/eye_of_ender.png"
+    },
+    {
+      "id": "end_stone",
+      "name": "Celestial End Stone",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "COMMON",
+      "setNumber": 253,
+      "isHorizontal": false,
+      "icon": "icons/cards/end_stone.png"
+    },
+    {
+      "id": "purpur_block",
+      "name": "Imperial Purpur Block",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 254,
+      "isHorizontal": false,
+      "icon": "icons/cards/purpur_block.png"
+    },
+    {
+      "id": "shulker_shell",
+      "name": "Void Shulker Shell",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 255,
+      "isHorizontal": false,
+      "icon": "icons/cards/shulker_shell.png"
+    },
+    {
+      "id": "dragon_breath",
+      "name": "Alchemical Dragon Breath",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 256,
+      "isHorizontal": false,
+      "icon": "icons/cards/dragon_breath.png"
+    },
+    {
+      "id": "sculk",
+      "name": "Deep Dark Sculk",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "UNCOMMON",
+      "setNumber": 257,
+      "isHorizontal": false,
+      "icon": "icons/cards/sculk.png"
+    },
+    {
+      "id": "echo_shard",
+      "name": "Resonating Echo Shard",
+      "category": "agonizing_abyss",
+      "categoryLabel": "Agonizing Abyss",
+      "rarity": "RARE",
+      "setNumber": 258,
+      "isHorizontal": false,
+      "icon": "icons/cards/echo_shard.png"
+    },
+    {
+      "id": "oak_planks",
+      "name": "Oak Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 259,
+      "isHorizontal": false,
+      "icon": "icons/cards/oak_planks.png"
+    },
+    {
+      "id": "spruce_planks",
+      "name": "Spruce Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 260,
+      "isHorizontal": false,
+      "icon": "icons/cards/spruce_planks.png"
+    },
+    {
+      "id": "birch_planks",
+      "name": "Birch Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 261,
+      "isHorizontal": false,
+      "icon": "icons/cards/birch_planks.png"
+    },
+    {
+      "id": "jungle_planks",
+      "name": "Jungle Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 262,
+      "isHorizontal": false,
+      "icon": "icons/cards/jungle_planks.png"
+    },
+    {
+      "id": "acacia_planks",
+      "name": "Acacia Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 263,
+      "isHorizontal": false,
+      "icon": "icons/cards/acacia_planks.png"
+    },
+    {
+      "id": "dark_oak_planks",
+      "name": "Dark Oak Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 264,
+      "isHorizontal": false,
+      "icon": "icons/cards/dark_oak_planks.png"
+    },
+    {
+      "id": "mangrove_planks",
+      "name": "Mangrove Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 265,
+      "isHorizontal": false,
+      "icon": "icons/cards/mangrove_planks.png"
+    },
+    {
+      "id": "cherry_planks",
+      "name": "Cherry Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 266,
+      "isHorizontal": false,
+      "icon": "icons/cards/cherry_planks.png"
+    },
+    {
+      "id": "bamboo_planks",
+      "name": "Bamboo Mosaic Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 267,
+      "isHorizontal": false,
+      "icon": "icons/cards/bamboo_planks.png"
+    },
+    {
+      "id": "crimson_planks",
+      "name": "Crimson Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 268,
+      "isHorizontal": false,
+      "icon": "icons/cards/crimson_planks.png"
+    },
+    {
+      "id": "warped_planks",
+      "name": "Warped Timber Planks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 269,
+      "isHorizontal": false,
+      "icon": "icons/cards/warped_planks.png"
+    },
+    {
+      "id": "stone_block",
+      "name": "Smooth Stone",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 270,
+      "isHorizontal": false,
+      "icon": "icons/cards/stone_block.png"
+    },
+    {
+      "id": "cobblestone",
+      "name": "Cobblestone",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 271,
+      "isHorizontal": false,
+      "icon": "icons/cards/cobblestone.png"
+    },
+    {
+      "id": "mossy_cobblestone",
+      "name": "Mossy Cobblestone",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 272,
+      "isHorizontal": false,
+      "icon": "icons/cards/mossy_cobblestone.png"
+    },
+    {
+      "id": "stone_bricks",
+      "name": "Chiseled Stone Bricks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 273,
+      "isHorizontal": false,
+      "icon": "icons/cards/stone_bricks.png"
+    },
+    {
+      "id": "mossy_stone_bricks",
+      "name": "Mossy Stone Bricks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 274,
+      "isHorizontal": false,
+      "icon": "icons/cards/mossy_stone_bricks.png"
+    },
+    {
+      "id": "cracked_stone_bricks",
+      "name": "Cracked Stone Bricks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 275,
+      "isHorizontal": false,
+      "icon": "icons/cards/cracked_stone_bricks.png"
+    },
+    {
+      "id": "bricks",
+      "name": "Clay Bricks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 276,
+      "isHorizontal": false,
+      "icon": "icons/cards/bricks.png"
+    },
+    {
+      "id": "mud_bricks",
+      "name": "Mud Bricks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 277,
+      "isHorizontal": false,
+      "icon": "icons/cards/mud_bricks.png"
+    },
+    {
+      "id": "granite",
+      "name": "Polished Granite",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 278,
+      "isHorizontal": false,
+      "icon": "icons/cards/granite.png"
+    },
+    {
+      "id": "diorite",
+      "name": "Polished Diorite",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 279,
+      "isHorizontal": false,
+      "icon": "icons/cards/diorite.png"
+    },
+    {
+      "id": "andesite",
+      "name": "Polished Andesite",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 280,
+      "isHorizontal": false,
+      "icon": "icons/cards/andesite.png"
+    },
+    {
+      "id": "deepslate_bricks",
+      "name": "Polished Deepslate Bricks",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 281,
+      "isHorizontal": false,
+      "icon": "icons/cards/deepslate_bricks.png"
+    },
+    {
+      "id": "calcite",
+      "name": "Calcite Block",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 282,
+      "isHorizontal": false,
+      "icon": "icons/cards/calcite.png"
+    },
+    {
+      "id": "tuff",
+      "name": "Tuff Stone Block",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 283,
+      "isHorizontal": false,
+      "icon": "icons/cards/tuff.png"
+    },
+    {
+      "id": "dripstone_block",
+      "name": "Dripstone Block",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 284,
+      "isHorizontal": false,
+      "icon": "icons/cards/dripstone_block.png"
+    },
+    {
+      "id": "terracotta",
+      "name": "Terracotta Block",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 285,
+      "isHorizontal": false,
+      "icon": "icons/cards/terracotta.png"
+    },
+    {
+      "id": "white_terracotta",
+      "name": "White Terracotta Block",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 286,
+      "isHorizontal": false,
+      "icon": "icons/cards/white_terracotta.png"
+    },
+    {
+      "id": "white_concrete",
+      "name": "White Concrete Block",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 287,
+      "isHorizontal": false,
+      "icon": "icons/cards/white_concrete.png"
+    },
+    {
+      "id": "obsidian",
+      "name": "Volcanic Obsidian",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 288,
+      "isHorizontal": false,
+      "icon": "icons/cards/obsidian.png"
+    },
+    {
+      "id": "glass",
+      "name": "Crystal Glass Pane",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 289,
+      "isHorizontal": false,
+      "icon": "icons/cards/glass.png"
+    },
+    {
+      "id": "tinted_glass",
+      "name": "Tinted Crystal Glass",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 290,
+      "isHorizontal": false,
+      "icon": "icons/cards/tinted_glass.png"
+    },
+    {
+      "id": "crafting_table",
+      "name": "Artisan Crafting Bench",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 291,
+      "isHorizontal": false,
+      "icon": "icons/cards/crafting_table.png"
+    },
+    {
+      "id": "furnace",
+      "name": "Smelting Furnace",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 292,
+      "isHorizontal": false,
+      "icon": "icons/cards/furnace.png"
+    },
+    {
+      "id": "blast_furnace",
+      "name": "Industrial Blast Furnace",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 293,
+      "isHorizontal": false,
+      "icon": "icons/cards/blast_furnace.png"
+    },
+    {
+      "id": "smoker",
+      "name": "Culinary Smoker",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 294,
+      "isHorizontal": false,
+      "icon": "icons/cards/smoker.png"
+    },
+    {
+      "id": "campfire",
+      "name": "Cozy Hearth Campfire",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 295,
+      "isHorizontal": false,
+      "icon": "icons/cards/campfire.png"
+    },
+    {
+      "id": "barrel",
+      "name": "Storage Barrel",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 296,
+      "isHorizontal": false,
+      "icon": "icons/cards/barrel.png"
+    },
+    {
+      "id": "chest",
+      "name": "Oak Treasure Chest",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 297,
+      "isHorizontal": false,
+      "icon": "icons/cards/chest.png"
+    },
+    {
+      "id": "ender_chest",
+      "name": "Interdimensional Ender Chest",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "RARE",
+      "setNumber": 298,
+      "isHorizontal": false,
+      "icon": "icons/cards/ender_chest.png"
+    },
+    {
+      "id": "bookshelf",
+      "name": "Scholarly Bookshelf",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 299,
+      "isHorizontal": false,
+      "icon": "icons/cards/bookshelf.png"
+    },
+    {
+      "id": "chiseled_bookshelf",
+      "name": "Chiseled Bookshelf",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 300,
+      "isHorizontal": false,
+      "icon": "icons/cards/chiseled_bookshelf.png"
+    },
+    {
+      "id": "lectern",
+      "name": "Lectern",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 301,
+      "isHorizontal": false,
+      "icon": "icons/cards/lectern.png"
+    },
+    {
+      "id": "jukebox",
+      "name": "Jukebox",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 302,
+      "isHorizontal": false,
+      "icon": "icons/cards/jukebox.png"
+    },
+    {
+      "id": "note_block",
+      "name": "Note Block",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 303,
+      "isHorizontal": false,
+      "icon": "icons/cards/note_block.png"
+    },
+    {
+      "id": "bell",
+      "name": "Golden Town Bell",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 304,
+      "isHorizontal": false,
+      "icon": "icons/cards/bell.png"
+    },
+    {
+      "id": "loom",
+      "name": "Weaving Loom",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 305,
+      "isHorizontal": false,
+      "icon": "icons/cards/loom.png"
+    },
+    {
+      "id": "cartography_table",
+      "name": "Cartography Table",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 306,
+      "isHorizontal": false,
+      "icon": "icons/cards/cartography_table.png"
+    },
+    {
+      "id": "fletching_table",
+      "name": "Fletching Table",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 307,
+      "isHorizontal": false,
+      "icon": "icons/cards/fletching_table.png"
+    },
+    {
+      "id": "smithing_table",
+      "name": "Smithing Table",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 308,
+      "isHorizontal": false,
+      "icon": "icons/cards/smithing_table.png"
+    },
+    {
+      "id": "grindstone",
+      "name": "Grindstone",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 309,
+      "isHorizontal": false,
+      "icon": "icons/cards/grindstone.png"
+    },
+    {
+      "id": "stonecutter",
+      "name": "Stonecutter",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 310,
+      "isHorizontal": false,
+      "icon": "icons/cards/stonecutter.png"
+    },
+    {
+      "id": "enchanting_table",
+      "name": "Arcane Enchanting Table",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "EPIC",
+      "setNumber": 311,
+      "isHorizontal": false,
+      "icon": "icons/cards/enchanting_table.png"
+    },
+    {
+      "id": "anvil",
+      "name": "Blacksmith Heavy Anvil",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 312,
+      "isHorizontal": false,
+      "icon": "icons/cards/anvil.png"
+    },
+    {
+      "id": "brewing_stand",
+      "name": "Alchemist Brewing Stand",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 313,
+      "isHorizontal": false,
+      "icon": "icons/cards/brewing_stand.png"
+    },
+    {
+      "id": "cauldron",
+      "name": "Iron Cauldron",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 314,
+      "isHorizontal": false,
+      "icon": "icons/cards/cauldron.png"
+    },
+    {
+      "id": "beacon",
+      "name": "Pyramid Beacon of Power",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "MYTHIC",
+      "setNumber": 315,
+      "isHorizontal": false,
+      "icon": "icons/cards/beacon.png"
+    },
+    {
+      "id": "lantern",
+      "name": "Warm Brass Lantern",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 316,
+      "isHorizontal": false,
+      "icon": "icons/cards/lantern.png"
+    },
+    {
+      "id": "soul_lantern",
+      "name": "Soulfire Lantern",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "UNCOMMON",
+      "setNumber": 317,
+      "isHorizontal": false,
+      "icon": "icons/cards/soul_lantern.png"
+    },
+    {
+      "id": "candle",
+      "name": "Wax Candle",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 318,
+      "isHorizontal": false,
+      "icon": "icons/cards/candle.png"
+    },
+    {
+      "id": "red_bed",
+      "name": "Crimson Wool Bed",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 319,
+      "isHorizontal": false,
+      "icon": "icons/cards/red_bed.png"
+    },
+    {
+      "id": "painting",
+      "name": "Gallery Painting",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 320,
+      "isHorizontal": false,
+      "icon": "icons/cards/painting.png"
+    },
+    {
+      "id": "item_frame",
+      "name": "Item Frame",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 321,
+      "isHorizontal": false,
+      "icon": "icons/cards/item_frame.png"
+    },
+    {
+      "id": "flower_pot",
+      "name": "Terracotta Flower Pot",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 322,
+      "isHorizontal": false,
+      "icon": "icons/cards/flower_pot.png"
+    },
+    {
+      "id": "ladder",
+      "name": "Oak Ladder",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 323,
+      "isHorizontal": false,
+      "icon": "icons/cards/ladder.png"
+    },
+    {
+      "id": "iron_bars",
+      "name": "Reinforced Iron Bars",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 324,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_bars.png"
+    },
+    {
+      "id": "chain",
+      "name": "Forged Steel Chain",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "COMMON",
+      "setNumber": 325,
+      "isHorizontal": false,
+      "icon": "icons/cards/chain.png"
+    },
+    {
+      "id": "end_rod",
+      "name": "Luminescent End Rod",
+      "category": "integral_interior",
+      "categoryLabel": "Integral Interior",
+      "rarity": "RARE",
+      "setNumber": 326,
+      "isHorizontal": false,
+      "icon": "icons/cards/end_rod.png"
+    },
+    {
+      "id": "coal",
+      "name": "Anthracite Coal",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "COMMON",
+      "setNumber": 327,
+      "isHorizontal": false,
+      "icon": "icons/cards/coal.png"
+    },
+    {
+      "id": "raw_iron",
+      "name": "Raw Iron Chunk",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "COMMON",
+      "setNumber": 328,
+      "isHorizontal": false,
+      "icon": "icons/cards/raw_iron.png"
+    },
+    {
+      "id": "iron_ingot",
+      "name": "Refined Iron Ingot",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "COMMON",
+      "setNumber": 329,
+      "isHorizontal": false,
+      "icon": "icons/cards/iron_ingot.png"
+    },
+    {
+      "id": "raw_copper",
+      "name": "Raw Copper Ore",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "COMMON",
+      "setNumber": 330,
+      "isHorizontal": false,
+      "icon": "icons/cards/raw_copper.png"
+    },
+    {
+      "id": "copper_ingot",
+      "name": "Burnished Copper Ingot",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "COMMON",
+      "setNumber": 331,
+      "isHorizontal": false,
+      "icon": "icons/cards/copper_ingot.png"
+    },
+    {
+      "id": "raw_gold",
+      "name": "Raw Gold Nugget Vein",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "UNCOMMON",
+      "setNumber": 332,
+      "isHorizontal": false,
+      "icon": "icons/cards/raw_gold.png"
+    },
+    {
+      "id": "gold_ingot",
+      "name": "Pure Gold Bullion",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "UNCOMMON",
+      "setNumber": 333,
+      "isHorizontal": false,
+      "icon": "icons/cards/gold_ingot.png"
+    },
+    {
+      "id": "diamond",
+      "name": "Flawless Brilliant Diamond",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "RARE",
+      "setNumber": 334,
+      "isHorizontal": false,
+      "icon": "icons/cards/diamond.png"
+    },
+    {
+      "id": "emerald",
+      "name": "Royal Velvet Emerald",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "RARE",
+      "setNumber": 335,
+      "isHorizontal": false,
+      "icon": "icons/cards/emerald.png"
+    },
+    {
+      "id": "lapis_lazuli",
+      "name": "Celestial Lapis Lazuli",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "COMMON",
+      "setNumber": 336,
+      "isHorizontal": false,
+      "icon": "icons/cards/lapis_lazuli.png"
+    },
+    {
+      "id": "amethyst_shard",
+      "name": "Glinting Amethyst Crystal",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "UNCOMMON",
+      "setNumber": 337,
+      "isHorizontal": false,
+      "icon": "icons/cards/amethyst_shard.png"
+    },
+    {
+      "id": "quartz",
+      "name": "Nether Crystal Quartz",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "COMMON",
+      "setNumber": 338,
+      "isHorizontal": false,
+      "icon": "icons/cards/quartz.png"
+    },
+    {
+      "id": "nether_star",
+      "name": "Cosmic Radiant Nether Star",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "LEGENDARY",
+      "setNumber": 339,
+      "isHorizontal": false,
+      "icon": "icons/cards/nether_star.png"
+    },
+    {
+      "id": "totem_of_undying",
+      "name": "Immortal Totem of Undying",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "EPIC",
+      "setNumber": 340,
+      "isHorizontal": false,
+      "icon": "icons/cards/totem_of_undying.png"
+    },
+    {
+      "id": "enchanted_book",
+      "name": "Grimoire of Enchantments",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "RARE",
+      "setNumber": 341,
+      "isHorizontal": false,
+      "icon": "icons/cards/enchanted_book.png"
+    },
+    {
+      "id": "name_tag",
+      "name": "Gilded Name Tag",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "UNCOMMON",
+      "setNumber": 342,
+      "isHorizontal": false,
+      "icon": "icons/cards/name_tag.png"
+    },
+    {
+      "id": "saddle",
+      "name": "Leather Travel Saddle",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "UNCOMMON",
+      "setNumber": 343,
+      "isHorizontal": false,
+      "icon": "icons/cards/saddle.png"
+    },
+    {
+      "id": "music_disc_pigstep",
+      "name": "Relic Vinyl (Pigstep)",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "EPIC",
+      "setNumber": 344,
+      "isHorizontal": false,
+      "icon": "icons/cards/music_disc_pigstep.png"
+    },
+    {
+      "id": "music_disc_otherside",
+      "name": "Relic Vinyl (Otherside)",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "RARE",
+      "setNumber": 345,
+      "isHorizontal": false,
+      "icon": "icons/cards/music_disc_otherside.png"
+    },
+    {
+      "id": "dragon_egg",
+      "name": "The Ender Dragon Egg",
+      "category": "typical_treasures",
+      "categoryLabel": "Typical Treasures",
+      "rarity": "MYTHIC",
+      "setNumber": 346,
+      "isHorizontal": false,
+      "icon": "icons/cards/dragon_egg.png"
+    },
+    {
+      "id": "egg",
+      "name": "Bird Egg",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 347,
+      "isHorizontal": false,
+      "icon": "icons/cards/egg.png"
+    },
+    {
+      "id": "feather",
+      "name": "Silken Feather",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 348,
+      "isHorizontal": false,
+      "icon": "icons/cards/feather.png"
+    },
+    {
+      "id": "leather",
+      "name": "Tanned Cow Leather",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 349,
+      "isHorizontal": false,
+      "icon": "icons/cards/leather.png"
+    },
+    {
+      "id": "rabbit_foot",
+      "name": "Lucky Rabbit Foot",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "RARE",
+      "setNumber": 350,
+      "isHorizontal": false,
+      "icon": "icons/cards/rabbit_foot.png"
+    },
+    {
+      "id": "bone",
+      "name": "Ancient Animal Bone",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 351,
+      "isHorizontal": false,
+      "icon": "icons/cards/bone.png"
+    },
+    {
+      "id": "string",
+      "name": "Spider Silk String",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 352,
+      "isHorizontal": false,
+      "icon": "icons/cards/string.png"
+    },
+    {
+      "id": "white_wool",
+      "name": "Fluffy Sheep Wool",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 353,
+      "isHorizontal": false,
+      "icon": "icons/cards/white_wool.png"
+    },
+    {
+      "id": "ink_sac",
+      "name": "Midnight Squid Ink Sac",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 354,
+      "isHorizontal": false,
+      "icon": "icons/cards/ink_sac.png"
+    },
+    {
+      "id": "glow_ink_sac",
+      "name": "Luminous Glow Ink Sac",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "UNCOMMON",
+      "setNumber": 355,
+      "isHorizontal": false,
+      "icon": "icons/cards/glow_ink_sac.png"
+    },
+    {
+      "id": "slime_ball",
+      "name": "Elastic Slimeball",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 356,
+      "isHorizontal": false,
+      "icon": "icons/cards/slime_ball.png"
+    },
+    {
+      "id": "honeycomb",
+      "name": "Golden Honeycomb",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 357,
+      "isHorizontal": false,
+      "icon": "icons/cards/honeycomb.png"
+    },
+    {
+      "id": "spider_eye",
+      "name": "Venomous Spider Eye",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 358,
+      "isHorizontal": false,
+      "icon": "icons/cards/spider_eye.png"
+    },
+    {
+      "id": "gunpowder",
+      "name": "Volatile Gunpowder",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 359,
+      "isHorizontal": false,
+      "icon": "icons/cards/gunpowder.png"
+    },
+    {
+      "id": "rotten_flesh",
+      "name": "Undead Rotten Flesh",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "COMMON",
+      "setNumber": 360,
+      "isHorizontal": false,
+      "icon": "icons/cards/rotten_flesh.png"
+    },
+    {
+      "id": "phantom_membrane",
+      "name": "Aerial Phantom Membrane",
+      "category": "fantastic_fauna",
+      "categoryLabel": "Fantastic Fauna",
+      "rarity": "RARE",
+      "setNumber": 361,
+      "isHorizontal": false,
+      "icon": "icons/cards/phantom_membrane.png"
+    }
+  ],
+  "titles": [
+    {
+      "id": "dragon_slayer",
+      "displayName": "Dragon Slayer",
+      "rarity": "MYTHIC",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Obtained by slaying the mythical Ender Dragon.",
+      "passiveBonus": "+5% Fire Damage & Fire Resistance"
+    },
+    {
+      "id": "ashen_one",
+      "displayName": "The Ashen One",
+      "rarity": "MYTHIC",
+      "color": "DARK_RED",
+      "unlockCondition": "Obtained by vanquishing the Wither in mortal combat.",
+      "passiveBonus": "+5% Wither Resistance, +3% Armor Pen"
+    },
+    {
+      "id": "deep_conqueror",
+      "displayName": "Deep Ocean Conqueror",
+      "rarity": "EPIC",
+      "color": "DARK_AQUA",
+      "unlockCondition": "Obtained by conquering an Ocean Monument and slaying the Elder Guardian.",
+      "passiveBonus": "+10% Swimming Speed, +5% Cold Damage"
+    },
+    {
+      "id": "abyssal_warden",
+      "displayName": "Abyssal Warden",
+      "rarity": "MYTHIC",
+      "color": "DARK_PURPLE",
+      "unlockCondition": "Obtained by felling the terrifying Warden in the Ancient City.",
+      "passiveBonus": "+5% Darkness Evasion, +5 Max Health"
+    },
+    {
+      "id": "celestial_ascendant",
+      "displayName": "Celestial Ascendant",
+      "rarity": "LEGENDARY",
+      "color": "GOLD",
+      "unlockCondition": "Master of the 2,290-Node Constellation Skill Tree.",
+      "passiveBonus": "+50 Max Mana, +5% Crit Multiplier"
+    },
+    {
+      "id": "void_archmage",
+      "displayName": "Void Archmage",
+      "rarity": "LEGENDARY",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Master of all 6 Spell Schools and 8 PoE Support Links.",
+      "passiveBonus": "+10% Spell Damage, +5% Cooldown Reduction"
+    },
+    {
+      "id": "grand_alchemist",
+      "displayName": "Grand Alchemist",
+      "rarity": "EPIC",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Master Alchemist capable of brewing 5-Star Divine Elixirs.",
+      "passiveBonus": "+25% Potion Duration & Potency"
+    },
+    {
+      "id": "mythic_blacksmith",
+      "displayName": "Mythic Blacksmith",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Master Smith capable of forging 5-Star pristine gear.",
+      "passiveBonus": "-20% Repair Costs, +5% Armor"
+    },
+    {
+      "id": "grand_angler",
+      "displayName": "Master of the Seas",
+      "rarity": "EPIC",
+      "color": "AQUA",
+      "unlockCondition": "Grand Angler capable of catching mythical marine leviathans.",
+      "passiveBonus": "+20% Fishing Luck & Bite Speed"
+    },
+    {
+      "id": "grand_harvester",
+      "displayName": "Grand Botanist",
+      "rarity": "EPIC",
+      "color": "GREEN",
+      "unlockCondition": "Master Botanist cultivating 5-Star miracle crops.",
+      "passiveBonus": "+25% Crop Harvest Yield"
+    },
+    {
+      "id": "grand_miner",
+      "displayName": "Deep Delver",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Master Miner extracting pristine geodes and rare gems.",
+      "passiveBonus": "+20% Double Ore Drop Chance"
+    },
+    {
+      "id": "stormbringer",
+      "displayName": "Stormbringer",
+      "rarity": "EPIC",
+      "color": "YELLOW",
+      "unlockCondition": "Attuned to the celestial tempests and thunderbolts.",
+      "passiveBonus": "+5% Lightning Damage, +3% Move Speed"
+    },
+    {
+      "id": "blood_sovereign",
+      "displayName": "Blood Sovereign",
+      "rarity": "EPIC",
+      "color": "DARK_RED",
+      "unlockCondition": "Master of life draining and vampiric combat arts.",
+      "passiveBonus": "+4% Lifesteal on all melee & spells"
+    },
+    {
+      "id": "immortal_gladiator",
+      "displayName": "Immortal Champion",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Slain hundreds of dungeon beasts without tasting defeat.",
+      "passiveBonus": "+3% Physical Damage, +5% Health Regen"
+    },
+    {
+      "id": "ancient_scholar",
+      "displayName": "Ancient Scholar",
+      "rarity": "RARE",
+      "color": "BLUE",
+      "unlockCondition": "Deciphered ancient inscriptions and forgotten tablets.",
+      "passiveBonus": "+10% Inscribing Speed, +15 Max Mana"
+    },
+    {
+      "id": "dungeon_crawler",
+      "displayName": "Dungeon Marauder",
+      "rarity": "RARE",
+      "color": "DARK_GREEN",
+      "unlockCondition": "Conquered multiple underground dungeons and catacombs.",
+      "passiveBonus": "+10% Dungeon Loot Beam Quality"
+    },
+    {
+      "id": "relic_hunter",
+      "displayName": "Relic Hunter",
+      "rarity": "RARE",
+      "color": "GOLD",
+      "unlockCondition": "Excavated rare artifacts and lost civilizations.",
+      "passiveBonus": "+1.0 Luck Attribute Bonus"
+    },
+    {
+      "id": "the_awakened",
+      "displayName": "The Awakened",
+      "rarity": "RARE",
+      "color": "GREEN",
+      "unlockCondition": "Completed the first trial of the Ancient Codex.",
+      "passiveBonus": "+10 Max Mana"
+    },
+    {
+      "id": "forager",
+      "displayName": "The Forager",
+      "rarity": "RARE",
+      "color": "DARK_GREEN",
+      "unlockCondition": "Master of herb and mineral satchels.",
+      "passiveBonus": "+10% Gathering Yield"
+    },
+    {
+      "id": "acrobat",
+      "displayName": "Master Acrobat",
+      "rarity": "RARE",
+      "color": "AQUA",
+      "unlockCondition": "Mastered wall-jumping and agile movement.",
+      "passiveBonus": "+5% Movement Speed"
+    },
+    {
+      "id": "artisan",
+      "displayName": "Master Artisan",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Attained Level 25 in an MMO profession.",
+      "passiveBonus": "+15% Crafting Quality"
+    },
+    {
+      "id": "blademaster",
+      "displayName": "Blademaster",
+      "rarity": "EPIC",
+      "color": "DARK_PURPLE",
+      "unlockCondition": "Executed a perfect Rogue finisher combo chain.",
+      "passiveBonus": "+5% Critical Strike Multiplier"
+    },
+    {
+      "id": "bane_of_beasts",
+      "displayName": "Bane of Beasts",
+      "rarity": "MYTHIC",
+      "color": "DARK_RED",
+      "unlockCondition": "Felled an apex elite monster or dungeon boss.",
+      "passiveBonus": "+5% Monster Damage"
+    },
+    {
+      "id": "mythic_champion",
+      "displayName": "Mythic Champion",
+      "rarity": "MYTHIC",
+      "color": "GOLD",
+      "unlockCondition": "Wields mythic-tier gear with procedurally forged affixes.",
+      "passiveBonus": "+10% All Affix Power"
+    },
+    {
+      "id": "grandmaster",
+      "displayName": "Grandmaster of the Realm",
+      "rarity": "MYTHIC",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Reached Level 50 supreme profession mastery.",
+      "passiveBonus": "+25% Double Profession XP Chance"
+    },
+    {
+      "id": "avatar_of_magic",
+      "displayName": "Avatar of Magic",
+      "rarity": "LEGENDARY",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Mastered and casted a Tier-4 Ultimate Spell.",
+      "passiveBonus": "+15% Spell Damage"
+    },
+    {
+      "id": "wanderer",
+      "displayName": "Novice Wanderer",
+      "rarity": "COMMON",
+      "color": "GRAY",
+      "unlockCondition": "The initial step of an aspiring adventurer.",
+      "passiveBonus": "A humble journey begins..."
+    },
+    {
+      "id": "starship_veteran",
+      "displayName": "Sanctuary Veteran",
+      "rarity": "RARE",
+      "color": "AQUA",
+      "unlockCondition": "Awakened from the runic sanctum and earned the Warden's blessing.",
+      "passiveBonus": "+5% Movement Speed"
+    },
+    {
+      "id": "dimensional_pioneer",
+      "displayName": "Dimensional Pioneer",
+      "rarity": "RARE",
+      "color": "BLUE",
+      "unlockCondition": "Stepped through the Ancient Realm Gateway into the RPG Overworld.",
+      "passiveBonus": "+5% Combat XP Gain"
+    },
+    {
+      "id": "stubborn_meatbag",
+      "displayName": "Stubborn Mortal",
+      "rarity": "RARE",
+      "color": "YELLOW",
+      "unlockCondition": "Unearthed Ronny's buried stash against all common sense.",
+      "passiveBonus": "+1.0 Luck Attribute Bonus"
+    },
+    {
+      "id": "grave_robber",
+      "displayName": "Grave Robber",
+      "rarity": "RARE",
+      "color": "DARK_GREEN",
+      "unlockCondition": "Recovered the ancient Scrying Lens of a forgotten predecessor.",
+      "passiveBonus": "+5% Ore & Relic Discovery"
+    },
+    {
+      "id": "apex_hunter",
+      "displayName": "Apex Hunter",
+      "rarity": "EPIC",
+      "color": "RED",
+      "unlockCondition": "Tracked and felled apex predators across the frontier.",
+      "passiveBonus": "+5% Boss & Elite Damage"
+    },
+    {
+      "id": "sky_warden",
+      "displayName": "Sky Warden",
+      "rarity": "EPIC",
+      "color": "AQUA",
+      "unlockCondition": "Bonded with a mythic aerial steed of the high skies.",
+      "passiveBonus": "+10% Mount Speed"
+    },
+    {
+      "id": "brimstone_warlord",
+      "displayName": "Brimstone Warlord",
+      "rarity": "EPIC",
+      "color": "DARK_RED",
+      "unlockCondition": "Conquered the Nether frontier and forged the Hearthfire Core.",
+      "passiveBonus": "+5% Fire Resistance & Fire Damage"
+    },
+    {
+      "id": "brimstone_bandit",
+      "displayName": "Brimstone Bandit",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Plundered the Piglin golden hoard and lived to brag about it.",
+      "passiveBonus": "+10% Gold & Treasure Find"
+    },
+    {
+      "id": "crypt_sovereign",
+      "displayName": "Crypt Sovereign",
+      "rarity": "EPIC",
+      "color": "DARK_PURPLE",
+      "unlockCondition": "Dominated the ancient crypts and bound the Necrotic Astral Reliquary.",
+      "passiveBonus": "+5% Shadow Resistance"
+    },
+    {
+      "id": "untouchable_ghost",
+      "displayName": "Untouchable Ghost",
+      "rarity": "EPIC",
+      "color": "GRAY",
+      "unlockCondition": "Cleared a cursed crypt encounter without suffering a mortal blow.",
+      "passiveBonus": "+4% Evasion Chance"
+    },
+    {
+      "id": "void_walker",
+      "displayName": "Void Walker",
+      "rarity": "LEGENDARY",
+      "color": "DARK_PURPLE",
+      "unlockCondition": "Stabilized the Astral Void Core beyond the Void Frontier.",
+      "passiveBonus": "+5% Void Damage & Fall Mitigation"
+    },
+    {
+      "id": "void_listener",
+      "displayName": "Void Listener",
+      "rarity": "EPIC",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Heard the whisper of Alethios echoing through the void.",
+      "passiveBonus": "+15 Max Mana"
+    },
+    {
+      "id": "titan_breaker",
+      "displayName": "Titan Breaker",
+      "rarity": "LEGENDARY",
+      "color": "GOLD",
+      "unlockCondition": "Shattered the Rune Colossus upon the forged iron crust of The Wyrd.",
+      "passiveBonus": "+6% Damage vs Titans"
+    },
+    {
+      "id": "broken_god_initiate",
+      "displayName": "Initiate of the Broken God",
+      "rarity": "LEGENDARY",
+      "color": "DARK_AQUA",
+      "unlockCondition": "Uncovered the Broken God revelation deep inside The Wyrd.",
+      "passiveBonus": "+5% Arcane & Runic Damage"
+    },
+    {
+      "id": "architects_keeper",
+      "displayName": "The Architect's Keeper",
+      "rarity": "MYTHIC",
+      "color": "AQUA",
+      "unlockCondition": "Decoded the first rune-seal hidden within Ronny's ancestral memory.",
+      "passiveBonus": "+5% All Elemental Resistances"
+    },
+    {
+      "id": "sovereign_titan_breaker",
+      "displayName": "Sovereign Titan Breaker",
+      "rarity": "MYTHIC",
+      "color": "GOLD",
+      "unlockCondition": "Vanquished all four Sovereign World Titans.",
+      "passiveBonus": "+8% Boss Damage & +4 Armor"
+    },
+    {
+      "id": "cosmic_sovereign",
+      "displayName": "Cosmic Sovereign",
+      "rarity": "MYTHIC",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Ascended beyond the infinite horizon of the AdventurePack Codex.",
+      "passiveBonus": "+5% All Stats & +20 Max Mana"
+    },
+    {
+      "id": "ronnys_favorite_meatbag",
+      "displayName": "Ronny's Favorite Mortal",
+      "rarity": "MYTHIC",
+      "color": "GOLD",
+      "unlockCondition": "Earned Ronny's eternal companion commendation across every chapter.",
+      "passiveBonus": "+10% Combat & Profession XP"
+    },
+    {
+      "id": "grand_artisan",
+      "displayName": "Grand Artisan",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Mastered the Grand Guild's crafting and metallurgical trials.",
+      "passiveBonus": "+15% Profession XP Gain"
+    },
+    {
+      "id": "alchemical_degenerate",
+      "displayName": "Alchemical Degenerate",
+      "rarity": "EPIC",
+      "color": "YELLOW",
+      "unlockCondition": "Transmuted questionable reagents into pure alchemical gold.",
+      "passiveBonus": "+15% Potion & Elixir Potency"
+    },
+    {
+      "id": "archmage",
+      "displayName": "Archmage of the Spire",
+      "rarity": "LEGENDARY",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Mastered the Living Spire's arcane synthesis and linked spellcraft.",
+      "passiveBonus": "+10% Spell Power, +25 Max Mana"
+    },
+    {
+      "id": "living_lightning_rod",
+      "displayName": "Living Lightning Rod",
+      "rarity": "EPIC",
+      "color": "YELLOW",
+      "unlockCondition": "Attuned the mind to forbidden tempest-charged spell links.",
+      "passiveBonus": "+6% Lightning & Arcane Crit"
+    },
+    {
+      "id": "grand_archivist",
+      "displayName": "Grand Archivist",
+      "rarity": "EPIC",
+      "color": "AQUA",
+      "unlockCondition": "Built a sovereign structure-card deck and mastered pocket sanctuaries.",
+      "passiveBonus": "+10% Card & Relic Find"
+    },
+    {
+      "id": "ronnys_stalker",
+      "displayName": "Ronny's Stalker",
+      "rarity": "EPIC",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Claimed the ultra-rare foil Rotten Ronny special collector card.",
+      "passiveBonus": "+2.0 Luck Attribute Bonus"
+    },
+    {
+      "id": "courier_grandmaster",
+      "displayName": "Courier Grandmaster",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Mastered the realm-spanning royal postal guild and Labyrinth routes.",
+      "passiveBonus": "+8% Sprint & Travel Speed"
+    },
+    {
+      "id": "posthumous_courier",
+      "displayName": "The Posthumous Courier",
+      "rarity": "RARE",
+      "color": "GRAY",
+      "unlockCondition": "Delivered the final sealed parcel across the edge of the abyss.",
+      "passiveBonus": "+5% Loot Beam Quality"
+    },
+    {
+      "id": "grandmaster_blade",
+      "displayName": "Grandmaster Blade",
+      "rarity": "LEGENDARY",
+      "color": "AQUA",
+      "unlockCondition": "Reached apex mastery of the Sword discipline.",
+      "passiveBonus": "+6% Sword Damage & Attack Speed"
+    },
+    {
+      "id": "blind_swordmaster",
+      "displayName": "Blind Swordmaster",
+      "rarity": "EPIC",
+      "color": "WHITE",
+      "unlockCondition": "Prevailed in the Phantom Duel by blade instinct alone.",
+      "passiveBonus": "+5% Parry & Critical Strike Chance"
+    },
+    {
+      "id": "shadow_assassin",
+      "displayName": "Shadow Assassin",
+      "rarity": "LEGENDARY",
+      "color": "DARK_PURPLE",
+      "unlockCondition": "Reached apex mastery of the Dagger discipline.",
+      "passiveBonus": "+8% Critical Damage & Backstab Power"
+    },
+    {
+      "id": "ghost_in_the_fog",
+      "displayName": "Ghost In The Fog",
+      "rarity": "EPIC",
+      "color": "GRAY",
+      "unlockCondition": "Executed targets with zero footsteps and unbroken stealth.",
+      "passiveBonus": "+6% Stealth & Ambush Bonus"
+    },
+    {
+      "id": "blood_berserker",
+      "displayName": "Blood Berserker",
+      "rarity": "LEGENDARY",
+      "color": "DARK_RED",
+      "unlockCondition": "Reached apex mastery of the Axe discipline.",
+      "passiveBonus": "+6% Cleave Damage & Lifesteal"
+    },
+    {
+      "id": "rage_incarnate",
+      "displayName": "Rage Incarnate",
+      "rarity": "EPIC",
+      "color": "RED",
+      "unlockCondition": "Refused to fall during a one-HP rampage against overwhelming odds.",
+      "passiveBonus": "+10% Low-Health Damage"
+    },
+    {
+      "id": "titan_shaker",
+      "displayName": "Titan Shaker",
+      "rarity": "LEGENDARY",
+      "color": "GOLD",
+      "unlockCondition": "Reached apex mastery of the Warhammer discipline.",
+      "passiveBonus": "+8% Stagger & Armor Penetration"
+    },
+    {
+      "id": "earth_rupturer",
+      "displayName": "Earth Rupturer",
+      "rarity": "EPIC",
+      "color": "YELLOW",
+      "unlockCondition": "Unleashed a sky-falling meteoric smash that shook the bedrock.",
+      "passiveBonus": "+10% Slam AoE Radius"
+    },
+    {
+      "id": "sky_dragoon",
+      "displayName": "Sky Dragoon",
+      "rarity": "LEGENDARY",
+      "color": "AQUA",
+      "unlockCondition": "Reached apex mastery of the Polearm & Spear discipline.",
+      "passiveBonus": "+6% Attack Reach & Thrust Damage"
+    },
+    {
+      "id": "high_altitude_dragoon",
+      "displayName": "High Altitude Dragoon",
+      "rarity": "EPIC",
+      "color": "BLUE",
+      "unlockCondition": "Stayed airborne through a relentless perpetual dragoon combo.",
+      "passiveBonus": "+15% Airborne Attack Damage"
+    },
+    {
+      "id": "grim_reaper",
+      "displayName": "Grim Reaper",
+      "rarity": "LEGENDARY",
+      "color": "DARK_PURPLE",
+      "unlockCondition": "Reached apex mastery of the Scythe discipline.",
+      "passiveBonus": "+6% Soul Harvest & Bleed Damage"
+    },
+    {
+      "id": "soul_harvester",
+      "displayName": "Soul Harvester",
+      "rarity": "EPIC",
+      "color": "DARK_RED",
+      "unlockCondition": "Reaped countless restless spirits in a single grim harvest.",
+      "passiveBonus": "+5% On-Kill Soul Restore"
+    },
+    {
+      "id": "elemental_evoker",
+      "displayName": "Elemental Evoker",
+      "rarity": "LEGENDARY",
+      "color": "LIGHT_PURPLE",
+      "unlockCondition": "Reached apex mastery of the Staff discipline.",
+      "passiveBonus": "+8% Elemental Spell Damage"
+    },
+    {
+      "id": "master_evoker",
+      "displayName": "Master Evoker",
+      "rarity": "EPIC",
+      "color": "AQUA",
+      "unlockCondition": "Sustained an endless arcane channel across the Wyrd ley-lines.",
+      "passiveBonus": "+10% Mana Regeneration"
+    },
+    {
+      "id": "radiant_templar",
+      "displayName": "Radiant Templar",
+      "rarity": "LEGENDARY",
+      "color": "YELLOW",
+      "unlockCondition": "Reached apex mastery of the Scepter discipline.",
+      "passiveBonus": "+10% Healing & Radiant Aura Power"
+    },
+    {
+      "id": "living_miracle",
+      "displayName": "Living Miracle",
+      "rarity": "EPIC",
+      "color": "GOLD",
+      "unlockCondition": "Saved allies from the brink with a transcendent savior pulse.",
+      "passiveBonus": "+12% Ally Shield & Heal Bonus"
+    },
+    {
+      "id": "deadeye_sniper",
+      "displayName": "Deadeye Sniper",
+      "rarity": "LEGENDARY",
+      "color": "GREEN",
+      "unlockCondition": "Reached apex mastery of the Bow discipline.",
+      "passiveBonus": "+8% Projectile Velocity & Crit Damage"
+    },
+    {
+      "id": "dragonbane_archer",
+      "displayName": "Dragonbane Archer",
+      "rarity": "EPIC",
+      "color": "DARK_GREEN",
+      "unlockCondition": "Threaded the impossible final shot across the horizon.",
+      "passiveBonus": "+10% Long-Range Precision"
+    },
+    {
+      "id": "iron_pugilist",
+      "displayName": "Iron Pugilist",
+      "rarity": "LEGENDARY",
+      "color": "GOLD",
+      "unlockCondition": "Reached apex mastery of the Gauntlet discipline.",
+      "passiveBonus": "+6% Unarmed & Fist Combo Speed"
+    },
+    {
+      "id": "one_punch_meatbag",
+      "displayName": "One-Punch Champion",
+      "rarity": "MYTHIC",
+      "color": "RED",
+      "unlockCondition": "Delivered shattering concussive force with a single catastrophic blow.",
+      "passiveBonus": "+10% Heavy Strike Knockback & Crit"
+    },
+    {
+      "id": "title_warden_karsheim",
+      "displayName": "Warden of Karsheim",
+      "rarity": "LEGENDARY",
+      "color": "GOLD",
+      "unlockCondition": "Unveiled the complete chronicle of Karsheim and restored the Vanished City's legacy.",
+      "passiveBonus": "+8% Coin Find & +5% All Combat Stats"
+    }
+  ]
+}

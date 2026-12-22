@@ -1,0 +1,161 @@
+---
+title: Shoulder Familiars
+description: Complete guide to AdventurePack v2.0.2's 15 Floating Shoulder Familiars — Familiar Grimoire ([.]), Bond Levels 1–30, 3 Evolution Stages, 3-Minute Feeding System, Combat Stances, Synergy Tree, and full Familiar Codex.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import companionsData from '../../../data/companions.json';
+
+export const romanBrackets = {
+  1: 'Bracket I',
+  2: 'Bracket II',
+  3: 'Bracket III',
+  4: 'Bracket IV',
+  5: 'Bracket V',
+};
+
+export const formatEnum = (raw) =>
+  String(raw || '')
+    .split('_')
+    .map((w) => (w ? w[0] + w.slice(1).toLowerCase() : ''))
+    .join(' ');
+
+export const familiarRows = companionsData.familiars.map((f) => ({
+  icon: f.icon,
+  id: f.id,
+  displayName: f.displayName,
+  bracketLabel: romanBrackets[f.bracket] || `Bracket ${f.bracket}`,
+  acquisitionLabel: formatEnum(f.acquisition),
+  archetypeLabel: formatEnum(f.archetype),
+  primaryElement: formatEnum(f.primaryElement),
+  baseStrikeDamage: f.baseStrikeDamage,
+  passiveSummary: f.passiveSummary,
+  acquisitionHint: f.acquisitionHint,
+  favoriteFoods: f.favoriteFoods || [],
+  tameItems: f.tameItems || [],
+}));
+
+<BannerHeader
+  banner="images/banner_06_mounts_familiars.png"
+  title="Shoulder Familiars"
+  subtitle="15 Floating Elemental Companions with 3 Evolution Stages & Custom Synergy Trees"
+  stats={[
+    { label: 'Familiars', value: '15' },
+    { label: 'Bond Cap', value: 'Lv. 30' },
+    { label: 'Evolutions', value: '3 Stages (1.75×)' },
+    { label: 'Synergy Points', value: '10 (Free Respec)' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Grimoire Key" value="[.]" tone="amethyst" />
+  <StatPill label="Feeding Cycle" value="3 Minutes" tone="emerald" />
+  <StatPill label="Combat Stances" value="Assist · Defensive · Passive" tone="gold" />
+  <StatPill label="Acquisition" value="Wild Tamed · Crafted · Summoned" tone="frost" />
+</div>
+
+**Shoulder Familiars** are floating elemental spirits, arcane sprites, clockwork constructs, and miniature wyrms that orbit beside your character, priming elemental reactions, firing autonomous strikes, and granting passive combat buffs. Press **`[.]`** at any time to open the **Familiar Grimoire** — complete with an interactive 3D companion showcase, feeding controls, stance toggles, and Synergy Tree allocator.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/24_familiar_grimoire_3d.webp',
+      caption: 'The 3D Familiar Grimoire ([.]) displaying Bond rank, evolution aura, and Synergy Tree',
+    },
+    {
+      src: 'images/screenshots/11_mounts_and_companions.webp',
+      caption: 'An active Shoulder Familiar hovering alongside a bonded mount in the field',
+    },
+  ]}
+/>
+
+## Bond Progression, Evolution & Feeding
+
+### Bond Levels 1–30 & 3 Evolution Stages
+
+Every Familiar grows alongside you from **Bond Level 1 to Bond Level 30**, visibly ascending through **3 Evolution Stages** that amplify both its passive aura and autonomous strike power:
+
+| Evolution Stage | Bond Requirement | Stat & Strike Multiplier | Visual & Power Milestone |
+| :---: | :---: | :---: | :--- |
+| **Stage I — Hatchling / Spark** | Bond Lv. 1–9 | **`1.0×`** | Baseline orbiting form, core passive buff, and standard elemental strike |
+| **Stage II — Ascendant** | **Bond Lv. 10+** | **`1.35×`** | Enhanced orbiting silhouette, brighter elemental particles, +35% scaling |
+| **Stage III — Sovereign** | **Bond Lv. 25–30** | **`1.75×`** | Full crowned apex familiar form, radiant aura trail, +75% scaling |
+
+### The 3-Minute Feeding System
+
+Feed your active companion inside the **Familiar Grimoire (`[.]`)** once every **3 minutes** to earn Bond XP and maintain the **3-minute Well-Fed buff**:
+
+| Feed Tier | Bond XP Awarded | Bonus Effect |
+| :--- | :---: | :--- |
+| **Standard Food** | **+50 Bond XP** | Applies 3-minute Well-Fed combat buff |
+| **Favorite Food** | **+125 Bond XP** | 2.5× XP — check each familiar's 3 favorite foods in the codex below! |
+| **Essence Treat** | **+200 Bond XP** | Maximum Bond burst + empowered 3-minute Well-Fed buff |
+
+<Aside type="tip" title="Greenhouse Botanicals Power Endgame Bonding">
+  Many Familiars list [Alchemy Greenhouse Hybrid Botanicals](/Adventure-Pack/professions/overview-and-supply-web/) (such as **Sunfrost Lotus**, **Stormleaf Frond**, or **Astral Nightshade**) and Dimensional Fish as Favorite Foods — cultivating a homestead greenhouse rockets your companions to **Stage III (Bond 25)**!
+</Aside>
+
+## Combat Stances & Synergy Tree
+
+<CardGrid>
+  <Card title="3 Combat Stances" icon="warning">
+    Switch your companion's AI behavior instantaneously from the Grimoire:
+    - **Assist** — Fires elemental strikes at whichever target you attack to prime [Elemental Combos](/Adventure-Pack/magic/spells-and-gems/).
+    - **Defensive** — Prioritizes enemies striking you and focuses on protective peels.
+    - **Passive** — Holds fire so it never breaks stealth or pulls nearby packs while keeping its passive aura active.
+  </Card>
+  <Card title="Familiar Synergy Tree (10 Points Max)" icon="star">
+    As Bond Levels rise, invest up to **10 Synergy Points** across three specializations — with **completely free respecs** anytime in `[.]`:
+    - **Conduit** — Amplifies familiar strike damage, spell power, and elemental priming cadence.
+    - **Guardian** — Boosts owner survivability, mitigation, and defensive recovery triggers.
+    - **Wayfarer** — Enhances movement tempo, exploration utility, and loot/XP synergy.
+  </Card>
+</CardGrid>
+
+## Complete Shoulder Familiars Codex (15 Familiars)
+
+Filter by **Bracket (I–V)**, **Acquisition Method** (`Wild Tamed`, `Crafted`, or `Summoned`), or **Primary Element**, and click any row to see exact **Favorite Foods**, **Tame Items**, and **Acquisition Hints**.
+
+<CodexDatabase
+  id="familiars-codex-db"
+  items={familiarRows}
+  pageSize={15}
+  placeholder="Search familiar, element, passive, food, or acquisition hint..."
+  columns={[
+    { key: 'icon', label: 'Icon', type: 'icon' },
+    { key: 'displayName', label: 'Familiar', type: 'text' },
+    { key: 'bracketLabel', label: 'Bracket', type: 'code' },
+    { key: 'acquisitionLabel', label: 'Acquisition', type: 'badge' },
+    { key: 'archetypeLabel', label: '3D Archetype', type: 'text' },
+    { key: 'primaryElement', label: 'Element', type: 'badge' },
+    { key: 'baseStrikeDamage', label: 'Strike Dmg', type: 'number' },
+    { key: 'passiveSummary', label: 'Passive Buff', type: 'text' },
+  ]}
+  filters={[
+    { key: 'bracketLabel', label: 'Bracket', options: ['Bracket I', 'Bracket II', 'Bracket III', 'Bracket IV', 'Bracket V'] },
+    { key: 'acquisitionLabel', label: 'Acquisition', options: ['Wild Tamed', 'Crafted', 'Summoned'] },
+    { key: 'primaryElement', label: 'Element' },
+  ]}
+  searchKeys={[
+    'displayName',
+    'bracketLabel',
+    'acquisitionLabel',
+    'archetypeLabel',
+    'primaryElement',
+    'passiveSummary',
+    'acquisitionHint',
+    'favoriteFoods',
+    'tameItems',
+  ]}
+  detailKeys={[
+    { key: 'acquisitionHint', label: 'How to Acquire' },
+    { key: 'favoriteFoods', label: 'Favorite Foods (+125 Bond XP)' },
+    { key: 'tameItems', label: 'Taming / Catalyst Items' },
+    { key: 'passiveSummary', label: 'Passive Effect' },
+  ]}
+/>

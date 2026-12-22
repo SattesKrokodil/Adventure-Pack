@@ -1,0 +1,174 @@
+---
+title: Skill Trees
+description: Complete searchable Royal Codex of all 997 skill nodes across 29 skill groups and 87 specialization branches — 13 Weapons, 4 Gear Archetypes, and 12 Professions.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+import CodexDatabase from '../../../components/CodexDatabase.astro';
+import skillTreesData from '../../../data/skill_trees.json';
+
+export const nodeNameById = new Map(skillTreesData.nodes.map((n) => [n.id, n.name]));
+
+export const categoryLabels = {
+  WEAPONS: 'Weapons',
+  GEAR: 'Gear',
+  PROFESSIONS: 'Professions',
+};
+
+export const nodeTypeLabels = {
+  PASSIVE: 'Passive',
+  ACTIVE: 'Active',
+  CHOICE: 'Choice A/B',
+  KEYSTONE: 'Keystone',
+};
+
+export const skillNodes = skillTreesData.nodes.map((n) => ({
+  id: n.id,
+  icon: n.icon,
+  name: n.name,
+  subtitle: n.subtitle || '',
+  category: categoryLabels[n.category] || n.category,
+  groupName: n.groupName,
+  branchName: n.branchName,
+  nodeType: nodeTypeLabels[n.nodeType] || n.nodeType,
+  tier: n.tier,
+  tierLabel: `Tier ${n.tier}`,
+  maxRank: n.maxRank,
+  costLabel: n.cost && n.cost > 0 ? String(n.cost) : '—',
+  cooldownLabel: n.cooldownSeconds && n.cooldownSeconds > 0 ? `${n.cooldownSeconds}s` : '—',
+  description: n.description || '',
+  rankFormat: n.rankFormat || '',
+  prerequisitesList: (n.prerequisites || []).map((pid) => nodeNameById.get(pid) || pid),
+  choiceAText: n.choiceA ? `${n.choiceA.name} — ${n.choiceA.description}` : '',
+  choiceBText: n.choiceB ? `${n.choiceB.name} — ${n.choiceB.description}` : '',
+}));
+
+<BannerHeader
+  banner="images/banner_01_combat_spells.png"
+  title="Skill Trees Codex"
+  subtitle="29 skill groups, 87 specialized branches, and 997 handcrafted nodes powering every weapon, armor archetype, and artisan profession."
+  stats={[
+    { label: 'Skill Nodes', value: '997' },
+    { label: 'Skill Groups', value: '29' },
+    { label: 'Branches', value: '87' },
+    { label: 'Keystones', value: '103' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Weapon Trees" value="13 Groups" tone="crimson" />
+  <StatPill label="Gear Trees" value="4 Groups" tone="gold" />
+  <StatPill label="Profession Trees" value="12 Groups" tone="emerald" />
+  <StatPill label="Tier Unlock Rule" value="(Tier - 1) × 3 pts" tone="amethyst" />
+</div>
+
+Open your **Skill Trees** from the **Master Hub (`H`)** to spend Combat and Profession Skill Points across three major categories. Every single group branches into **3 distinct playstyles**, letting you build a *Crusader Paladin* Sword user, a *Void Arbiter* Scythe reaper, a *Tower Bulwark* shield tank, or a *Runecrafter* Inscribing specialist.
+
+---
+
+## Tree Structure & Tier Unlock Progression
+
+All **29 Skill Groups** follow the same 5-tier progression gate:
+
+```text
+Points Required in Group to Unlock Tier = (Tier - 1) × 3
+```
+
+| Tier | Points Required in Group | Role in Your Build |
+| :---: | :---: | :--- |
+| **Tier 1** | `0` points | Foundational passives & signature opener skills (`87` nodes total) |
+| **Tier 2** | `3` points | Core mechanics, active arts, and resource engines (`266` nodes total) |
+| **Tier 3** | `6` points | Mid-tree build enhancers and specialization pivots (`289` nodes total) |
+| **Tier 4** | `9` points | Mutually exclusive **Choice A/B** specializations & elite actives (`258` nodes total) |
+| **Tier 5** | `12` points | Capstone **Keystones** that redefine your entire kit (`97` nodes total) |
+
+### The 4 Node Types
+
+- **Passive (`489` nodes)** — Multi-rank stat, proc, and synergy upgrades that permanently strengthen your character.
+- **Active (`241` nodes)** — Castable weapon arts, defensive stances, or profession abilities with explicit resource costs and cooldowns.
+- **Choice A/B (`164` nodes)** — Mutually exclusive specialization forks where you select **Option A** or **Option B** to lock in a focused trade-off.
+- **Keystone (`103` nodes)** — Build-defining capstones that unlock transformative combat triggers, aura effects, or master-craft bonuses.
+
+### Main Categories Overview
+
+| Category | Groups | Branches | Included Trees |
+| :--- | :---: | :---: | :--- |
+| **Weapons** | `13` | `39` | Sword, Daggers, Gauntlets, Scepter, Bow, Crossbow, Staff, Battleaxe, Greataxe, Hammer, Polearm, Scythe, Gun |
+| **Gear** | `4` | `12` | Cloth Robes, Leather Armor, Plate Armor, Shields & Guard |
+| **Professions** | `12` | `36` | Blacksmithing, Mining, Alchemy, Inscribing, Engineering, Farming & Herbs, Cooking, Salvaging, Exploration, Fishing, Skinning, Leatherworking |
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/15_weapon_skill_trees.webp',
+      caption: 'Weapon Skill Trees — inspect prerequisites, active abilities, Choice A/B forks, and Tier 5 Keystones',
+      alt: 'Weapon skill tree interface',
+    },
+    {
+      src: 'images/screenshots/16_profession_skill_trees.webp',
+      caption: 'Profession Skill Trees — 12 artisan trees with 36 branches enhancing yields, stations, and cross-profession synergies',
+      alt: 'Profession skill tree interface',
+    },
+  ]}
+/>
+
+---
+
+## Complete Skill Nodes Database (997 Nodes)
+
+Filter by **Category**, **Group**, **Branch**, **Node Type**, or **Tier**, or search by keyword, mechanic, or Choice option. Click any row to expand prerequisites, resource cost, cooldown, per-rank scaling format, and **Choice A / Choice B** branches.
+
+<Aside type="tip" title="Fast Build Planning">
+  Combine the **Group** dropdown (e.g. `Sword` or `Blacksmithing`) with the **Node Type** dropdown (`Keystone`, `Active`, or `Choice A/B`) to immediately map out your Tier 4 forks and Tier 5 capstones!
+</Aside>
+
+<CodexDatabase
+  id="skill-trees-all"
+  items={skillNodes}
+  pageSize={50}
+  placeholder="Search all 997 skill nodes by name, weapon, effect, or Choice A/B..."
+  columns={[
+    { key: 'icon', label: '', type: 'icon', width: '48px' },
+    { key: 'name', label: 'Skill Node', type: 'text' },
+    { key: 'groupName', label: 'Group', type: 'badge' },
+    { key: 'branchName', label: 'Branch', type: 'text' },
+    { key: 'nodeType', label: 'Type', type: 'badge' },
+    { key: 'tier', label: 'Tier', type: 'number', width: '64px' },
+    { key: 'maxRank', label: 'Ranks', type: 'number', width: '70px' },
+  ]}
+  filters={[
+    { key: 'category', label: 'Category', options: ['Weapons', 'Gear', 'Professions'] },
+    { key: 'groupName', label: 'Group' },
+    { key: 'branchName', label: 'Branch' },
+    { key: 'nodeType', label: 'Node Type', options: ['Passive', 'Active', 'Choice A/B', 'Keystone'] },
+    { key: 'tierLabel', label: 'Tier', options: ['Tier 1', 'Tier 2', 'Tier 3', 'Tier 4', 'Tier 5'] },
+  ]}
+  searchKeys={[
+    'name',
+    'subtitle',
+    'groupName',
+    'branchName',
+    'category',
+    'nodeType',
+    'description',
+    'rankFormat',
+    'choiceAText',
+    'choiceBText',
+    'id',
+  ]}
+  detailKeys={[
+    { key: 'subtitle', label: 'Focus' },
+    { key: 'description', label: 'Effect' },
+    { key: 'rankFormat', label: 'Rank Scaling' },
+    { key: 'costLabel', label: 'Resource Cost' },
+    { key: 'cooldownLabel', label: 'Cooldown' },
+    { key: 'prerequisitesList', label: 'Prerequisites' },
+    { key: 'choiceAText', label: 'Choice A' },
+    { key: 'choiceBText', label: 'Choice B' },
+    { key: 'id', label: 'Node ID' },
+  ]}
+/>

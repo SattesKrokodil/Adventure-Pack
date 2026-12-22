@@ -1,0 +1,185 @@
+---
+title: Tactical Combat
+description: Master AdventurePack v2.0.2's 13 weapon classes, RGB attribute scaling stars, 3 combat stances, parrying, gold and crimson telegraphs, charged heavies, mob poise, and swing guard.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BannerHeader from '../../../components/BannerHeader.astro';
+import StatPill from '../../../components/StatPill.astro';
+import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
+
+<BannerHeader
+  banner="images/banner_01_combat_spells.png"
+  title="Tactical Combat & Weapon Mastery"
+  subtitle="Stance dancing, timed parries, poise breaks, and RGB attribute scaling across 13 distinct weapon disciplines."
+  stats={[
+    { label: 'Active Weapon Trees', value: '13' },
+    { label: 'Combat Stances', value: '3' },
+    { label: 'Charged Heavy', value: '1.65× DMG' },
+    { label: 'Stagger Window', value: '3.5s (+25%)' },
+  ]}
+/>
+
+<div class="ap-stat-row">
+  <StatPill label="Stance Cycle" value="Grave (`)" tone="gold" />
+  <StatPill label="Guard / Parry" value="Right-Click" tone="frost" />
+  <StatPill label="Charged Heavy" value="Left Alt" tone="crimson" />
+  <StatPill label="Swing Guard" value="100% Cooldown" tone="amethyst" />
+</div>
+
+AdventurePack replaces vanilla spam-clicking with a deliberate, server-authoritative tactical melee and ranged system. Every swing honors its full attack cadence, every weapon rolls **RGB Scaling Stars**, and every boss or elite telegraph demands an active read — **parry the gold**, **dodge the crimson**, and **shatter poise** to expose weak points.
+
+---
+
+## The 13 Active Weapon Disciplines
+
+Every weapon in AdventurePack maps to one of **13 active weapon skill trees** (with legacy sub-types like **Mace → Warhammer**, **Halberd → Spear/Polearm**, and **Wand → Scepter** automatically folding into their parent tree).
+
+| Weapon Class | Handedness | Base DMG | Attack Speed | Reach Bonus | Base Crit | Crit Mult | Innate Bonus | Primary RGB Scaling |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **Sword** | 1-Handed | `7.0` | `1.6` | `+0.0` | `5%` | `1.5×` | Balanced duelist profile | 🔴 STR / 🟢 DEX |
+| **Dagger** | 1-Handed | `4.6` | `2.2` | `-0.3` | `15%` | `1.8×` | Highest crit rate & rapid tempo | 🟢 DEX / 🟢 LUK |
+| **Battleaxe** | 1-Handed | `10.5` | `1.0` | `+0.0` | `5%` | `1.5×` | `+15%` Armor Penetration | 🔴 STR / 🔴 VIT |
+| **Gauntlet** | 1-Handed | `5.0` | `2.4` | `-0.2` | `12%` | `1.6×` | Fastest swing speed, `+10%` Armor Pen | 🟢 DEX / 🔴 STR |
+| **Scepter** *(+Wand)* | 1-Handed | `6.5` *(5.2)* | `1.3` *(1.4)* | `+0.0` | `5%` *(8%)* | `1.5×` *(1.6×)* | Agile focus for caster & cleric arts | 🔵 WIS / 🔵 INT |
+| **Gun** | 1-Handed | `10.5` | `1.4` | `+0.0` | `14%` | `1.9×` | `+20%` Armor Pen, high crit mult | 🟢 DEX / 🟢 LUK or 🔴 VIT |
+| **Greataxe** | **2-Handed** | `18.0` | `0.8` | `+0.5` | `5%` | `1.7×` | Highest base damage, `+20%` Armor Pen | 🔴 STR / 🔴 VIT |
+| **Warhammer** *(+Mace)* | **2-Handed** | `16.5` *(8.6)* | `0.8` *(1.2)* | `+0.5` | `5%` | `1.5×` | `+30%` Armor Pen, top poise breaker | 🔴 STR / 🔴 VIT |
+| **Spear / Polearm** *(+Halberd)* | **2-Handed** | `12.5` *(14.5)* | `1.1` *(0.9)* | `+1.5` *(+1.2)* | `5%` | `1.5×` *(1.6×)* | Longest reach, `+10%`–`15%` Armor Pen | 🔴 STR / 🟢 DEX |
+| **Scythe** | **2-Handed** | `12.5` | `1.0` | `+0.8` | `8%` | `1.6×` | `+15%` innate Life Drain | 🔵 INT / 🟢 DEX |
+| **Staff** | **2-Handed** | `6.0` | `1.1` | `+0.5` | `5%` | `1.5×` | Heavy artillery Spellforge casting | 🔵 INT / 🔵 WIS |
+| **Bow** | **2-Handed** | `9.2` | `1.0` | `+0.0` | `10%` | `1.6×` | Long-range precision volleys | 🟢 DEX / 🟢 LUK or 🔴 VIT |
+| **Crossbow** | **2-Handed** | `13.8` | `0.9` | `+0.0` | `8%` | `1.85×` | `+25%` Armor Pen siege bolts | 🟢 DEX / 🟢 LUK or 🔴 VIT |
+
+### 2-Handed Offhand Suppression & Allowed Pairings
+
+Wielding a **2-Handed** weapon in your main hand suppresses the stats, affixes, and socketed gems of almost any item held in your offhand — preventing double-dipping shields or dual-wield stat sticks alongside heavy two-handers. Only two specialized pairings bypass 2H suppression:
+
+- **Bow or Crossbow + Quiver** — Offhand **Quivers** remain fully active and contribute their stats, affixes, and `0.45×` scaling share.
+- **Staff or Scythe + Tome** — Offhand **Tomes / Grimoires** remain fully active and empower spell synthesis and `0.45×` scaling share.
+- **1-Handed Weapons** — Freely pair with **Shields**, **Tomes**, or a second 1-Handed weapon (with full offhand synergies unlocked via [Skill Trees](/Adventure-Pack/combat/skill-trees/)).
+
+---
+
+## RGB Attribute Triad & Weapon Scaling Stars
+
+Every weapon rolls **1 to 3 Scaling Stars** across the **RGB Attribute Triad** (`RED`, `GREEN`, `BLUE`). Only attributes with at least one star appear on the item tooltip — zero clutter, no dead `[-]` lines. Hold `Shift` on an item tooltip to inspect exact percentages (Tier 1 Novice weapons also tuck secondary scaling behind `Shift` to keep early tooltips crisp).
+
+<CardGrid>
+  <Card title="🔴 RED — Might & Resilience" icon="star">
+    **Strength (STR)** & **Vitality (VIT)**. Favored by Greataxes, Warhammers, Battleaxes, Shields, and frontline Bruiser Swords or Spears.
+  </Card>
+  <Card title="🟢 GREEN — Precision & Fortune" icon="rocket">
+    **Dexterity (DEX)** & **Luck (LUK)**. Favored by Daggers, Bows, Crossbows, Guns, Quivers, Gauntlets, and agile Swords.
+  </Card>
+  <Card title="🔵 BLUE — Arcana & Insight" icon="open-book">
+    **Intelligence (INT)** & **Wisdom (WIS)**. Favored by Staves, Scepters, Wands, Tomes, and Death/Void Scythes.
+  </Card>
+</CardGrid>
+
+### Star Tiers & Scaling Rules
+
+| Star Rank | Scaling Rate | Notes |
+| :---: | :---: | :--- |
+| `★` | **+35%** per 100 pts | Standard secondary or tertiary affinity |
+| `★★` | **+75%** per 100 pts | Strong primary or secondary affinity |
+| `★★★` | **+125%** per 100 pts | Peak affinity — **guaranteed** on at least one stat for Tier 5 or Quality 5 weapons |
+
+- **Asymptotic Primary Stat Cap**: Weighted scaling points above the base attribute floor (`10` for STR/VIT/DEX/INT/WIS; `0` for LUK) feed into the canonical asymptotic multiplier capped at **`2.60×`** (see [Stats & Formulas](/Adventure-Pack/combat/stats-and-formulas/)).
+- **Underleveled Penalty (`0.65×`)**: Survival players can equip gear above their RPG Combat Level, but weapons suffer a **`0.65×`** (`-35%`) soft damage penalty until your Combat Level meets the weapon's requirement.
+- **Offhand Scaling Share (`0.45×`)**: Valid offhand companions (**Quiver** with Bow/Crossbow/Gun, or **Tome** with Staff/Scepter/Scythe) contribute **`45%` (`0.45×`)** of their excess scaling multiplier on top of your main-hand scaling.
+- **Unique Spell Empowerment**: Active (non-broken) Unique main-hand weapons grant `1.28×` spell empowerment, and valid Unique offhands grant `1.25×`.
+
+---
+
+## The 3 Weapon Stances
+
+Press the **Grave Accent** key (`` ` ``) mid-combat to cycle between three tactical melee stances (4-tick switch cooldown; persisted across logins). Each stance reshapes your poise pressure, armor, parry window, and heavy charge cadence while remaining strictly inside AdventurePack's global defense caps.
+
+| Stance | Tag | Melee DMG | Armor Pen | Poise DMG | Heavy Charge Speed | Parry Window | Block Mitigation | Parry Counter-Poise | Armor Mult |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Vanguard** | `VNG` | `1.00×` | **`+5%`** | **`+15%`** | `1.00×` | `7 ticks` (`0.35s`) | `+0%` | `1.00×` | `1.00×` |
+| **Onslaught** | `ONS` | **`+12%`** | `+0%` | `+10%` | **`+25%`** | `6 ticks` (`0.30s`) | `-5%` | `1.00×` | `-10%` (`0.90×`) |
+| **Bulwark** | `BLK` | `-4%` (`0.96×`) | `+0%` | `1.00×` | `-5%` (`0.95×`) | **`9 ticks`** (`0.45s`) | **`+15%`** | **`+30%`** | **`+8%`** (`1.08×`) |
+
+- **Vanguard** is your balanced default: extra armor penetration and `+15%` poise damage with zero defensive downsides.
+- **Onslaught** is built for stagger punishes and aggressive DPS bursts (`+12%` melee damage and `+25%` faster heavy charges) at the cost of `-10%` armor and a tighter `6t` parry window.
+- **Bulwark** turns duels against elites and dungeon bosses into poise-shattering counter-fights: a generous `9t` parry window, `+15%` block mitigation (inside the `80%` global DR cap), `+8%` armor, and `+30%` counter-poise on parries.
+
+---
+
+## Tactical Melee: Guard, Parry, Telegraphs & Charged Heavies
+
+### Guarding & Perfect Parry (`Right-Click`)
+
+Hold **Right-Click** with any melee weapon or shield to raise your guard. The opening **6–9 ticks** (determined by your active stance) form your **Perfect Parry Window**:
+
+- **Whiff Cooldown**: Dropping or mistiming a parry triggers a brief **`12-tick` (`0.6s`)** parry cooldown.
+- **Success Reset**: Landing a Perfect Parry has **0 cooldown**, negates the strike, deals **`35` base counter-poise** (amplified by Bulwark's `1.30×`), and opens a **`2.5s` (`50t`) Riposte window** granting a guaranteed critical strike with **`+20%` bonus damage** (`1.20×`) and `+18` bonus poise damage.
+- **Guard Break**: Absorbing a crushing blow exceeding `28%` of your Max HP while merely holding guard (without parrying) shatters your guard and locks guarding for **`40 ticks` (`2.0s`)**.
+
+### Gold Parryable vs. Crimson Unblockable Telegraphs
+
+Dungeon bosses, elite champions, and Wyrd predators broadcast their signature strikes with two color-coded telegraphs:
+
+<Aside type="tip" title="Gold Telegraphs — Parry for Massive Riposte">
+  A shimmering **Gold Telegraph** marks a high-impact parryable strike. Landing a Perfect Parry against a Gold Telegraph deals **`3×` counter-poise** (up to `105+` poise in a single deflect!) and extends your **Riposte window to `3.5s` (`70 ticks`)** with **`+20%` damage** on top of a guaranteed crit.
+</Aside>
+
+<Aside type="caution" title="Crimson Telegraphs — Unblockable Guard-Shatter">
+  A blazing **Crimson Telegraph** marks an **Unblockable** cleave, slam, or beam. Holding guard or attempting to parry a Crimson Telegraph will **shatter your guard** — you must **dodge, sprint-reposition, or phase** out of the danger zone before impact.
+</Aside>
+
+### Charged Heavy Attacks (`Left Alt`)
+
+Hold **Left Alt** with any melee weapon to wind up an archetype-specific **Charged Heavy Attack** (*Slash Cleave*, *Thrust Pierce*, or *Crush Slam*):
+
+- **Minimum Charge Threshold**: Release at **`≥ 70%`** charge (`0.70` ratio) to unleash the heavy strike.
+- **Damage & Poise**: Deals **`1.65×` damage** and heavy poise pressure scaled by weapon weight and stance:
+  - **Light** (Sword, Dagger, Gauntlet): `16t` base charge · `28` base poise damage
+  - **Medium** (Battleaxe, Spear, Scythe): `19t` base charge · `34` base poise damage
+  - **Heavy** (Greataxe, Warhammer): `22t` base charge · `42` base poise damage
+- **Stance Synergy**: Switching into **Onslaught** accelerates charge speed by `+25%` (minimum `10 ticks`), making heavy chains devastating during stagger windows.
+
+---
+
+## Mob Poise & Stagger Engine
+
+Every hostile mob carries a hidden-until-damaged **Poise Bar** that fills the HUD under their health bar once you apply poise pressure through light combos, Charged Heavies, and Parries.
+
+| Mob Tier | Base Poise (Lv. 1) | Level Scaling | Stagger Result |
+| :--- | :---: | :---: | :--- |
+| **Normal Mob** | `40` | `× (1 + (lvl - 1) × 0.008)` | `3.5s` Stagger (`Slowness V` + `+25%` damage taken) |
+| **Elite / Champion** | `90` | `× (1 + (lvl - 1) × 0.008)` | `3.5s` Stagger + shatters Champion shields + interrupts spells |
+| **Dungeon / World Boss** | `220` | `× (1 + (lvl - 1) × 0.008)` | `3.5s` **EXPOSED** stagger (`+25%` damage taken) + cancels active telegraphs |
+
+- **Stagger Duration (`3.5s` / `70 ticks`)**: Staggered foes suffer **Slowness V**, take **`+25%` bonus damage** (`1.25×`) from all sources, have active spell casts and telegraphs interrupted, and lose active Champion shields.
+- **Stagger Immunity (`6.0s` / `120 ticks`)**: Immediately after stagger ends, the target resets to full poise and gains `6s` of stagger immunity (poise can still be pressured down to a `10%` floor, preventing chain-stunlocking bosses).
+- **Poise Recovery**: Leaving a mob untouched for **`5.0s` (`100 ticks`)** begins steady poise regeneration (`max(0.65, 1.5% maxPoise)` per tick).
+
+---
+
+## Swing Guard (Zero Spam-Clicking)
+
+AdventurePack enforces **100% Full Cooldown Swing Guard** on melee weapons: attacks launched before your attack cooldown indicator reaches `100%` are rejected rather than dealing degraded chip hits. This eliminates autoclicker spam, keeps animation timings crisp, and rewards pairing fast weapons (Daggers, Gauntlets) with evasion/crit builds or committing to deliberate, high-impact Heavy strikes with Greataxes and Warhammers.
+
+<ShowcaseGallery
+  cols={2}
+  images={[
+    {
+      src: 'images/screenshots/15_weapon_skill_trees.webp',
+      caption: 'Weapon Skill Trees — 13 active weapon disciplines with 3 specialized branches each',
+      alt: 'AdventurePack weapon skill tree screen',
+    },
+    {
+      src: 'images/screenshots/14_master_hub_character.webp',
+      caption: 'Master Hub Character Sheet — live tracking of RGB stats, stances, and defensive caps',
+      alt: 'AdventurePack character sheet in Master Hub',
+    },
+  ]}
+/>
+
+### Next Steps
+- Deep-dive into damage math, hard caps, and Relic Age durability in [Stats & Formulas](/Adventure-Pack/combat/stats-and-formulas/).
+- Browse all **997 Skill Nodes** across Weapons, Gear, and Professions in [Skill Trees](/Adventure-Pack/combat/skill-trees/).
+- Pair your weapons with Spellforge casting stances in [Spellforge & Runes](/Adventure-Pack/magic/spellforge-and-runes/).

@@ -1,0 +1,162 @@
+---
+export interface GalleryImage {
+  src: string;
+  caption: string;
+  alt?: string;
+}
+
+export interface Props {
+  images: GalleryImage[];
+  cols?: 2 | 3;
+}
+
+const { images = [], cols = 2 } = Astro.props;
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const resolveAsset = (path: string): string => {
+  if (!path) return '';
+  if (/^(https?:|data:|\/\/)/i.test(path)) return path;
+  const cleaned = path.replace(/^\/+/, '');
+  const baseNoLead = base.replace(/^\/+/, '');
+  if (baseNoLead && cleaned.startsWith(baseNoLead)) {
+    return '/' + cleaned;
+  }
+  return base + cleaned;
+};
+
+const resolvedImages = images.map((img) => ({
+  src: resolveAsset(img.src),
+  caption: img.caption,
+  alt: img.alt || img.caption,
+}));
+---
+
+<div class="not-content" data-ap-gallery>
+  <div class={`ap-gallery ap-gallery--cols-${cols}`}>
+    {resolvedImages.map((img, idx) => (
+      <button
+        type="button"
+        class="ap-gallery-item"
+        data-gallery-open={String(idx)}
+        aria-label={`View screenshot: ${img.caption}`}
+      >
+        <div class="ap-gallery-thumb-wrap">
+          <img
+            src={img.src}
+            alt={img.alt}
+            class="ap-gallery-thumb"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="ap-gallery-zoom-hint" aria-hidden="true">Expand</span>
+        </div>
+        <span class="ap-gallery-caption">{img.caption}</span>
+      </button>
+    ))}
+  </div>
+
+  <dialog class="ap-lightbox" data-gallery-dialog aria-label="Screenshot viewer">
+    <div class="ap-lightbox-inner">
+      <div class="ap-lightbox-topbar">
+        <span class="ap-lightbox-counter" data-gallery-counter>1 / {resolvedImages.length}</span>
+        <div class="ap-lightbox-controls">
+          <button type="button" class="ap-lightbox-btn" data-gallery-prev aria-label="Previous image">
+            ← Prev
+          </button>
+          <button type="button" class="ap-lightbox-btn" data-gallery-next aria-label="Next image">
+            Next →
+          </button>
+          <button type="button" class="ap-lightbox-btn" data-gallery-close aria-label="Close viewer">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+      <div class="ap-lightbox-stage" data-gallery-stage></div>
+      <div class="ap-lightbox-caption" data-gallery-caption></div>
+    </div>
+  </dialog>
+
+  <script
+    type="application/json"
+    data-gallery-data
+    set:html={JSON.stringify(resolvedImages).replace(/</g, '\\u003c')}
+  />
+</div>
+
+<script>
+  function initGalleries() {
+    document.querySelectorAll<HTMLElement>('[data-ap-gallery]').forEach((root) => {
+      if (root.dataset.apGalleryBound === '1') return;
+      root.dataset.apGalleryBound = '1';
+
+      const dataEl = root.querySelector<HTMLScriptElement>('[data-gallery-data]');
+      const dialog = root.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+      const stageEl = root.querySelector<HTMLElement>('[data-gallery-stage]');
+      const captionEl = root.querySelector<HTMLElement>('[data-gallery-caption]');
+      const counterEl = root.querySelector<HTMLElement>('[data-gallery-counter]');
+      const prevBtn = root.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+      const nextBtn = root.querySelector<HTMLButtonElement>('[data-gallery-next]');
+      const closeBtn = root.querySelector<HTMLButtonElement>('[data-gallery-close]');
+
+      if (!dataEl || !dialog || !stageEl || !captionEl || !counterEl) return;
+
+      let items: { src: string; caption: string; alt: string }[] = [];
+      try {
+        items = JSON.parse(dataEl.textContent || '[]');
+      } catch {
+        return;
+      }
+      if (!items.length) return;
+
+      let current = 0;
+
+      const render = (index: number) => {
+        current = (index + items.length) % items.length;
+        const item = items[current];
+        let imgEl = stageEl.querySelector<HTMLImageElement>('img.ap-lightbox-img');
+        if (!imgEl) {
+          imgEl = document.createElement('img');
+          imgEl.className = 'ap-lightbox-img';
+          stageEl.replaceChildren(imgEl);
+        }
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+        captionEl.textContent = item.caption;
+        counterEl.textContent = `${current + 1} / ${items.length}`;
+      };
+
+      root.querySelectorAll<HTMLButtonElement>('[data-gallery-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.galleryOpen || '0');
+          render(idx);
+          if (!dialog.open) dialog.showModal();
+        });
+      });
+
+      prevBtn?.addEventListener('click', () => render(current - 1));
+      nextBtn?.addEventListener('click', () => render(current + 1));
+      closeBtn?.addEventListener('click', () => dialog.close());
+
+      dialog.addEventListener('close', () => {
+        stageEl.replaceChildren();
+      });
+
+      dialog.addEventListener('click', (ev) => {
+        if (ev.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener('keydown', (ev) => {
+        if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          render(current - 1);
+        } else if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          render(current + 1);
+        }
+      });
+    });
+  }
+
+  initGalleries();
+  document.addEventListener('astro:page-load', initGalleries);
+</script>

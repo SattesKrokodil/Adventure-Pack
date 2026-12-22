@@ -1,0 +1,431 @@
+{
+  "trials": [
+    {
+      "number": 1,
+      "id": "meadow_stepping_stones",
+      "displayName": "Meadow Stepping Stones",
+      "biomeLabel": "Plains",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "plains",
+        "sunflower",
+        "meadow"
+      ],
+      "difficulty": 1,
+      "primaryMechanicSummary": "Rhythmic mossy pillar hops across sunlit garden arches",
+      "spellPolicy": "ALLOW_ALL_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "MEADOW_ARCHES",
+      "nodeCount": 10,
+      "checkpointCount": 1,
+      "rewardSilver": 120,
+      "rewardChestTier": 1
+    },
+    {
+      "number": 2,
+      "id": "whispering_spore_canopy",
+      "displayName": "Whispering Spore Canopy",
+      "biomeLabel": "Dark Forest & Jungle",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "forest",
+        "jungle",
+        "grove",
+        "wooded"
+      ],
+      "difficulty": 2,
+      "primaryMechanicSummary": "Bouncy Spore Shroom trampolines leaping between giant mushroom caps",
+      "spellPolicy": "ALLOW_ALL_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "GIANT_MUSHROOMS",
+      "nodeCount": 10,
+      "checkpointCount": 1,
+      "rewardSilver": 160,
+      "rewardChestTier": 1
+    },
+    {
+      "number": 3,
+      "id": "windmill_gale_spire",
+      "displayName": "Windmill Gale Spire",
+      "biomeLabel": "Windswept Hills",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "windswept",
+        "hills",
+        "stony_peaks",
+        "mountain"
+      ],
+      "difficulty": 3,
+      "primaryMechanicSummary": "Gale Vent 12-block continuous updrafts ascending a floating sky-windmill",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "SKY_WINDMILL",
+      "nodeCount": 10,
+      "checkpointCount": 1,
+      "rewardSilver": 200,
+      "rewardChestTier": 1
+    },
+    {
+      "number": 4,
+      "id": "sunlit_mirage_oasis",
+      "displayName": "Sunlit Mirage Oasis",
+      "biomeLabel": "Desert",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "desert",
+        "beach"
+      ],
+      "difficulty": 4,
+      "primaryMechanicSummary": "Mirage Floor faith-leap paths amid deceptive Ghost Sandstone decoys",
+      "spellPolicy": "PURE_PARKOUR_NO_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "DESERT_OBELISKS",
+      "nodeCount": 12,
+      "checkpointCount": 1,
+      "rewardSilver": 240,
+      "rewardChestTier": 1
+    },
+    {
+      "number": 5,
+      "id": "glacial_permafrost_slide",
+      "displayName": "Glacial Permafrost Slide",
+      "biomeLabel": "Snowy Plains & Ice Spikes",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "snowy",
+        "ice_spikes",
+        "frozen",
+        "jagged_peaks"
+      ],
+      "difficulty": 5,
+      "primaryMechanicSummary": "Ultra-slick Glacial Permafrost momentum slides with precision braking leaps",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "ICE_CATHEDRAL",
+      "nodeCount": 11,
+      "checkpointCount": 1,
+      "rewardSilver": 290,
+      "rewardChestTier": 2
+    },
+    {
+      "number": 6,
+      "id": "crumbling_ruin_aqueduct",
+      "displayName": "Crumbling Ruin Aqueduct",
+      "biomeLabel": "Swamp & Mangrove",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "swamp",
+        "mangrove",
+        "marsh"
+      ],
+      "difficulty": 6,
+      "primaryMechanicSummary": "1.0-second auto-regenerating Collapsing Stone Brick sprint chains — never hesitate!",
+      "spellPolicy": "PURE_PARKOUR_NO_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "RUINED_AQUEDUCT",
+      "nodeCount": 12,
+      "checkpointCount": 1,
+      "rewardSilver": 340,
+      "rewardChestTier": 2
+    },
+    {
+      "number": 7,
+      "id": "wall_runners_canyon",
+      "displayName": "Wall-Runner's Canyon",
+      "biomeLabel": "Badlands & Savanna",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "badlands",
+        "savanna",
+        "mesa",
+        "eroded"
+      ],
+      "difficulty": 7,
+      "primaryMechanicSummary": "Wall-Jump & Wall-Slide vertical canyon chimneys and alternating cliff-wall kicks",
+      "spellPolicy": "PURE_PARKOUR_NO_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "MESA_CANYON",
+      "nodeCount": 12,
+      "checkpointCount": 2,
+      "rewardSilver": 400,
+      "rewardChestTier": 2
+    },
+    {
+      "number": 8,
+      "id": "subterranean_crawl_ducts",
+      "displayName": "Subterranean Crawl Ducts",
+      "biomeLabel": "Lush & Dripstone Caves",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "dripstone",
+        "lush_caves",
+        "deep_dark",
+        "cave"
+      ],
+      "difficulty": 8,
+      "primaryMechanicSummary": "Press [C] to Crawl through 1-block dwarven conduits lit by Glowspore Blooms",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "DWARVEN_CONDUITS",
+      "nodeCount": 11,
+      "checkpointCount": 1,
+      "rewardSilver": 450,
+      "rewardChestTier": 2
+    },
+    {
+      "number": 9,
+      "id": "gust_cannon_skybridge",
+      "displayName": "Gust-Cannon Skybridge",
+      "biomeLabel": "Cherry Grove & Birch Forest",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "cherry",
+        "birch",
+        "flower_forest"
+      ],
+      "difficulty": 9,
+      "primaryMechanicSummary": "Directional Gust Blocks blasting you horizontally across floating cherry pagodas",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "CHERRY_PAGODAS",
+      "nodeCount": 11,
+      "checkpointCount": 1,
+      "rewardSilver": 500,
+      "rewardChestTier": 2
+    },
+    {
+      "number": 10,
+      "id": "arcane_spellweavers_chasm",
+      "displayName": "Arcane Spell-Weaver's Chasm",
+      "biomeLabel": "Taiga & River",
+      "realmTier": "overworld",
+      "biomeKeywords": [
+        "taiga",
+        "river",
+        "ocean",
+        "stony_shore"
+      ],
+      "difficulty": 10,
+      "primaryMechanicSummary": "Creative Spell Synergy! Blink, Grapple, or Ice-Bridge wide arcane gaps — Launch Pads provide a pure non-spell route",
+      "spellPolicy": "ALLOW_ALL_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "AMETHYST_OBSERVATORY",
+      "nodeCount": 10,
+      "checkpointCount": 1,
+      "rewardSilver": 600,
+      "rewardChestTier": 3
+    },
+    {
+      "number": 11,
+      "id": "steam_geyser_foundry",
+      "displayName": "Steam-Geyser Foundry",
+      "biomeLabel": "Nether Wastes",
+      "realmTier": "nether",
+      "biomeKeywords": [
+        "nether_wastes",
+        "wastes"
+      ],
+      "difficulty": 11,
+      "primaryMechanicSummary": "Timed 3-state Steam Geysers — listen for the 2-second hiss and ride the eruption!",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "STEAM_FOUNDRY",
+      "nodeCount": 11,
+      "checkpointCount": 1,
+      "rewardSilver": 700,
+      "rewardChestTier": 3
+    },
+    {
+      "number": 12,
+      "id": "sinking_silt_catacombs",
+      "displayName": "Sinking Silt Catacombs",
+      "biomeLabel": "Soul Sand Valley",
+      "realmTier": "nether",
+      "biomeKeywords": [
+        "soul_sand_valley",
+        "soul_valley"
+      ],
+      "difficulty": 12,
+      "primaryMechanicSummary": "Sneak on Sinking Silt floors to drop through stacked crypt tiers + pass through Ghost Blackstone walls!",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "SOUL_CATACOMBS",
+      "nodeCount": 12,
+      "checkpointCount": 1,
+      "rewardSilver": 800,
+      "rewardChestTier": 3
+    },
+    {
+      "number": 13,
+      "id": "crimson_spike_gauntlet",
+      "displayName": "Crimson Spike Gauntlet",
+      "biomeLabel": "Crimson Forest",
+      "realmTier": "nether",
+      "biomeKeywords": [
+        "crimson_forest",
+        "crimson"
+      ],
+      "difficulty": 13,
+      "primaryMechanicSummary": "Delayed Floor & Flaming Spikes alternating with Collapsing Nether Bricks — constant flow!",
+      "spellPolicy": "PURE_PARKOUR_NO_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "CRIMSON_GAUNTLET",
+      "nodeCount": 12,
+      "checkpointCount": 1,
+      "rewardSilver": 900,
+      "rewardChestTier": 3
+    },
+    {
+      "number": 14,
+      "id": "kinetic_runway_speedway",
+      "displayName": "Kinetic Runway Speedway",
+      "biomeLabel": "Basalt Deltas & Warped Forest",
+      "realmTier": "nether",
+      "biomeKeywords": [
+        "basalt_deltas",
+        "warped_forest",
+        "basalt"
+      ],
+      "difficulty": 14,
+      "primaryMechanicSummary": "2.1x Momentum Runway turbo-sprints into long aerial jumps and Bouncy Shroom catches",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": false,
+      "shellStyle": "BASALT_VELODROME",
+      "nodeCount": 11,
+      "checkpointCount": 1,
+      "rewardSilver": 1050,
+      "rewardChestTier": 3
+    },
+    {
+      "number": 15,
+      "id": "phantom_wall_abyss",
+      "displayName": "☠ Phantom-Wall Abyss",
+      "biomeLabel": "End Highlands",
+      "realmTier": "end",
+      "biomeKeywords": [
+        "end_highlands",
+        "the_end"
+      ],
+      "difficulty": 15,
+      "primaryMechanicSummary": "LETHAL VOID! Read the lantern clues to tell solid End Stone & Mirage Floors from Ghost End Stone decoys",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": true,
+      "shellStyle": "SHATTERED_END_RUINS",
+      "nodeCount": 12,
+      "checkpointCount": 1,
+      "rewardSilver": 1300,
+      "rewardChestTier": 4
+    },
+    {
+      "number": 16,
+      "id": "sawblade_flame_skywalk",
+      "displayName": "☠ Sawblade & Flame Sky-Walk",
+      "biomeLabel": "End Midlands & Barrens",
+      "realmTier": "end",
+      "biomeKeywords": [
+        "end_midlands",
+        "end_barrens"
+      ],
+      "difficulty": 16,
+      "primaryMechanicSummary": "LETHAL VOID! Weave past knockback Spinning Blades & rhythmic Flame Jet Traps across crumbling blackstone",
+      "spellPolicy": "PURE_PARKOUR_NO_SPELLS",
+      "lethalVoid": true,
+      "shellStyle": "OBSIDIAN_RAZOR_WALK",
+      "nodeCount": 12,
+      "checkpointCount": 1,
+      "rewardSilver": 1500,
+      "rewardChestTier": 4
+    },
+    {
+      "number": 17,
+      "id": "magnet_pull_ascension",
+      "displayName": "☠ Magnet-Pull Ascension",
+      "biomeLabel": "Small End Islands",
+      "realmTier": "end",
+      "biomeKeywords": [
+        "small_end_islands",
+        "chorus"
+      ],
+      "difficulty": 17,
+      "primaryMechanicSummary": "LETHAL VOID! Counteract Magnetic Attractor pull fields mid-jump while chaining Wall-Jumps & Gale Vents",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": true,
+      "shellStyle": "LODESTONE_SPIRES",
+      "nodeCount": 11,
+      "checkpointCount": 1,
+      "rewardSilver": 1750,
+      "rewardChestTier": 4
+    },
+    {
+      "number": 18,
+      "id": "twilight_blind_lantern_vault",
+      "displayName": "☠ Twilight Blind-Lantern Vault",
+      "biomeLabel": "The Wyrd — Whispering Umbra",
+      "realmTier": "wyrd",
+      "biomeKeywords": [
+        "umbra",
+        "spore",
+        "mycelium",
+        "fungal",
+        "blight",
+        "tanglewood"
+      ],
+      "difficulty": 18,
+      "primaryMechanicSummary": "LETHAL VOID! Sonic Screech Darkness countered by Glowspore Night-Vision pads, Crawl ducts & Sinking Silt drops",
+      "spellPolicy": "NO_MOVEMENT_SPELLS",
+      "lethalVoid": true,
+      "shellStyle": "TWILIGHT_SCULK_VAULT",
+      "nodeCount": 12,
+      "checkpointCount": 1,
+      "rewardSilver": 2100,
+      "rewardChestTier": 5
+    },
+    {
+      "number": 19,
+      "id": "clockwork_velocity_crucible",
+      "displayName": "☠ Clockwork Velocity Crucible",
+      "biomeLabel": "The Wyrd — Redstone Rigs",
+      "realmTier": "wyrd",
+      "biomeKeywords": [
+        "redstone",
+        "clockwork",
+        "copper",
+        "forge",
+        "foundry"
+      ],
+      "difficulty": 19,
+      "primaryMechanicSummary": "LETHAL VOID + ALL SPELLS! Chain Launch Pads, Gale Vents, Directional Gusts & Momentum Runways at high altitude",
+      "spellPolicy": "ALLOW_ALL_SPELLS",
+      "lethalVoid": true,
+      "shellStyle": "CLOCKWORK_GEARS",
+      "nodeCount": 11,
+      "checkpointCount": 1,
+      "rewardSilver": 2500,
+      "rewardChestTier": 5
+    },
+    {
+      "number": 20,
+      "id": "sovereigns_final_ascent",
+      "displayName": "☠ The Sovereign's Final Ascent",
+      "biomeLabel": "The Wyrd — Obsidian Crown",
+      "realmTier": "wyrd",
+      "biomeKeywords": [
+        "obsidian",
+        "crown",
+        "crystal",
+        "spire",
+        "void",
+        "astral"
+      ],
+      "difficulty": 20,
+      "primaryMechanicSummary": "ULTIMATE LETHAL VOID MEDLEY (Pure Parkour): Crumbling Floors -> Wall-Jump -> Crawl -> Permafrost Slide -> Mirage Bridge -> Gale & Bouncy Finale!",
+      "spellPolicy": "PURE_PARKOUR_NO_SPELLS",
+      "lethalVoid": true,
+      "shellStyle": "SOVEREIGN_CROWN_SPIRE",
+      "nodeCount": 16,
+      "checkpointCount": 2,
+      "rewardSilver": 3500,
+      "rewardChestTier": 5
+    }
+  ]
+}

@@ -1,0 +1,1152 @@
+{
+  "dungeons": [
+    {
+      "id": "ptericlea",
+      "displayName": "Ptericlea — Sunken Sun-Necropolis",
+      "realmTier": "overworld",
+      "dimensionKey": "PTERICLEA_KEY",
+      "hostDimensionKey": "RPG_OVERWORLD_KEY",
+      "requiredVisitedDimension": null,
+      "minLevel": 12,
+      "eliteLevel": 24,
+      "miniBossLevel": 26,
+      "bossLevel": 28,
+      "eliteHpEstimate": 598,
+      "miniBossHpEstimate": 3086,
+      "apexBossHpEstimate": 10875,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "SUNKEN_NECROPOLIS",
+      "targetBiomeKeywords": [
+        "desert",
+        "badlands",
+        "eroded_badlands",
+        "wooded_badlands"
+      ],
+      "bossDisplayName": "Khepri-Ra, Sovereign of the Sunken Sun",
+      "miniBossDisplayName": "Solar Obelisk Warden",
+      "bossMechanicTitle": "Eclipse Mirage & Zenith Supernova",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:ptericlea_sun_relic",
+      "relicItemName": "Sun-Relic of Ptericlea",
+      "shardId": "adventurepack_rpg:ptericlea_scarab_shard",
+      "shardName": "Ptericlea Scarab Shard",
+      "hoardId": "adventurepack_rpg:ptericlea_canopic_hoard",
+      "hoardName": "Ptericlea Canopic Hoard",
+      "secretMountTokenId": "adventurepack_mounts:ptericlea_scarab_token",
+      "secretMountName": "Sun-Scarab Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:sun_cleaver_of_ptericlea",
+        "ap_uniques:scarab_kings_aegis",
+        "ap_uniques:mirage_scepter_of_ra",
+        "ap_uniques:ptericlea_sun_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Sun-Cleaver of Ptericlea",
+        "Scarab-King's Aegis",
+        "Mirage Scepter of Ra",
+        "Ptericlea Sun Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Desert Rift under open arid skies at High Noon, Golden Dusk, or any Summer daytime hour using a Sun-Relic of Ptericlea.",
+      "loreChronicle": {
+        "title": "Chronicle of Ptericlea",
+        "author": "Brother Aldwin of Oakhaven",
+        "subtitle": "The Sunken Sun-Necropolis of the Dunes",
+        "pages": [
+          "Beneath the shifting red dunes lies Ptericlea, a sunken limestone necropolis built by solar priests of a vanished dynasty. Golden obelisks and burial vaults sleep under burning sands, their alabaster halls humming with captive daylight.",
+          "To unseal a permanent five-player portal, carry the Sun-Dial Relic of Ptericlea into Desert or Badlands under open sky (Lv 12+). Invoke it at High Noon, Golden Dusk, or any Summer daytime hour to raise the Sandstone Sun-Arch.",
+          "Beware Khepri-Ra, Solar Colossus of the inner sanctum, a titan forged for five blades. Align the three Solar Mirror Pedestals to open the Vault of the First Sun, then seek the hidden Sun-Scarab Shrine with three Scarab Shards."
+        ]
+      }
+    },
+    {
+      "id": "vaelen_turm",
+      "displayName": "Vaelen Spire — Gale-Worn Sky Citadel",
+      "realmTier": "overworld",
+      "dimensionKey": "BIOME_DUNGEONS_OVERWORLD_KEY",
+      "hostDimensionKey": "RPG_OVERWORLD_KEY",
+      "requiredVisitedDimension": null,
+      "minLevel": 12,
+      "eliteLevel": 20,
+      "miniBossLevel": 22,
+      "bossLevel": 24,
+      "eliteHpEstimate": 480,
+      "miniBossHpEstimate": 2400,
+      "apexBossHpEstimate": 9000,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "WIND_CITADEL",
+      "targetBiomeKeywords": [
+        "plains",
+        "sunflower_plains",
+        "meadow",
+        "savanna",
+        "savanna_plateau",
+        "windswept_savanna",
+        "windswept_hills"
+      ],
+      "bossDisplayName": "Castellan Vaelen, Lord of the Four Winds",
+      "miniBossDisplayName": "Tempest Banner-Knight",
+      "bossMechanicTitle": "Eye of the Storm & Four-Wind Hurricane",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:overworld_rift_relic",
+      "relicItemName": "Overworld Rift Relic",
+      "shardId": "adventurepack_rpg:overworld_dungeon_shard",
+      "shardName": "Overworld Dungeon Shard",
+      "hoardId": "adventurepack_rpg:overworld_dungeon_hoard",
+      "hoardName": "Overworld Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:tempest_roc_token",
+      "secretMountName": "Tempest Gale Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelen_gale_halberd",
+        "ap_uniques:sylvaris_heartwood_staff",
+        "ap_uniques:morghul_venom_fang",
+        "ap_uniques:skalheim_glacier_bulwark"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelen's Gale Halberd",
+        "Sylvaris Heartwood Staff",
+        "Morghul Venom Fang",
+        "Skalheim Glacier Bulwark"
+      ],
+      "triggerSummary": "Awaken a permanent Citadel Rift across Plains, Meadows, or Savanna using an Overworld Rift Relic.",
+      "loreChronicle": {
+        "title": "Annals of Vaelen Spire",
+        "author": "Cartographer Corwin Fen",
+        "subtitle": "The Wind-Spire Citadel of the Plains",
+        "pages": [
+          "High above windswept plains once stood Vaelen Spire, a skyward stone citadel where banner-knights harnessed gale currents through fluted watchtowers. Its fractured spires now hang within a timeless tempest of brass pennants and stormlight.",
+          "Forge an Overworld Rift Relic from stone bricks, emerald, gold, amethyst, and compass. Bear it into Plains, Meadow, or Savanna biomes (Lv 12+) under open skies to awaken a permanent five-player gateway into the Wind-Spire Citadel.",
+          "The Gale-Warden commands the upper arena and demands a five-player company. Attune all three Sanctum Pedestals to unseal the Grand Vault, break the cracked wall behind it, and bring three Overworld Shards to claim the Tempest Roc."
+        ]
+      }
+    },
+    {
+      "id": "sylvaris",
+      "displayName": "Sylvaris — Cathedral of the Elder Roots",
+      "realmTier": "overworld",
+      "dimensionKey": "BIOME_DUNGEONS_OVERWORLD_KEY",
+      "hostDimensionKey": "RPG_OVERWORLD_KEY",
+      "requiredVisitedDimension": null,
+      "minLevel": 14,
+      "eliteLevel": 22,
+      "miniBossLevel": 24,
+      "bossLevel": 26,
+      "eliteHpEstimate": 539,
+      "miniBossHpEstimate": 2743,
+      "apexBossHpEstimate": 9938,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "ROOT_CATHEDRAL_DOME",
+      "targetBiomeKeywords": [
+        "forest",
+        "flower_forest",
+        "birch_forest",
+        "old_growth_birch_forest",
+        "dark_forest",
+        "cherry_grove"
+      ],
+      "bossDisplayName": "Thorn-Matriarch Sylvaris",
+      "miniBossDisplayName": "Heartwood Grove Sentinel",
+      "bossMechanicTitle": "Heartwood Bloom & Overgrowth Rampage",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:overworld_rift_relic",
+      "relicItemName": "Overworld Rift Relic",
+      "shardId": "adventurepack_rpg:overworld_dungeon_shard",
+      "shardName": "Overworld Dungeon Shard",
+      "hoardId": "adventurepack_rpg:overworld_dungeon_hoard",
+      "hoardName": "Overworld Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:tempest_roc_token",
+      "secretMountName": "Tempest Gale Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelen_gale_halberd",
+        "ap_uniques:sylvaris_heartwood_staff",
+        "ap_uniques:morghul_venom_fang",
+        "ap_uniques:skalheim_glacier_bulwark"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelen's Gale Halberd",
+        "Sylvaris Heartwood Staff",
+        "Morghul Venom Fang",
+        "Skalheim Glacier Bulwark"
+      ],
+      "triggerSummary": "Awaken a permanent Root-Cathedral Rift beneath Forest, Birch, or Dark Forest canopies using an Overworld Rift Relic.",
+      "loreChronicle": {
+        "title": "Folio of Sylvaris",
+        "author": "Herbalist Maren Thorn",
+        "subtitle": "The Root-Cathedral Beneath the Canopy",
+        "pages": [
+          "In the oldest woodland groves, tangled oak roots knit themselves into Sylvaris, a living cathedral of emerald moss, amber sap, and towering timber arches. Lantern-spores drift through nave and cloister where ancient wardens keep vigil.",
+          "Carry an Overworld Rift Relic deep into Forest, Birch Forest, or Dark Forest biomes (Lv 14+). Raise the relic beneath ancient boughs to awaken a permanent five-player rift opening directly onto Sylvaris's sheltered entry sanctuary.",
+          "The Heartwood Sovereign guards the inner glade against solitary trespassers; muster five warriors. Activate three Altar Pedestals to breach the Sealed Vault, pierce its hidden wall, and offer three Overworld Shards for the Tempest Roc."
+        ]
+      }
+    },
+    {
+      "id": "morghul",
+      "displayName": "Morghul — Drowned Fen-Ziggurat",
+      "realmTier": "overworld",
+      "dimensionKey": "BIOME_DUNGEONS_OVERWORLD_KEY",
+      "hostDimensionKey": "RPG_OVERWORLD_KEY",
+      "requiredVisitedDimension": null,
+      "minLevel": 16,
+      "eliteLevel": 24,
+      "miniBossLevel": 26,
+      "bossLevel": 28,
+      "eliteHpEstimate": 598,
+      "miniBossHpEstimate": 3086,
+      "apexBossHpEstimate": 10875,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "SUNKEN_ZIGGURAT_CATACOMB",
+      "targetBiomeKeywords": [
+        "swamp",
+        "mangrove_swamp",
+        "jungle",
+        "sparse_jungle",
+        "bamboo_jungle"
+      ],
+      "bossDisplayName": "High Mire-Lich Morghul",
+      "miniBossDisplayName": "Fen-Drowned Hierophant",
+      "bossMechanicTitle": "Drowned Tide & Phylactery Surge",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:overworld_rift_relic",
+      "relicItemName": "Overworld Rift Relic",
+      "shardId": "adventurepack_rpg:overworld_dungeon_shard",
+      "shardName": "Overworld Dungeon Shard",
+      "hoardId": "adventurepack_rpg:overworld_dungeon_hoard",
+      "hoardName": "Overworld Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:tempest_roc_token",
+      "secretMountName": "Tempest Gale Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelen_gale_halberd",
+        "ap_uniques:sylvaris_heartwood_staff",
+        "ap_uniques:morghul_venom_fang",
+        "ap_uniques:skalheim_glacier_bulwark"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelen's Gale Halberd",
+        "Sylvaris Heartwood Staff",
+        "Morghul Venom Fang",
+        "Skalheim Glacier Bulwark"
+      ],
+      "triggerSummary": "Awaken a permanent Sunken Ziggurat Rift within Swamp, Mangrove, or Jungle fens using an Overworld Rift Relic.",
+      "loreChronicle": {
+        "title": "Ledger of Morghul",
+        "author": "Ranger Halvard Reed",
+        "subtitle": "The Drowned Fen-Citadel of the Mire",
+        "pages": [
+          "Half-swallowed by peat and black water, Morghul is a sunken ziggurat of mossy masonry and venom-slick catacombs. Marsh gas burns pale green over drowned courtyards where plague-alchemists once brewed elixirs of terrible potency.",
+          "Bring an Overworld Rift Relic into Swamp, Mangrove Swamp, or Jungle wetlands (Lv 16+). Channel the relic along mist-veiled ground to bind a permanent five-player portal descending into the flooded terraces of Morghul.",
+          "The Mire-Lord awaits a full five-player band in the sunken arena. Awaken the three Puzzle Pedestals to unbar the Grand Vault for Morghul's Venom Fang, then shatter the secret vault wall with three Overworld Shards for the Tempest Roc."
+        ]
+      }
+    },
+    {
+      "id": "skalheim",
+      "displayName": "Skalheim — Frostbound Jarl-Citadel",
+      "realmTier": "overworld",
+      "dimensionKey": "BIOME_DUNGEONS_OVERWORLD_KEY",
+      "hostDimensionKey": "RPG_OVERWORLD_KEY",
+      "requiredVisitedDimension": null,
+      "minLevel": 18,
+      "eliteLevel": 26,
+      "miniBossLevel": 28,
+      "bossLevel": 30,
+      "eliteHpEstimate": 656,
+      "miniBossHpEstimate": 3429,
+      "apexBossHpEstimate": 11812,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "WIND_CITADEL",
+      "targetBiomeKeywords": [
+        "taiga",
+        "old_growth_pine_taiga",
+        "old_growth_spruce_taiga",
+        "snowy_taiga",
+        "snowy_plains",
+        "snowy_slopes",
+        "frozen_peaks",
+        "jagged_peaks",
+        "ice_spikes",
+        "grove"
+      ],
+      "bossDisplayName": "Jarl Halvar the Rime-Crowned",
+      "miniBossDisplayName": "Glacier Huskarl",
+      "bossMechanicTitle": "Blizzard Holmgang & Rime-King Berserk",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:overworld_rift_relic",
+      "relicItemName": "Overworld Rift Relic",
+      "shardId": "adventurepack_rpg:overworld_dungeon_shard",
+      "shardName": "Overworld Dungeon Shard",
+      "hoardId": "adventurepack_rpg:overworld_dungeon_hoard",
+      "hoardName": "Overworld Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:tempest_roc_token",
+      "secretMountName": "Tempest Gale Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelen_gale_halberd",
+        "ap_uniques:sylvaris_heartwood_staff",
+        "ap_uniques:morghul_venom_fang",
+        "ap_uniques:skalheim_glacier_bulwark"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelen's Gale Halberd",
+        "Sylvaris Heartwood Staff",
+        "Morghul Venom Fang",
+        "Skalheim Glacier Bulwark"
+      ],
+      "triggerSummary": "Awaken a permanent Glacier Citadel Rift amid Taiga, Snowy Slopes, or Frozen Peaks using an Overworld Rift Relic.",
+      "loreChronicle": {
+        "title": "Saga of Skalheim",
+        "author": "Skald Torsten Frostbeard",
+        "subtitle": "The Frostbound Jarl-Vault of the Peaks",
+        "pages": [
+          "Carved into blue glacier cliffs, Skalheim holds the frozen feasting-halls and runic armories of the Old Jarls. Icicles ring like iron chimes in the vaulted galleries, while rimed banners hang stiff over buried silver hoards.",
+          "Take an Overworld Rift Relic into Taiga, Snowy Slopes, Grove, or Frozen Peaks (Lv 18+). Lift the relic beneath the biting mountain wind to carve a permanent five-player portal into the Frostbound Jarl-Vault.",
+          "The Frost-Jarl shatters lone shields; march five strong to claim the Glacier Bulwark. Kindle the three Sanctum Pedestals to unseal the Grand Vault, breach the cracked stone behind it, and bring three Overworld Shards for the Tempest Roc."
+        ]
+      }
+    },
+    {
+      "id": "ignis_kar",
+      "displayName": "Ignis-Kar — Cinderforge Ziggurat",
+      "realmTier": "nether",
+      "dimensionKey": "BIOME_DUNGEONS_NETHER_KEY",
+      "hostDimensionKey": "NETHER",
+      "requiredVisitedDimension": "minecraft:the_nether",
+      "minLevel": 22,
+      "eliteLevel": 30,
+      "miniBossLevel": 33,
+      "bossLevel": 36,
+      "eliteHpEstimate": 774,
+      "miniBossHpEstimate": 4286,
+      "apexBossHpEstimate": 14625,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "SUNKEN_ZIGGURAT_CATACOMB",
+      "targetBiomeKeywords": [
+        "nether_wastes"
+      ],
+      "bossDisplayName": "Forge-Tyrant Ignis-Kar",
+      "miniBossDisplayName": "Crucible Slag-Warden",
+      "bossMechanicTitle": "Superheated Armor & Volcanic Meltdown",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:nether_rift_relic",
+      "relicItemName": "Nether Rift Relic",
+      "shardId": "adventurepack_rpg:nether_dungeon_shard",
+      "shardName": "Nether Dungeon Shard",
+      "hoardId": "adventurepack_rpg:nether_dungeon_hoard",
+      "hoardName": "Nether Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:cinder_drake_token",
+      "secretMountName": "Cinder-Lord Wyrd Drake Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:ignis_kar_slag_greataxe",
+        "ap_uniques:blutwald_crimson_reaper",
+        "ap_uniques:aether_warped_grimoire",
+        "ap_uniques:vulkanschlund_ember_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Ignis-Kar Slag Greataxe",
+        "Bloodwood Crimson Reaper",
+        "Aether Grove Warped Grimoire",
+        "Volcanic Maw Ember Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Nether Rift inside the Nether Wastes using a Nether Rift Relic.",
+      "loreChronicle": {
+        "title": "Scroll of Ignis-Kar",
+        "author": "Master Smith Bramwell",
+        "subtitle": "The Cinderforge Bastion of the Wastes",
+        "pages": [
+          "Built over a drowned river of slag, Ignis-Kar was the grand foundry of the iron-horned forge-lords. Crucibles still pour molten brass through tiered blackstone ziggurats, bathing the soot-choked cloisters in furnace glare.",
+          "Craft a Nether Rift Relic from blackstone, blaze rod, gold, nether brick, and compass. Invoke it across the Nether Wastes (Lv 22+) to raise a permanent five-player portal anchored directly to Ignis-Kar's entry hall.",
+          "Five seasoned fighters are needed to fell the Slag-Titan and win the Ignis-Kar Greataxe. Trigger all three Sanctum Pedestals to open the Sealed Vault, break the concealed rear wall, and offer three Nether Shards for the Cinder Drake."
+        ]
+      }
+    },
+    {
+      "id": "blutwald_sanktum",
+      "displayName": "Bloodwood Sanctum — Crimson Choir Cathedral",
+      "realmTier": "nether",
+      "dimensionKey": "BIOME_DUNGEONS_NETHER_KEY",
+      "hostDimensionKey": "NETHER",
+      "requiredVisitedDimension": "minecraft:the_nether",
+      "minLevel": 24,
+      "eliteLevel": 32,
+      "miniBossLevel": 35,
+      "bossLevel": 38,
+      "eliteHpEstimate": 832,
+      "miniBossHpEstimate": 4629,
+      "apexBossHpEstimate": 15562,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "ROOT_CATHEDRAL_DOME",
+      "targetBiomeKeywords": [
+        "crimson_forest"
+      ],
+      "bossDisplayName": "Arch-Preceptor Malakor of the Crimson Choir",
+      "miniBossDisplayName": "Blood-Mycelium Inquisitor",
+      "bossMechanicTitle": "Sanguine Tether, Crimson Hymn & Exsanguinate",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:nether_rift_relic",
+      "relicItemName": "Nether Rift Relic",
+      "shardId": "adventurepack_rpg:nether_dungeon_shard",
+      "shardName": "Nether Dungeon Shard",
+      "hoardId": "adventurepack_rpg:nether_dungeon_hoard",
+      "hoardName": "Nether Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:cinder_drake_token",
+      "secretMountName": "Cinder-Lord Wyrd Drake Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:ignis_kar_slag_greataxe",
+        "ap_uniques:blutwald_crimson_reaper",
+        "ap_uniques:aether_warped_grimoire",
+        "ap_uniques:vulkanschlund_ember_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Ignis-Kar Slag Greataxe",
+        "Bloodwood Crimson Reaper",
+        "Aether Grove Warped Grimoire",
+        "Volcanic Maw Ember Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Crimson Cathedral Rift within a Crimson Forest using a Nether Rift Relic.",
+      "loreChronicle": {
+        "title": "Vesper of Bloodwood Sanctum",
+        "author": "Friar Cedric Ashcroft",
+        "subtitle": "The Crimson Root-Abbey of the Spores",
+        "pages": [
+          "Beneath weeping crimson hyphae rises Bloodwood Sanctum, a vaulted abbey where scarlet mycelium binds obsidian ribs into towering organic domes. Censer-smoke and glowing shroomlight flicker along blood-red nave stones.",
+          "Carry a Nether Rift Relic into the Crimson Forest (Lv 24+) after stepping into the Nether. Raise the seal beneath the scarlet canopy to bind a permanent five-player portal leading into the Crimson Root-Abbey.",
+          "The Blood-Abbot drains solitary challengers dry; enter with five allies to claim the Crimson Reaper. Align the three Puzzle Pedestals to unlock the Vault, breach the hidden wall inside, and spend three Nether Shards for the Cinder Drake."
+        ]
+      }
+    },
+    {
+      "id": "aether_hain",
+      "displayName": "Aether Grove — Warped Reliquary Vault",
+      "realmTier": "nether",
+      "dimensionKey": "BIOME_DUNGEONS_NETHER_KEY",
+      "hostDimensionKey": "NETHER",
+      "requiredVisitedDimension": "minecraft:the_nether",
+      "minLevel": 26,
+      "eliteLevel": 34,
+      "miniBossLevel": 37,
+      "bossLevel": 40,
+      "eliteHpEstimate": 891,
+      "miniBossHpEstimate": 5006,
+      "apexBossHpEstimate": 16500,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "FLOATING_CLOCKWORK_VAULT",
+      "targetBiomeKeywords": [
+        "warped_forest"
+      ],
+      "bossDisplayName": "Cantor Vexis, Keeper of the Warped Loom",
+      "miniBossDisplayName": "Phase-Spore Arbiter",
+      "bossMechanicTitle": "Mirrored Weave & Warped Collapse",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:nether_rift_relic",
+      "relicItemName": "Nether Rift Relic",
+      "shardId": "adventurepack_rpg:nether_dungeon_shard",
+      "shardName": "Nether Dungeon Shard",
+      "hoardId": "adventurepack_rpg:nether_dungeon_hoard",
+      "hoardName": "Nether Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:cinder_drake_token",
+      "secretMountName": "Cinder-Lord Wyrd Drake Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:ignis_kar_slag_greataxe",
+        "ap_uniques:blutwald_crimson_reaper",
+        "ap_uniques:aether_warped_grimoire",
+        "ap_uniques:vulkanschlund_ember_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Ignis-Kar Slag Greataxe",
+        "Bloodwood Crimson Reaper",
+        "Aether Grove Warped Grimoire",
+        "Volcanic Maw Ember Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Warped Vault Rift inside a Warped Forest using a Nether Rift Relic.",
+      "loreChronicle": {
+        "title": "Notes on Aether Grove",
+        "author": "Scholar Isolde Vance",
+        "subtitle": "The Warped Phase-Vault of Cyan Mist",
+        "pages": [
+          "Suspended amidst warped thickets drifts Aether Grove, a strange clockwork reliquary where Nether heat cools into eerie aquamarine silence. Levitating walkways and brass astrolabes hum with planar currents that bend space itself.",
+          "Bring a Nether Rift Relic into the Warped Forest (Lv 26+). Hold the relic aloft amid the warped stems to anchor a permanent five-player portal into Aether Grove's suspended sanctuaries.",
+          "The Phase-Archon punishes scattered parties; coordinate five heroes to win the Warped Grimoire. Activate three Altar Pedestals to unseal the Grand Vault, fracture the secret chamber wall, and bring three Nether Shards for the Cinder Drake."
+        ]
+      }
+    },
+    {
+      "id": "nekropolis_asche",
+      "displayName": "Ash Necropolis — Ashen Soul-Catacombs",
+      "realmTier": "nether",
+      "dimensionKey": "BIOME_DUNGEONS_NETHER_KEY",
+      "hostDimensionKey": "NETHER",
+      "requiredVisitedDimension": "minecraft:the_nether",
+      "minLevel": 28,
+      "eliteLevel": 36,
+      "miniBossLevel": 39,
+      "bossLevel": 42,
+      "eliteHpEstimate": 950,
+      "miniBossHpEstimate": 5417,
+      "apexBossHpEstimate": 17944,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "SUNKEN_ZIGGURAT_CATACOMB",
+      "targetBiomeKeywords": [
+        "soul_sand_valley"
+      ],
+      "bossDisplayName": "Cinder-Sovereign Ashenvale",
+      "miniBossDisplayName": "Soul-Flame Ossuary Keeper",
+      "bossMechanicTitle": "Ashen Eclipse & Soul-Bearer March",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:nether_rift_relic",
+      "relicItemName": "Nether Rift Relic",
+      "shardId": "adventurepack_rpg:nether_dungeon_shard",
+      "shardName": "Nether Dungeon Shard",
+      "hoardId": "adventurepack_rpg:nether_dungeon_hoard",
+      "hoardName": "Nether Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:cinder_drake_token",
+      "secretMountName": "Cinder-Lord Wyrd Drake Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:ignis_kar_slag_greataxe",
+        "ap_uniques:blutwald_crimson_reaper",
+        "ap_uniques:aether_warped_grimoire",
+        "ap_uniques:vulkanschlund_ember_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Ignis-Kar Slag Greataxe",
+        "Bloodwood Crimson Reaper",
+        "Aether Grove Warped Grimoire",
+        "Volcanic Maw Ember Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Soul-Catacomb Rift in a Soul Sand Valley using a Nether Rift Relic.",
+      "loreChronicle": {
+        "title": "Dirge of Ash Necropolis",
+        "author": "Warden Gareth Blackwood",
+        "subtitle": "The Ashen Soul-Ziggurat of the Valley",
+        "pages": [
+          "From pale bone dunes of the Soul Sand Valley rises Ash Necropolis, a tiered mausoleum lit by restless blue soul-fire. Whispering ash drifts through its stepped crypts where fallen warlords wait in armoured stillness.",
+          "Take a Nether Rift Relic into the Soul Sand Valley (Lv 28+). Channel it amidst the fossil ribs and soul soil to open a permanent five-player gateway into the Ashen Soul-Ziggurat.",
+          "The Ash-Pharaoh commands the deep sanctum against a full five-player company. Unlock the Sealed Vault via its three Pedestals, break through the cracked masonry behind the hoard, and offer three Nether Shards to claim the Cinder Drake."
+        ]
+      }
+    },
+    {
+      "id": "vulkanschlund",
+      "displayName": "Volcanic Maw — Basalt Spire Bastion",
+      "realmTier": "nether",
+      "dimensionKey": "BIOME_DUNGEONS_NETHER_KEY",
+      "hostDimensionKey": "NETHER",
+      "requiredVisitedDimension": "minecraft:the_nether",
+      "minLevel": 30,
+      "eliteLevel": 38,
+      "miniBossLevel": 41,
+      "bossLevel": 45,
+      "eliteHpEstimate": 1062,
+      "miniBossHpEstimate": 5828,
+      "apexBossHpEstimate": 20111,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "WIND_CITADEL",
+      "targetBiomeKeywords": [
+        "basalt_deltas"
+      ],
+      "bossDisplayName": "Caldera Warlord Pyrrhos",
+      "miniBossDisplayName": "Basalt Pillar Colossus",
+      "bossMechanicTitle": "Caldera Quake & Living Magma",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:nether_rift_relic",
+      "relicItemName": "Nether Rift Relic",
+      "shardId": "adventurepack_rpg:nether_dungeon_shard",
+      "shardName": "Nether Dungeon Shard",
+      "hoardId": "adventurepack_rpg:nether_dungeon_hoard",
+      "hoardName": "Nether Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:cinder_drake_token",
+      "secretMountName": "Cinder-Lord Wyrd Drake Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:ignis_kar_slag_greataxe",
+        "ap_uniques:blutwald_crimson_reaper",
+        "ap_uniques:aether_warped_grimoire",
+        "ap_uniques:vulkanschlund_ember_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Ignis-Kar Slag Greataxe",
+        "Bloodwood Crimson Reaper",
+        "Aether Grove Warped Grimoire",
+        "Volcanic Maw Ember Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Caldera Bastion Rift in the Basalt Deltas using a Nether Rift Relic.",
+      "loreChronicle": {
+        "title": "Log of the Volcanic Maw",
+        "author": "Surveyor Roland Kestrel",
+        "subtitle": "The Caldera Spire-Citadel of Basalt",
+        "pages": [
+          "Spiked towers of hexagonal basalt crown the Volcanic Maw, a volcanic fortress perched above roaring magma vents. Falling cinders coat every parapet while iron chains suspend war-bridges across the choking caldera.",
+          "Bear a Nether Rift Relic into the Basalt Deltas (Lv 30+). Raise it amidst the ash plumes and basalt columns to carve a permanent five-player portal into the Caldera Spire-Citadel.",
+          "Five fire-hardened raiders must face the Caldera Sovereign for the Ember Talisman. Attune the three Sanctum Pedestals to open the Grand Vault, shatter the hidden wall beyond it, and bring three Nether Shards to awaken the Cinder Drake."
+        ]
+      }
+    },
+    {
+      "id": "vaelorith",
+      "displayName": "Vaelorith — Astral Astrolabe Vault",
+      "realmTier": "end",
+      "dimensionKey": "BIOME_DUNGEONS_END_KEY",
+      "hostDimensionKey": "END",
+      "requiredVisitedDimension": "minecraft:the_end",
+      "minLevel": 38,
+      "eliteLevel": 46,
+      "miniBossLevel": 49,
+      "bossLevel": 52,
+      "eliteHpEstimate": 1512,
+      "miniBossHpEstimate": 7472,
+      "apexBossHpEstimate": 25167,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "FLOATING_CLOCKWORK_VAULT",
+      "targetBiomeKeywords": [
+        "end_highlands"
+      ],
+      "bossDisplayName": "Star-Prelate Vaelorith",
+      "miniBossDisplayName": "Astral Meridian Warden",
+      "bossMechanicTitle": "Astral Astrolabe",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:end_rift_relic",
+      "relicItemName": "End Rift Relic",
+      "shardId": "adventurepack_rpg:end_dungeon_shard",
+      "shardName": "End Dungeon Shard",
+      "hoardId": "adventurepack_rpg:end_dungeon_hoard",
+      "hoardName": "End Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:astral_seraph_mount_token",
+      "secretMountName": "Astral Seraph Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelorith_star_lance",
+        "ap_uniques:chorus_void_blade",
+        "ap_uniques:sternenbruecke_seraph_bow",
+        "ap_uniques:drachen_reliquiar_amulet"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelorith Star Lance",
+        "Chorus Gardens Void Blade",
+        "Starbridge Seraph Bow",
+        "Dragon Reliquary Amulet"
+      ],
+      "triggerSummary": "Awaken a permanent Astral Vault Rift on the End Highlands using an End Rift Relic.",
+      "loreChronicle": {
+        "title": "Star-Chart of Vaelorith",
+        "author": "Astronomer Lyra Dunmore",
+        "subtitle": "The Star-Vault of the Outer Highlands",
+        "pages": [
+          "Atop the tallest End Highlands rests Vaelorith, a floating observatory of pale purpur and gilded rings. Silver starlight pours across void-girt bridges where ancient stargazers charted the edges of creation.",
+          "Forge an End Rift Relic from purpur, ender pearl, chorus fruit, amethyst, and compass. Invoke it in the End Highlands (Lv 38+) to open a permanent five-player portal into the Star-Vault of Vaelorith.",
+          "The Star-Warden's lance strikes with celestial fury; bring five allies for Vaelorith's Star Lance. Align the three Puzzle Pedestals to unseal the Vault, breach the secret wall behind it, and offer three End Shards for the Astral Seraph."
+        ]
+      }
+    },
+    {
+      "id": "chorus_garten",
+      "displayName": "Chorus Gardens — Conservatory of Echoes",
+      "realmTier": "end",
+      "dimensionKey": "BIOME_DUNGEONS_END_KEY",
+      "hostDimensionKey": "END",
+      "requiredVisitedDimension": "minecraft:the_end",
+      "minLevel": 40,
+      "eliteLevel": 48,
+      "miniBossLevel": 51,
+      "bossLevel": 54,
+      "eliteHpEstimate": 1625,
+      "miniBossHpEstimate": 7883,
+      "apexBossHpEstimate": 26611,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "ROOT_CATHEDRAL_DOME",
+      "targetBiomeKeywords": [
+        "end_midlands"
+      ],
+      "bossDisplayName": "Chorus-Cantor Orphea",
+      "miniBossDisplayName": "Void-Blossom Custodian",
+      "bossMechanicTitle": "Conservatory of Echoes",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:end_rift_relic",
+      "relicItemName": "End Rift Relic",
+      "shardId": "adventurepack_rpg:end_dungeon_shard",
+      "shardName": "End Dungeon Shard",
+      "hoardId": "adventurepack_rpg:end_dungeon_hoard",
+      "hoardName": "End Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:astral_seraph_mount_token",
+      "secretMountName": "Astral Seraph Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelorith_star_lance",
+        "ap_uniques:chorus_void_blade",
+        "ap_uniques:sternenbruecke_seraph_bow",
+        "ap_uniques:drachen_reliquiar_amulet"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelorith Star Lance",
+        "Chorus Gardens Void Blade",
+        "Starbridge Seraph Bow",
+        "Dragon Reliquary Amulet"
+      ],
+      "triggerSummary": "Awaken a permanent Conservatory Rift across the End Midlands using an End Rift Relic.",
+      "loreChronicle": {
+        "title": "Hymn of Chorus Gardens",
+        "author": "Cantor Evelyn Greymoor",
+        "subtitle": "The Cathedral of Echoing Blooms",
+        "pages": [
+          "Across the quiet End Midlands blooms Chorus Gardens, a soaring violet cathedral entwined with crystalline chorus boughs. Every chime echoes twice through its arched galleries, bending distances for unwary explorers.",
+          "Carry an End Rift Relic into the End Midlands (Lv 40+) after reaching The End. Activate the astrolabe beneath the chorus stalks to bind a permanent five-player portal into Chorus Gardens.",
+          "The Void-Cantor demands a five-player fellowship to claim the Chorus Void Blade. Awaken all three Altar Pedestals to open the Grand Vault, break the concealed rear wall, and present three End Shards at the shrine for the Astral Seraph."
+        ]
+      }
+    },
+    {
+      "id": "rand_der_leere",
+      "displayName": "Edge of the Void — Citadel of the Void Rim",
+      "realmTier": "end",
+      "dimensionKey": "BIOME_DUNGEONS_END_KEY",
+      "hostDimensionKey": "END",
+      "requiredVisitedDimension": "minecraft:the_end",
+      "minLevel": 42,
+      "eliteLevel": 50,
+      "miniBossLevel": 53,
+      "bossLevel": 56,
+      "eliteHpEstimate": 1738,
+      "miniBossHpEstimate": 8294,
+      "apexBossHpEstimate": 28056,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "WIND_CITADEL",
+      "targetBiomeKeywords": [
+        "end_barrens"
+      ],
+      "bossDisplayName": "Null-Castellan Nyxar",
+      "miniBossDisplayName": "Barrens Edge Reaver",
+      "bossMechanicTitle": "Event Horizon",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:end_rift_relic",
+      "relicItemName": "End Rift Relic",
+      "shardId": "adventurepack_rpg:end_dungeon_shard",
+      "shardName": "End Dungeon Shard",
+      "hoardId": "adventurepack_rpg:end_dungeon_hoard",
+      "hoardName": "End Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:astral_seraph_mount_token",
+      "secretMountName": "Astral Seraph Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelorith_star_lance",
+        "ap_uniques:chorus_void_blade",
+        "ap_uniques:sternenbruecke_seraph_bow",
+        "ap_uniques:drachen_reliquiar_amulet"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelorith Star Lance",
+        "Chorus Gardens Void Blade",
+        "Starbridge Seraph Bow",
+        "Dragon Reliquary Amulet"
+      ],
+      "triggerSummary": "Awaken a permanent Void-Rim Citadel Rift in the End Barrens using an End Rift Relic.",
+      "loreChronicle": {
+        "title": "Watch of Edge of the Void",
+        "author": "Captain Oswin Redvale",
+        "subtitle": "The Citadel at the Abyssal Rim",
+        "pages": [
+          "On the farthest shelf of the End Barrens stands Edge of the Void, a stark bastion jutting straight over bottomless night. Obsidian buttresses brace against howling void-winds where no chorus flower dares to root.",
+          "Bring an End Rift Relic out to the End Barrens (Lv 42+). Lift the relic along the desolate rim to awaken a permanent five-player portal anchored to the Citadel's sheltered entry platform.",
+          "The Abyss-Marshal rules the rim arena and crushes lone challengers; assemble five heroes. Trigger the three Sanctum Pedestals to unseal the Grand Vault, pierce the hidden stone wall behind it, and bring three End Shards for the Astral Seraph."
+        ]
+      }
+    },
+    {
+      "id": "sternenbruecke",
+      "displayName": "Starbridge — Celestial Span Reliquary",
+      "realmTier": "end",
+      "dimensionKey": "BIOME_DUNGEONS_END_KEY",
+      "hostDimensionKey": "END",
+      "requiredVisitedDimension": "minecraft:the_end",
+      "minLevel": 44,
+      "eliteLevel": 52,
+      "miniBossLevel": 55,
+      "bossLevel": 58,
+      "eliteHpEstimate": 1850,
+      "miniBossHpEstimate": 8708,
+      "apexBossHpEstimate": 29500,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "FLOATING_CLOCKWORK_VAULT",
+      "targetBiomeKeywords": [
+        "small_end_islands"
+      ],
+      "bossDisplayName": "Seraph-Warden Caelestis",
+      "miniBossDisplayName": "Starbridge Archon",
+      "bossMechanicTitle": "Celestial Judgement",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:end_rift_relic",
+      "relicItemName": "End Rift Relic",
+      "shardId": "adventurepack_rpg:end_dungeon_shard",
+      "shardName": "End Dungeon Shard",
+      "hoardId": "adventurepack_rpg:end_dungeon_hoard",
+      "hoardName": "End Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:astral_seraph_mount_token",
+      "secretMountName": "Astral Seraph Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelorith_star_lance",
+        "ap_uniques:chorus_void_blade",
+        "ap_uniques:sternenbruecke_seraph_bow",
+        "ap_uniques:drachen_reliquiar_amulet"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelorith Star Lance",
+        "Chorus Gardens Void Blade",
+        "Starbridge Seraph Bow",
+        "Dragon Reliquary Amulet"
+      ],
+      "triggerSummary": "Awaken a permanent Celestial Span Rift on the Small End Islands using an End Rift Relic.",
+      "loreChronicle": {
+        "title": "Codex of Starbridge",
+        "author": "Navigator Alaric Holt",
+        "subtitle": "The Astral Span-Vault of the Islets",
+        "pages": [
+          "Linking scattered void islets hangs Starbridge, a grand suspension vault of shimmering end-stone arches and lantern-lit starways. Travellers hear distant harp-chords drifting between its floating clockwork piers.",
+          "Carry an End Rift Relic across the Small End Islands (Lv 44+). Raise the relic upon an outer islet to conjure a permanent five-player portal onto the Astral Span-Vault.",
+          "Five resolute companions are needed to best the Bridge-Seraph and earn the Seraph Bow. Attune all three Puzzle Pedestals to unlock the Vault, shatter the secret rear wall, and offer three End Shards to summon the Astral Seraph mount."
+        ]
+      }
+    },
+    {
+      "id": "drachen_reliquiar",
+      "displayName": "Dragon Reliquary — Sanctum of the Elder Wyrm",
+      "realmTier": "end",
+      "dimensionKey": "BIOME_DUNGEONS_END_KEY",
+      "hostDimensionKey": "END",
+      "requiredVisitedDimension": "minecraft:the_end",
+      "minLevel": 48,
+      "eliteLevel": 56,
+      "miniBossLevel": 60,
+      "bossLevel": 65,
+      "eliteHpEstimate": 2044,
+      "miniBossHpEstimate": 9750,
+      "apexBossHpEstimate": 34514,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "ROOT_CATHEDRAL_DOME",
+      "targetBiomeKeywords": [
+        "the_end"
+      ],
+      "bossDisplayName": "Wyrm-Hierophant Drakonis",
+      "miniBossDisplayName": "Obsidian Choir Guardian",
+      "bossMechanicTitle": "Wyrm's Reliquary",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:end_rift_relic",
+      "relicItemName": "End Rift Relic",
+      "shardId": "adventurepack_rpg:end_dungeon_shard",
+      "shardName": "End Dungeon Shard",
+      "hoardId": "adventurepack_rpg:end_dungeon_hoard",
+      "hoardName": "End Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:astral_seraph_mount_token",
+      "secretMountName": "Astral Seraph Roc Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:vaelorith_star_lance",
+        "ap_uniques:chorus_void_blade",
+        "ap_uniques:sternenbruecke_seraph_bow",
+        "ap_uniques:drachen_reliquiar_amulet"
+      ],
+      "exclusiveUniqueNames": [
+        "Vaelorith Star Lance",
+        "Chorus Gardens Void Blade",
+        "Starbridge Seraph Bow",
+        "Dragon Reliquary Amulet"
+      ],
+      "triggerSummary": "Awaken a permanent Dragon Reliquary Rift upon the Central End Island using an End Rift Relic.",
+      "loreChronicle": {
+        "title": "Rite of Dragon Reliquary",
+        "author": "Archivist Beatrice Thorne",
+        "subtitle": "The Sanctum of the Elder Wyrm",
+        "pages": [
+          "Crowned by obsidian spires near the central End isle stands the Dragon Reliquary, a vaulted ossuary preserving dragonfire braziers and primordial trophies. Ancient scales gleam along cathedral ribs steeped in draconic majesty.",
+          "Bear an End Rift Relic upon The End's central island (Lv 48+). Channel the astrolabe beneath the obsidian pillars to raise a permanent five-player portal into the Sanctum of the Elder Wyrm.",
+          "The Reliquary Wyrm-Lord tests even five veteran champions guarding the Dragonheart Amulet. Align the three Pedestals to open the Sealed Vault, break the hidden shrine wall beyond, and offer three End Shards for the Astral Seraph."
+        ]
+      }
+    },
+    {
+      "id": "kupfer_sanktuarium",
+      "displayName": "Copper Sanctuary — Verdigris Coil Cathedral",
+      "realmTier": "wyrd",
+      "dimensionKey": "BIOME_DUNGEONS_WYRD_KEY",
+      "hostDimensionKey": "THE_WYRD_KEY",
+      "requiredVisitedDimension": "adventurepack_realm:the_wyrd",
+      "minLevel": 58,
+      "eliteLevel": 68,
+      "miniBossLevel": 73,
+      "bossLevel": 78,
+      "eliteHpEstimate": 2628,
+      "miniBossHpEstimate": 12458,
+      "apexBossHpEstimate": 43824,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "ROOT_CATHEDRAL_DOME",
+      "targetBiomeKeywords": [
+        "wyrd_verdigris_arbor"
+      ],
+      "bossDisplayName": "Arch-Galvanist Cuprion",
+      "miniBossDisplayName": "Verdigris Coil-Sentinel",
+      "bossMechanicTitle": "Galvanic Conduit",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:wyrd_rift_relic",
+      "relicItemName": "Wyrd Rift Relic",
+      "shardId": "adventurepack_rpg:wyrd_dungeon_shard",
+      "shardName": "Wyrd Dungeon Shard",
+      "hoardId": "adventurepack_rpg:wyrd_dungeon_hoard",
+      "hoardName": "Wyrd Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:clockwork_scarab_token",
+      "secretMountName": "Clockwork Wyrd Scarab Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:chronos_clockwork_blade",
+        "ap_uniques:verdigris_voltaic_scepter",
+        "ap_uniques:dynamo_overclock_shield",
+        "ap_uniques:alethios_singularity_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Chronos Clockwork Blade",
+        "Verdigris Voltaic Scepter",
+        "Dynamo Overclock Shield",
+        "Alethios Singularity Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Verdigris Cathedral Rift in the Cupric Tanglewood using a Wyrd Rift Relic.",
+      "loreChronicle": {
+        "title": "Tome of Copper Sanctuary",
+        "author": "Artificer William Brasse",
+        "subtitle": "The Verdigris Dome of Oxidized Brass",
+        "pages": [
+          "Woven from oxidized copper boughs and weathered bronze arches, Copper Sanctuary hums like a living dynamo beneath green patina domes. Sparks dance along verdigris root-conduits older than any mortal kingdom.",
+          "Craft a Wyrd Rift Relic from ancient runed stone, copper block, gold, diamond, and compass. Invoke it inside the Wyrd Verdigris Arbor (Lv 58+) to open a permanent five-player portal into Copper Sanctuary.",
+          "The Verdigris Hierophant commands storming copper coils; muster five champions for the Voltaic Scepter. Trigger three Pedestals to open the Vault, break the concealed wall beyond, and offer three Wyrd Shards for the Clockwork Scarab."
+        ]
+      }
+    },
+    {
+      "id": "chronos_krypta",
+      "displayName": "Chronos Crypt — Gilded Pendulum Vault",
+      "realmTier": "wyrd",
+      "dimensionKey": "BIOME_DUNGEONS_WYRD_KEY",
+      "hostDimensionKey": "THE_WYRD_KEY",
+      "requiredVisitedDimension": "adventurepack_realm:the_wyrd",
+      "minLevel": 62,
+      "eliteLevel": 72,
+      "miniBossLevel": 77,
+      "bossLevel": 82,
+      "eliteHpEstimate": 2822,
+      "miniBossHpEstimate": 13292,
+      "apexBossHpEstimate": 46689,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "FLOATING_CLOCKWORK_VAULT",
+      "targetBiomeKeywords": [
+        "wyrd_gilded_spires"
+      ],
+      "bossDisplayName": "Horologist-Sovereign Chronos",
+      "miniBossDisplayName": "Gilded Escapement Warden",
+      "bossMechanicTitle": "Horology of Fate",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:wyrd_rift_relic",
+      "relicItemName": "Wyrd Rift Relic",
+      "shardId": "adventurepack_rpg:wyrd_dungeon_shard",
+      "shardName": "Wyrd Dungeon Shard",
+      "hoardId": "adventurepack_rpg:wyrd_dungeon_hoard",
+      "hoardName": "Wyrd Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:clockwork_scarab_token",
+      "secretMountName": "Clockwork Wyrd Scarab Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:chronos_clockwork_blade",
+        "ap_uniques:verdigris_voltaic_scepter",
+        "ap_uniques:dynamo_overclock_shield",
+        "ap_uniques:alethios_singularity_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Chronos Clockwork Blade",
+        "Verdigris Voltaic Scepter",
+        "Dynamo Overclock Shield",
+        "Alethios Singularity Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Pendulum Vault Rift among the Gilded Spirelands using a Wyrd Rift Relic.",
+      "loreChronicle": {
+        "title": "Horologium of Chronos Crypt",
+        "author": "Watchmaker Henry Lind",
+        "subtitle": "The Gilded Clockwork Vault of Spires",
+        "pages": [
+          "Within the gilded spires of The Wyrd ticks Chronos Crypt, a suspended horologium of interlocking brass pendulums and runic sundials. Footsteps echo slightly out of turn as the vault's great escapement measures forgotten epochs.",
+          "Bring a Wyrd Rift Relic into the Wyrd Gilded Spires (Lv 62+). Raise the cog-relic beneath the towering metallic needles to anchor a permanent five-player portal into Chronos Crypt.",
+          "Five endgame heroes must confront the Horologium Warden for the Chronos Clockwork Blade. Align all three Altar Pedestals to unbar the Sealed Vault, breach the secret rear wall, and offer three Wyrd Shards for the Clockwork Scarab."
+        ]
+      }
+    },
+    {
+      "id": "dynamo_zitadelle",
+      "displayName": "Dynamo Citadel — Redstone Spire Bastion",
+      "realmTier": "wyrd",
+      "dimensionKey": "BIOME_DUNGEONS_WYRD_KEY",
+      "hostDimensionKey": "THE_WYRD_KEY",
+      "requiredVisitedDimension": "adventurepack_realm:the_wyrd",
+      "minLevel": 66,
+      "eliteLevel": 76,
+      "miniBossLevel": 81,
+      "bossLevel": 85,
+      "eliteHpEstimate": 3017,
+      "miniBossHpEstimate": 14125,
+      "apexBossHpEstimate": 48838,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "WIND_CITADEL",
+      "targetBiomeKeywords": [
+        "wyrd_redstone_rigs"
+      ],
+      "bossDisplayName": "Overclock-Castellan Ferrum",
+      "miniBossDisplayName": "Redstone Conduit Colossus",
+      "bossMechanicTitle": "Redstone Overclock",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:wyrd_rift_relic",
+      "relicItemName": "Wyrd Rift Relic",
+      "shardId": "adventurepack_rpg:wyrd_dungeon_shard",
+      "shardName": "Wyrd Dungeon Shard",
+      "hoardId": "adventurepack_rpg:wyrd_dungeon_hoard",
+      "hoardName": "Wyrd Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:clockwork_scarab_token",
+      "secretMountName": "Clockwork Wyrd Scarab Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:chronos_clockwork_blade",
+        "ap_uniques:verdigris_voltaic_scepter",
+        "ap_uniques:dynamo_overclock_shield",
+        "ap_uniques:alethios_singularity_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Chronos Clockwork Blade",
+        "Verdigris Voltaic Scepter",
+        "Dynamo Overclock Shield",
+        "Alethios Singularity Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Dynamo Citadel Rift within the Redstone Rigs using a Wyrd Rift Relic.",
+      "loreChronicle": {
+        "title": "Manual of Dynamo Citadel",
+        "author": "Engineer Clara Falconer",
+        "subtitle": "The Redstone Bastion of the Rigs",
+        "pages": [
+          "Iron pylons and glowing redstone coils crown Dynamo Citadel, a fortress of crackling turbines and armored galleries forged in The Wyrd's industrial heart. Copper busbars thunder with stored energy along every rampart.",
+          "Carry a Wyrd Rift Relic into the Wyrd Redstone Rigs (Lv 66+). Channel the relic amid the redstone scaffolds to open a permanent five-player gateway straight into Dynamo Citadel.",
+          "The Dynamo Overlord overloads lone intruders; rally five allies to earn the Overclock Shield. Activate all three Sanctum Pedestals to unseal the Grand Vault, break the hidden wall behind it, and bring three Wyrd Shards for the Clockwork Scarab."
+        ]
+      }
+    },
+    {
+      "id": "beinhaus_alethios",
+      "displayName": "Ossuary of Alethios — Calcified Ossuary Ziggurat",
+      "realmTier": "wyrd",
+      "dimensionKey": "BIOME_DUNGEONS_WYRD_KEY",
+      "hostDimensionKey": "THE_WYRD_KEY",
+      "requiredVisitedDimension": "adventurepack_realm:the_wyrd",
+      "minLevel": 72,
+      "eliteLevel": 82,
+      "miniBossLevel": 86,
+      "bossLevel": 90,
+      "eliteHpEstimate": 3308,
+      "miniBossHpEstimate": 15167,
+      "apexBossHpEstimate": 52419,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "SUNKEN_ZIGGURAT_CATACOMB",
+      "targetBiomeKeywords": [
+        "wyrd_calcified_boneyards"
+      ],
+      "bossDisplayName": "Ossuary Archon Alethios",
+      "miniBossDisplayName": "Calcified Marrow-Goliath",
+      "bossMechanicTitle": "Calcified Ossuary",
+      "bossPhaseCount": 3,
+      "relicItemId": "adventurepack_realm:wyrd_rift_relic",
+      "relicItemName": "Wyrd Rift Relic",
+      "shardId": "adventurepack_rpg:wyrd_dungeon_shard",
+      "shardName": "Wyrd Dungeon Shard",
+      "hoardId": "adventurepack_rpg:wyrd_dungeon_hoard",
+      "hoardName": "Wyrd Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:clockwork_scarab_token",
+      "secretMountName": "Clockwork Wyrd Scarab Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:chronos_clockwork_blade",
+        "ap_uniques:verdigris_voltaic_scepter",
+        "ap_uniques:dynamo_overclock_shield",
+        "ap_uniques:alethios_singularity_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Chronos Clockwork Blade",
+        "Verdigris Voltaic Scepter",
+        "Dynamo Overclock Shield",
+        "Alethios Singularity Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Ossuary Ziggurat Rift inside the Calcified Boneyards using a Wyrd Rift Relic.",
+      "loreChronicle": {
+        "title": "Testament of the Ossuary",
+        "author": "Chronicler Martin Hawk",
+        "subtitle": "The Calcified Ossuary of Alethios",
+        "pages": [
+          "Half-buried in calcified metal ribs lies the Ossuary of Alethios, a solemn sunken ziggurat where petrified bone meets tarnished alloy. Echoes of Young Alethios's wanderings linger in silent alcoves lined with fossilized armor.",
+          "Take a Wyrd Rift Relic into the Wyrd Calcified Boneyards (Lv 72+). Invoke the relic among the metallic marrow-spires to awaken a permanent five-player portal into the Ossuary of Alethios.",
+          "The Ossuary Sovereign awaits a full five-player raid within the bone-ringed arena. Attune the three Puzzle Pedestals to unlock the Grand Vault, fracture the secret chamber wall behind it, and offer three Wyrd Shards for the Clockwork Scarab."
+        ]
+      }
+    },
+    {
+      "id": "singularitaets_gewolbe",
+      "displayName": "Singularity Vault — Obsidian Vault of Ends",
+      "realmTier": "wyrd",
+      "dimensionKey": "BIOME_DUNGEONS_WYRD_KEY",
+      "hostDimensionKey": "THE_WYRD_KEY",
+      "requiredVisitedDimension": "adventurepack_realm:the_wyrd",
+      "minLevel": 78,
+      "eliteLevel": 88,
+      "miniBossLevel": 94,
+      "bossLevel": 100,
+      "eliteHpEstimate": 3600,
+      "miniBossHpEstimate": 16880,
+      "apexBossHpEstimate": 60000,
+      "recommendedPartySize": 5,
+      "portalPermanent": true,
+      "archetype": "FLOATING_CLOCKWORK_VAULT",
+      "targetBiomeKeywords": [
+        "wyrd_obsidian_vaults",
+        "wyrd_adamantine_vaults"
+      ],
+      "bossDisplayName": "Sovereign of the Final Vault",
+      "miniBossDisplayName": "Adamantine Seal-Warden",
+      "bossMechanicTitle": "Sovereign of the Singularity",
+      "bossPhaseCount": 4,
+      "relicItemId": "adventurepack_realm:wyrd_rift_relic",
+      "relicItemName": "Wyrd Rift Relic",
+      "shardId": "adventurepack_rpg:wyrd_dungeon_shard",
+      "shardName": "Wyrd Dungeon Shard",
+      "hoardId": "adventurepack_rpg:wyrd_dungeon_hoard",
+      "hoardName": "Wyrd Dungeon Hoard",
+      "secretMountTokenId": "adventurepack_mounts:clockwork_scarab_token",
+      "secretMountName": "Clockwork Wyrd Scarab Token",
+      "exclusiveUniqueIds": [
+        "ap_uniques:chronos_clockwork_blade",
+        "ap_uniques:verdigris_voltaic_scepter",
+        "ap_uniques:dynamo_overclock_shield",
+        "ap_uniques:alethios_singularity_talisman"
+      ],
+      "exclusiveUniqueNames": [
+        "Chronos Clockwork Blade",
+        "Verdigris Voltaic Scepter",
+        "Dynamo Overclock Shield",
+        "Alethios Singularity Talisman"
+      ],
+      "triggerSummary": "Awaken a permanent Singularity Vault Rift inside the Obsidian or Adamantine Vaults using a Wyrd Rift Relic.",
+      "loreChronicle": {
+        "title": "Seal of the Singularity",
+        "author": "Magister Conrad Stone",
+        "subtitle": "The Vault of Adamantine Convergence",
+        "pages": [
+          "At the deepest metallic crust of The Wyrd floats the Singularity Vault, an impossibly dense reliquary of black obsidian and adamantine rings. Gravity hums low across its floating halls where ancient relics converge.",
+          "Carry a Wyrd Rift Relic into the Wyrd Obsidian Vaults or Wyrd Adamantine Vaults (Lv 78+). Raise the cog-relic to unseal a permanent five-player portal into the Singularity Vault.",
+          "The Singularity Archon guards the Alethios Singularity Talisman against five legendary champions. Align all three Pedestals to unseal the Grand Vault, break the hidden rear wall, and offer three Wyrd Shards for the Clockwork Scarab."
+        ]
+      }
+    }
+  ]
+}

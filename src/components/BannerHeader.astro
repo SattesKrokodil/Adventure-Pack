@@ -1,0 +1,58 @@
+---
+export interface StatItem {
+  label: string;
+  value: string;
+}
+
+export interface Props {
+  banner: string;
+  title?: string;
+  subtitle?: string;
+  stats?: StatItem[];
+}
+
+const { banner, title, subtitle, stats } = Astro.props;
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const resolveAsset = (path: string): string => {
+  if (!path) return '';
+  if (/^(https?:|data:|\/\/)/i.test(path)) return path;
+  const cleaned = path.replace(/^\/+/, '');
+  const baseNoLead = base.replace(/^\/+/, '');
+  if (baseNoLead && cleaned.startsWith(baseNoLead)) {
+    return '/' + cleaned;
+  }
+  return base + cleaned;
+};
+
+const bannerSrc = resolveAsset(banner);
+const cleanSubtitle = subtitle?.trim() ?? '';
+const hasStats = Boolean(stats && stats.length > 0);
+---
+
+<div class="ap-banner not-content">
+  <div class="ap-banner-media">
+    <img
+      src={bannerSrc}
+      alt={title || 'Section Banner'}
+      class="ap-banner-img"
+      loading="eager"
+      decoding="async"
+    />
+  </div>
+  {(cleanSubtitle || hasStats) && (
+    <div class="ap-banner-footer">
+      {cleanSubtitle && <p class="ap-banner-subtitle-bar">{cleanSubtitle}</p>}
+      {hasStats && (
+        <div class="ap-banner-ribbon" role="list" aria-label="Section summary metrics">
+          {stats!.map((stat) => (
+            <div class="ap-banner-stat" role="listitem">
+              <span class="ap-banner-stat-value">{stat.value}</span>
+              <span class="ap-banner-stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )}
+</div>
