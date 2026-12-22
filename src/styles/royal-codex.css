@@ -176,19 +176,39 @@ nav.sidebar .sidebar-content {
   font-weight: 600;
 }
 
-/* Styled Markdown Tables */
-.sl-markdown-content table {
+/* Splash Hero without side logo — clean centered Royal Codex header */
+.hero {
+  grid-template-columns: 1fr !important;
+  text-align: center;
+  padding-block: 2.5rem 1.75rem !important;
+}
+
+.hero .stack,
+.hero .copy,
+.hero .actions {
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.hero .copy {
+  max-width: 52rem;
+}
+
+/* Styled Markdown Tables — generous breathable padding on all cells & outer edges */
+.sl-markdown-content table:not(.ap-codex-table) {
   border-collapse: separate;
   border-spacing: 0;
   width: 100%;
   border: 1px solid var(--ap-gold-border);
-  border-radius: 0.6rem;
+  border-radius: 0.7rem;
   overflow: hidden;
   background: var(--ap-bg-elevated);
   box-shadow: var(--ap-shadow-card);
+  margin-block: 1.35rem;
 }
 
-.sl-markdown-content thead th {
+.sl-markdown-content table:not(.ap-codex-table) thead th {
   background: linear-gradient(180deg, rgba(212, 168, 75, 0.16), rgba(212, 168, 75, 0.06));
   color: var(--ap-gold-bright);
   font-family: var(--ap-font-display);
@@ -196,10 +216,51 @@ nav.sidebar .sidebar-content {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--ap-gold-border);
+  padding: 0.9rem 1.25rem !important;
+  text-align: left;
+  vertical-align: middle;
 }
 
-.sl-markdown-content tbody tr:hover {
+.sl-markdown-content table:not(.ap-codex-table) tbody td {
+  padding: 0.85rem 1.25rem !important;
+  border-bottom: 1px solid var(--ap-border-subtle);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.sl-markdown-content table:not(.ap-codex-table) :is(th, td):first-child {
+  padding-inline-start: 1.4rem !important;
+}
+
+.sl-markdown-content table:not(.ap-codex-table) :is(th, td):last-child {
+  padding-inline-end: 1.4rem !important;
+}
+
+.sl-markdown-content table:not(.ap-codex-table) tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sl-markdown-content table:not(.ap-codex-table) tbody tr:hover {
   background: var(--ap-bg-hover);
+}
+
+/* Breathable padding across Starlight asides, cards, link cards & blockquotes */
+.sl-markdown-content .starlight-aside {
+  padding: 1.15rem 1.4rem !important;
+  border-radius: 0.65rem;
+  margin-block: 1.35rem;
+}
+
+.sl-markdown-content .card,
+.sl-markdown-content .sl-link-card {
+  padding: 1.25rem 1.45rem !important;
+  border-radius: 0.75rem;
+}
+
+.sl-markdown-content blockquote {
+  padding: 0.9rem 1.35rem !important;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgba(212, 168, 75, 0.05);
 }
 
 /* Gold-trimmed cards & callouts */
@@ -207,7 +268,7 @@ nav.sidebar .sidebar-content {
   background: linear-gradient(180deg, var(--ap-bg-elevated), var(--ap-bg-surface));
   border: 1px solid var(--ap-gold-border);
   border-radius: 0.75rem;
-  padding: 1.15rem 1.25rem;
+  padding: 1.35rem 1.5rem;
   box-shadow: var(--ap-shadow-card);
   position: relative;
 }
@@ -596,9 +657,9 @@ nav.sidebar .sidebar-content {
 
 .ap-banner-subtitle-bar {
   margin: 0 !important;
-  padding: 0.65rem 1.05rem;
+  padding: 0.85rem 1.3rem;
   font-size: 0.88rem;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ap-text-secondary);
   border-bottom: 1px solid var(--ap-border-subtle);
 }
@@ -613,10 +674,10 @@ nav.sidebar .sidebar-content {
 }
 
 .ap-banner-stat {
-  padding: 0.7rem 1rem;
+  padding: 0.9rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  gap: 0.15rem;
   border-inline-end: 1px solid var(--ap-border-subtle);
 }
 
@@ -792,11 +853,11 @@ nav.sidebar .sidebar-content {
 }
 
 .ap-gallery-caption {
-  padding: 0.65rem 0.85rem;
-  font-size: 0.84rem;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.85rem;
   color: var(--ap-text-secondary);
   border-top: 1px solid var(--ap-border-subtle);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 dialog.ap-lightbox {
@@ -905,9 +966,9 @@ dialog.ap-lightbox::backdrop {
 .ap-codex-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.7rem;
   align-items: center;
-  padding: 0.85rem 1rem;
+  padding: 1rem 1.25rem;
   background: linear-gradient(180deg, var(--ap-bg-elevated), var(--ap-bg-surface));
   border-bottom: 1px solid var(--ap-gold-border);
 }
@@ -975,8 +1036,8 @@ dialog.ap-lightbox::backdrop {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.48rem 1rem;
-  font-size: 0.8rem;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.82rem;
   color: var(--ap-text-muted);
   background: var(--ap-bg-deep);
   border-bottom: 1px solid var(--ap-border-subtle);
@@ -1013,15 +1074,23 @@ dialog.ap-lightbox::backdrop {
   top: 0;
   z-index: 1;
   text-align: left;
-  padding: 0.52rem 0.55rem;
+  padding: 0.75rem 0.9rem !important;
   font-family: var(--ap-font-display);
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ap-gold-bright);
   background: var(--ap-bg-elevated);
   border-bottom: 1px solid var(--ap-gold-border);
   white-space: nowrap;
+}
+
+.ap-codex-table :is(th, td):first-child {
+  padding-inline-start: 1.05rem !important;
+}
+
+.ap-codex-table :is(th, td):last-child {
+  padding-inline-end: 1.05rem !important;
 }
 
 .ap-codex-th-sort {
@@ -1061,7 +1130,7 @@ dialog.ap-lightbox::backdrop {
 }
 
 .ap-codex-table td {
-  padding: 0.45rem 0.55rem;
+  padding: 0.68rem 0.9rem !important;
   vertical-align: middle;
   color: var(--ap-text-primary);
   border: none !important;
@@ -1180,10 +1249,10 @@ tr.is-open .ap-codex-toggle-btn {
 }
 
 .ap-codex-detail-panel {
-  padding: 0.9rem 1.1rem;
+  padding: 1.25rem 1.5rem;
   border-inline-start: 3px solid var(--ap-gold);
   display: grid;
-  gap: 0.8rem;
+  gap: 0.95rem;
   box-sizing: border-box;
 }
 
@@ -1225,7 +1294,7 @@ tr.is-open .ap-codex-toggle-btn {
 }
 
 .ap-codex-lore-page {
-  padding: 0.8rem 0.95rem;
+  padding: 1.05rem 1.25rem;
   border-radius: 0.55rem;
   border: 1px solid var(--ap-gold-border);
   background: linear-gradient(180deg, var(--ap-bg-elevated), var(--ap-bg-surface));

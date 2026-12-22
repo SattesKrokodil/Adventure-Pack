@@ -10,7 +10,7 @@ export default defineConfig({
       title: 'AdventurePack Wiki',
       description:
         'Official Royal Codex Wiki for AdventurePack v2.0.2 — Handcrafted Medieval Fantasy RPG for Minecraft 1.20.1',
-      favicon: '/images/cf_icon.png',
+      favicon: '/favicon.svg',
       customCss: ['./src/styles/royal-codex.css'],
       editLink: {
         baseUrl: 'https://github.com/SattesKrokodil/Adventure-Pack/edit/master/',
