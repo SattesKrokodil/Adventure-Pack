@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent QA Verification Audit for AdventurePack v2.0.2 Royal Codex Wiki.
+Independent QA Verification Audit for AdventurePack v3.0.0 Royal Codex Wiki.
 Audits wiki/dist/, wiki/astro.config.mjs, wiki/src/data/manifest.json,
 wiki/.github/workflows/deploy.yml, and git-tracked size under wiki/.
 Exit code 0 = all checks passed with 0 errors.
@@ -38,7 +38,7 @@ EXPECTED_TOTAL_HTML = 30  # 29 content pages + 404.html
 
 # All 26 required manifest counts that must be backed by CodexDatabase instances
 REQUIRED_MANIFEST_DATASETS: dict[str, tuple[int, str]] = {
-    "quests": (380, "quests/codex/index.html"),
+    "quests": (385, "quests/codex/index.html"),
     "karsheimNpcs": (31, "karsheim/npcs-and-merchants/index.html"),
     "karsheimOffers": (260, "karsheim/npcs-and-merchants/index.html"),
     "karsheimSanctums": (8, "karsheim/hall-of-realms/index.html"),
@@ -61,7 +61,7 @@ REQUIRED_MANIFEST_DATASETS: dict[str, tuple[int, str]] = {
     "supplyWebLinks": (33, "professions/overview-and-supply-web/index.html"),
     "blueprints": (60, "professions/discoverable-blueprints/index.html"),
     "mounts": (17, "companions/mounts/index.html"),
-    "familiars": (15, "companions/familiars/index.html"),
+    "familiars": (31, "companions/familiars/index.html"),
     "cards": (361, "companions/cards-backpacks-titles/index.html"),
     "titles": (74, "companions/cards-backpacks-titles/index.html"),
 }
@@ -887,7 +887,7 @@ def main() -> int:
     # REPORT
     # -------------------------------------------------------------------------
     print("=" * 72)
-    print("ADVENTUREPACK v2.0.2 ROYAL CODEX WIKI — QA DIST VERIFICATION REPORT")
+    print("ADVENTUREPACK v3.0.0 ROYAL CODEX WIKI — QA DIST VERIFICATION REPORT")
     print("=" * 72)
     print(f"HTML Pages Built       : {len(html_files)} total ({len(actual_content_html)} content + {'404.html' if '404.html' in rel_html_set else 'MISSING 404'})")
     print(f"Sidebar Links Verified : {len(sidebar_links)} / {len(sidebar_links)} (+ homepage = {len(expected_content_html)})")

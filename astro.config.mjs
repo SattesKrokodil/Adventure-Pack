@@ -9,7 +9,7 @@ export default defineConfig({
     starlight({
       title: 'AdventurePack Wiki',
       description:
-        'Official Royal Codex Wiki for AdventurePack v2.0.2 — Handcrafted Medieval Fantasy RPG for Minecraft 1.20.1',
+        'Official Royal Codex Wiki for AdventurePack v3.0.0 — Handcrafted Medieval Fantasy RPG for Minecraft 1.20.1',
       favicon: '/favicon.svg',
       customCss: ['./src/styles/royal-codex.css'],
       editLink: {

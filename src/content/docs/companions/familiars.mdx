@@ -1,6 +1,6 @@
 ---
 title: Shoulder Familiars
-description: Complete guide to AdventurePack v2.0.2's 15 Floating Shoulder Familiars — Familiar Grimoire ([.]), Bond Levels 1–30, 3 Evolution Stages, 3-Minute Feeding System, Combat Stances, Synergy Tree, and full Familiar Codex.
+description: Complete guide to AdventurePack v3.0.0's 31 Sculpted Shoulder Familiars — Familiar Grimoire ([.]), Lv. 5 Starter Quest (Hearthpaw Foxlet), Bond Levels 1–30, 3 Evolution Stages, 3-Minute Feeding System, AI Behavior Modes, Synergy Tree, and full Familiar Codex.
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -42,9 +42,9 @@ export const familiarRows = companionsData.familiars.map((f) => ({
 <BannerHeader
   banner="images/banner_06_mounts_familiars.png"
   title="Shoulder Familiars"
-  subtitle="15 Floating Elemental Companions with 3 Evolution Stages & Custom Synergy Trees"
+  subtitle="31 Sculpted Elemental Companions with 3 Evolution Stages, Lv. 5 Starter Quest & Custom Synergy Trees"
   stats={[
-    { label: 'Familiars', value: '15' },
+    { label: 'Familiars', value: String(companionsData.familiars.length) },
     { label: 'Bond Cap', value: 'Lv. 30' },
     { label: 'Evolutions', value: '3 Stages (1.75×)' },
     { label: 'Synergy Points', value: '10 (Free Respec)' },
@@ -58,7 +58,7 @@ export const familiarRows = companionsData.familiars.map((f) => ({
   <StatPill label="Acquisition" value="Wild Tamed · Crafted · Summoned" tone="frost" />
 </div>
 
-**Shoulder Familiars** are floating elemental spirits, arcane sprites, clockwork constructs, and miniature wyrms that orbit beside your character, priming elemental reactions, firing autonomous strikes, and granting passive combat buffs. Press **`[.]`** at any time to open the **Familiar Grimoire** — complete with an interactive 3D companion showcase, feeding controls, stance toggles, and Synergy Tree allocator.
+**Shoulder Familiars** are 31 custom-sculpted elemental spirits, woodland creatures, arcane sprites, clockwork constructs, and miniature wyrms that orbit beside your character, priming elemental reactions, firing autonomous strikes, and granting passive combat buffs. Begin your bond early by completing the **Level 5 Prologue Starter Familiar Quest** to earn **Hearthpaw Foxlet**, and press **`[.]`** at any time to open the **Familiar Grimoire** — complete with an interactive 3D companion showcase, feeding controls, behavior toggles, and Synergy Tree allocator.
 
 <ShowcaseGallery
   cols={2}
@@ -117,7 +117,7 @@ Feed your active companion inside the **Familiar Grimoire (`[.]`)** once every *
   </Card>
 </CardGrid>
 
-## Complete Shoulder Familiars Codex (15 Familiars)
+## Complete Shoulder Familiars Codex ({companionsData.familiars.length} Familiars)
 
 Filter by **Bracket (I–V)**, **Acquisition Method** (`Wild Tamed`, `Crafted`, or `Summoned`), or **Primary Element**, and click any row to see exact **Favorite Foods**, **Tame Items**, and **Acquisition Hints**.
 

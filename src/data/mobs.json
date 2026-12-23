@@ -10485,7 +10485,7 @@
       "dropsSummary": "Monster Venom Gland (45%), Honey Block (100%)",
       "dropsDetail": [
         "Monster Venom Gland — 45% (1) [Alchemy]",
-        "Honey Block — 100% (1) [Native Drop]"
+        "Honey Block — 100% (1) [Alchemy, Native Drop]"
       ],
       "professions": [
         "Alchemy"
@@ -10724,7 +10724,7 @@
       "dropsDetail": [
         "Arcane Automaton Core — 85% (1) [Blacksmithing, Engineering]",
         "Storm Essence — 90% (1–2) [Engineering]",
-        "Emerald — 100% (1–2) [Alchemy, Native Drop]",
+        "Emerald — 100% (1–2) [Alchemy, Blacksmithing, Native Drop]",
         "Experience Bottle — 20% (1) [Native Drop]",
         "Staff of the Mighty Pillager — 80% (1) [Native Drop]"
       ],
@@ -10855,17 +10855,18 @@
       "dropsDetail": [
         "Monster Venom Gland — 65% (1) [Alchemy]",
         "Arcane Essence — 45% (1) [Inscribing]",
-        "Emerald — 100% (1–2) [Alchemy, Native Drop]",
+        "Emerald — 100% (1–2) [Alchemy, Blacksmithing, Native Drop]",
         "Pillager Totem Top — 20% (1) [Native Drop]",
         "Experience Bottle — 6% (1) [Native Drop]"
       ],
       "professions": [
         "Alchemy",
+        "Blacksmithing",
         "Inscribing",
         "Leatherworking",
         "Skinning"
       ],
-      "professionSummary": "Alchemy, Inscribing, Leatherworking, Skinning"
+      "professionSummary": "Alchemy, Blacksmithing, Inscribing, Leatherworking, Skinning"
     },
     {
       "entityId": "mobz:spirit_of_death",
@@ -11140,15 +11141,16 @@
       "dropsDetail": [
         "Spectral Ectoplasm — 60% (1) [Alchemy, Inscribing]",
         "Arcane Essence — 50% (1) [Inscribing]",
-        "Emerald — 100% (1–2) [Alchemy, Native Drop]",
+        "Emerald — 100% (1–2) [Alchemy, Blacksmithing, Native Drop]",
         "Pillager Totem Top — 20% (1) [Native Drop]",
         "Mediveal Music Disc II — 6% (1) [Native Drop]"
       ],
       "professions": [
         "Alchemy",
+        "Blacksmithing",
         "Inscribing"
       ],
-      "professionSummary": "Alchemy, Inscribing"
+      "professionSummary": "Alchemy, Blacksmithing, Inscribing"
     },
     {
       "entityId": "adventurez:ender_whale",
@@ -11649,15 +11651,16 @@
         "Nature Essence — 40% (1) [Alchemy]",
         "Orc Skin — 100% (1–2) [Leatherworking, Native Drop]",
         "Lead — 20% (1) [Leatherworking, Native Drop]",
-        "Emerald — 20% (1) [Alchemy, Native Drop]",
+        "Emerald — 20% (1) [Alchemy, Blacksmithing, Native Drop]",
         "Name Tag — 0.8% (1) [Native Drop]",
         "Saddle — 1% (1) [Native Drop]"
       ],
       "professions": [
         "Alchemy",
+        "Blacksmithing",
         "Leatherworking"
       ],
-      "professionSummary": "Alchemy, Leatherworking"
+      "professionSummary": "Alchemy, Blacksmithing, Leatherworking"
     },
     {
       "entityId": "adventurez:red_fungus",
@@ -11839,7 +11842,7 @@
         "Guts — 100% (1) [Alchemy, Native Drop]",
         "Monster's Eye — 100% (1) [Inscribing, Native Drop]",
         "Diamond — 100% (1) [Alchemy, Blacksmithing, Engineering, Inscribing, Leatherworking, Native Drop]",
-        "Emerald — 100% (1) [Alchemy, Native Drop]",
+        "Emerald — 100% (1) [Alchemy, Blacksmithing, Native Drop]",
         "Gold Ingot — 100% (1) [Alchemy, Blacksmithing, Cooking, Engineering, Inscribing, Leatherworking, Native Drop]"
       ],
       "professions": [
@@ -11871,7 +11874,7 @@
         "Void Essence — 100% (1–2) [Alchemy, Cooking, Inscribing]",
         "Monster Cell — 100% (1) [Native Drop]",
         "Diamond — 100% (1) [Alchemy, Blacksmithing, Engineering, Inscribing, Leatherworking, Native Drop]",
-        "Emerald — 100% (1) [Alchemy, Native Drop]",
+        "Emerald — 100% (1) [Alchemy, Blacksmithing, Native Drop]",
         "Gold Ingot — 100% (1) [Alchemy, Blacksmithing, Cooking, Engineering, Inscribing, Leatherworking, Native Drop]"
       ],
       "professions": [
@@ -12892,13 +12895,14 @@
         "Exotic Reptile Flank — 65% (1–2) [Cooking]",
         "Fire Essence — 35% (1) [Alchemy, Cooking]",
         "Kobold Spear — 100% (1–2) [Native Drop]",
-        "Emerald — 100% (3–5) [Alchemy, Native Drop]"
+        "Emerald — 100% (3–5) [Alchemy, Blacksmithing, Native Drop]"
       ],
       "professions": [
         "Alchemy",
+        "Blacksmithing",
         "Cooking"
       ],
-      "professionSummary": "Alchemy, Cooking"
+      "professionSummary": "Alchemy, Blacksmithing, Cooking"
     },
     {
       "entityId": "mobs_of_mythology:sporeling",

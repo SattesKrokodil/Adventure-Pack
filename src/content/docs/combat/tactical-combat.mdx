@@ -1,6 +1,6 @@
 ---
 title: Tactical Combat
-description: Master AdventurePack v2.0.2's 13 weapon classes, RGB attribute scaling stars, 3 combat stances, parrying, gold and crimson telegraphs, charged heavies, mob poise, and swing guard.
+description: Master AdventurePack v3.0.0's 13 weapon classes, RGB attribute scaling stars, timed Perfect Parrying & Ripostes, gold and crimson telegraphs, charged heavies, mob poise, wall-jumping, and swing guard.
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -11,20 +11,20 @@ import ShowcaseGallery from '../../../components/ShowcaseGallery.astro';
 <BannerHeader
   banner="images/banner_01_combat_spells.png"
   title="Tactical Combat & Weapon Mastery"
-  subtitle="Stance dancing, timed parries, poise breaks, and RGB attribute scaling across 13 distinct weapon disciplines."
+  subtitle="Timed Perfect Parries, Ripostes, Charged Heavies, Poise Breaks, and RGB attribute scaling across 13 distinct weapon disciplines."
   stats={[
     { label: 'Active Weapon Trees', value: '13' },
-    { label: 'Combat Stances', value: '3' },
+    { label: 'Perfect Parry Window', value: '8 Ticks (0.40s)' },
     { label: 'Charged Heavy', value: '1.65× DMG' },
     { label: 'Stagger Window', value: '3.5s (+25%)' },
   ]}
 />
 
 <div class="ap-stat-row">
-  <StatPill label="Stance Cycle" value="Grave (`)" tone="gold" />
   <StatPill label="Guard / Parry" value="Right-Click" tone="frost" />
   <StatPill label="Charged Heavy" value="Left Alt" tone="crimson" />
   <StatPill label="Swing Guard" value="100% Cooldown" tone="amethyst" />
+  <StatPill label="Regen Cadence" value="+X / 5s (Out of Combat)" tone="emerald" />
 </div>
 
 AdventurePack replaces vanilla spam-clicking with a deliberate, server-authoritative tactical melee and ranged system. Every swing honors its full attack cadence, every weapon rolls **RGB Scaling Stars**, and every boss or elite telegraph demands an active read — **parry the gold**, **dodge the crimson**, and **shatter poise** to expose weak points.
@@ -92,30 +92,14 @@ Every weapon rolls **1 to 3 Scaling Stars** across the **RGB Attribute Triad** (
 
 ---
 
-## The 3 Weapon Stances
-
-Press the **Grave Accent** key (`` ` ``) mid-combat to cycle between three tactical melee stances (4-tick switch cooldown; persisted across logins). Each stance reshapes your poise pressure, armor, parry window, and heavy charge cadence while remaining strictly inside AdventurePack's global defense caps.
-
-| Stance | Tag | Melee DMG | Armor Pen | Poise DMG | Heavy Charge Speed | Parry Window | Block Mitigation | Parry Counter-Poise | Armor Mult |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Vanguard** | `VNG` | `1.00×` | **`+5%`** | **`+15%`** | `1.00×` | `7 ticks` (`0.35s`) | `+0%` | `1.00×` | `1.00×` |
-| **Onslaught** | `ONS` | **`+12%`** | `+0%` | `+10%` | **`+25%`** | `6 ticks` (`0.30s`) | `-5%` | `1.00×` | `-10%` (`0.90×`) |
-| **Bulwark** | `BLK` | `-4%` (`0.96×`) | `+0%` | `1.00×` | `-5%` (`0.95×`) | **`9 ticks`** (`0.45s`) | **`+15%`** | **`+30%`** | **`+8%`** (`1.08×`) |
-
-- **Vanguard** is your balanced default: extra armor penetration and `+15%` poise damage with zero defensive downsides.
-- **Onslaught** is built for stagger punishes and aggressive DPS bursts (`+12%` melee damage and `+25%` faster heavy charges) at the cost of `-10%` armor and a tighter `6t` parry window.
-- **Bulwark** turns duels against elites and dungeon bosses into poise-shattering counter-fights: a generous `9t` parry window, `+15%` block mitigation (inside the `80%` global DR cap), `+8%` armor, and `+30%` counter-poise on parries.
-
----
-
 ## Tactical Melee: Guard, Parry, Telegraphs & Charged Heavies
 
 ### Guarding & Perfect Parry (`Right-Click`)
 
-Hold **Right-Click** with any melee weapon or shield to raise your guard. The opening **6–9 ticks** (determined by your active stance) form your **Perfect Parry Window**:
+Hold **Right-Click** with any melee weapon or shield to raise your guard. The opening **`8 ticks` (`0.40s`)** form your **Perfect Parry Window** *(streamlined in v3.0.0 — legacy fighting stances were removed so every weapon always enjoys a clean, responsive 8-tick parry window)*:
 
 - **Whiff Cooldown**: Dropping or mistiming a parry triggers a brief **`12-tick` (`0.6s`)** parry cooldown.
-- **Success Reset**: Landing a Perfect Parry has **0 cooldown**, negates the strike, deals **`35` base counter-poise** (amplified by Bulwark's `1.30×`), and opens a **`2.5s` (`50t`) Riposte window** granting a guaranteed critical strike with **`+20%` bonus damage** (`1.20×`) and `+18` bonus poise damage.
+- **Success Reset**: Landing a Perfect Parry has **0 cooldown**, negates the strike, deals **`35` base counter-poise**, and opens a **`2.5s` (`50t`) Riposte window** granting a guaranteed critical strike with **`+20%` bonus damage** (`1.20×`) and `+18` bonus poise damage.
 - **Guard Break**: Absorbing a crushing blow exceeding `28%` of your Max HP while merely holding guard (without parrying) shatters your guard and locks guarding for **`40 ticks` (`2.0s`)**.
 
 ### Gold Parryable vs. Crimson Unblockable Telegraphs
@@ -135,11 +119,11 @@ Dungeon bosses, elite champions, and Wyrd predators broadcast their signature st
 Hold **Left Alt** with any melee weapon to wind up an archetype-specific **Charged Heavy Attack** (*Slash Cleave*, *Thrust Pierce*, or *Crush Slam*):
 
 - **Minimum Charge Threshold**: Release at **`≥ 70%`** charge (`0.70` ratio) to unleash the heavy strike.
-- **Damage & Poise**: Deals **`1.65×` damage** and heavy poise pressure scaled by weapon weight and stance:
+- **Damage & Poise**: Deals **`1.65×` damage** and heavy poise pressure scaled by weapon weight:
   - **Light** (Sword, Dagger, Gauntlet): `16t` base charge · `28` base poise damage
   - **Medium** (Battleaxe, Spear, Scythe): `19t` base charge · `34` base poise damage
   - **Heavy** (Greataxe, Warhammer): `22t` base charge · `42` base poise damage
-- **Stance Synergy**: Switching into **Onslaught** accelerates charge speed by `+25%` (minimum `10 ticks`), making heavy chains devastating during stagger windows.
+- **Agility & Wall-Jumping**: Press Jump beside any solid vertical surface mid-air to chain fluid **Wall-Jumps** (enhanced in v3.0.0 with a `6-tick` wall-coyote grace window and `4-tick` jump buffer for effortless dungeon parkour and kiting).
 
 ---
 

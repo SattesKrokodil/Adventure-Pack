@@ -36,11 +36,16 @@
         "gen_08",
         "gen_secret_ronnys_lunchbox",
         "gen_09_stances_parry",
+        "gen_05b_starter_familiar",
         "gen_10_familiar_grimoire",
         "gen_11_turning_seasons",
+        "gen_12_minigame_mining",
+        "gen_13_minigame_herbalism",
+        "gen_14_minigame_fishing",
+        "gen_15_minigame_skinning",
         "prologue_portalstein"
       ],
-      "questCount": 14
+      "questCount": 19
     },
     {
       "id": "chapter_lost_city",
@@ -775,7 +780,7 @@
         "Break the ward of the Runic Awakening Sarcophagus"
       ],
       "rewardSummaries": [
-        "1x Purified Water Flask",
+        "2x Bread (Starter Buff Food)",
         "16x Torch",
         "+50 Combat XP"
       ],
@@ -806,7 +811,7 @@
         "Open Realm Chronicle [{KEY_CODEX}] & Read Old Ronny's Notes"
       ],
       "rewardSummaries": [
-        "1x Purified Water Flask",
+        "2x Bread (Starter Buff Food)",
         "+50 Combat XP"
       ],
       "unlockedRecipes": []
@@ -897,7 +902,7 @@
         "Open Guild Professions Journal [{KEY_PROFESSIONS}]"
       ],
       "rewardSummaries": [
-        "1x Purified Water Flask",
+        "2x Cooked Beef (Starter Buff Food)",
         "+75 Combat XP"
       ],
       "unlockedRecipes": []
@@ -1032,7 +1037,7 @@
       "rewardSummaries": [
         "Tier I Quest Cache",
         "Title: Dimensional Pioneer",
-        "1x Purified Water Flask",
+        "1x Healing Draught",
         "+350 Combat XP"
       ],
       "unlockedRecipes": []
@@ -1158,7 +1163,7 @@
         "Scry 1x Nocturnal Fiend (Zombie or Skeleton)"
       ],
       "rewardSummaries": [
-        "1x Purified Water Flask",
+        "2x Cooked Beef (Starter Buff Food)",
         "+200 Combat XP"
       ],
       "unlockedRecipes": []
@@ -1200,9 +1205,9 @@
       "id": "gen_06",
       "categoryId": "chapter_1_genesis",
       "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
-      "title": "Iron Gut & Boiled Flasks",
-      "subtitle": "Stagnant creek water breeds rot. Boil it clean.",
-      "description": "I saw you eyeing that muddy brook — put your cup down! Untreated wild water in this realm harbors fever-worms that will curl your toes. Fill glass flasks, boil them over hearthfire or furnace coals, and drink only purified water so your stamina never falters mid-march.",
+      "title": "Hearth Provisions & Healing Draughts",
+      "subtitle": "Prepare Starter Buff Food & Glass Phials",
+      "description": "A full belly keeps a wanderer standing when the wilds bare their teeth. Hearty vanilla meals — Bread, Cooked Beef, Baked Potatoes, Stews, and crisp Apples — imbue you with 10-minute Starter Buffs to sharpen your endurance on the road. Shape Glass Bottles at your workbench to prepare for the Alchemist's craft, and pack four sturdy rations before marching deeper.",
       "difficulty": "COMMON",
       "source": "PROLOGUE",
       "repeatType": "NONE",
@@ -1219,10 +1224,11 @@
       ],
       "taskSummaries": [
         "Craft 3x Glass Bottles",
-        "Brew or Possess 3x Purified Water Flasks"
+        "Carry 4x Starter Buff Food (Bread, Cooked Beef, Baked Potato, or Apple)"
       ],
       "rewardSummaries": [
-        "2x Purified Water Flask",
+        "1x Healing Draught",
+        "2x Cooked Beef",
         "+250 Alchemy XP"
       ],
       "unlockedRecipes": []
@@ -1265,7 +1271,7 @@
       "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
       "title": "Threshold of the Deep: Below Y=0",
       "subtitle": "Descend below elevation Y=0 into the ancient deepslate caverns.",
-      "description": "A roof, a boiled flask, and a sharp blade — well done, traveler. Now leave comfort behind. The true treasures — deep iron veins, singing crystal geodes, and lurking horrors — sleep beneath leagues of ancient stone. Pack torches, shoulder your pickaxe, and descend into the gloom below Y=0.",
+      "description": "A warm hearth, hearty provisions, and a sharp blade — well done, traveler. Now leave comfort behind. The true treasures — deep iron veins, singing crystal geodes, and lurking horrors — sleep beneath leagues of ancient stone. Pack torches, shoulder your pickaxe, and descend into the gloom below Y=0.",
       "difficulty": "UNCOMMON",
       "source": "PROLOGUE",
       "repeatType": "NONE",
@@ -3760,7 +3766,7 @@
         "Cast 5x Fireball Spells"
       ],
       "rewardSummaries": [
-        "1x Purified Water Flask",
+        "1x Healing Draught",
         "+250 Arcane XP",
         "+1g 25s"
       ],
@@ -6683,9 +6689,9 @@
       "id": "gen_09_stances_parry",
       "categoryId": "chapter_1_genesis",
       "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
-      "title": "Stance & Steel: The Art of the Parry",
-      "subtitle": "Shift between Vanguard, Onslaught, and Bulwark stances and land a Perfect Parry.",
-      "description": "Swinging wild like a tavern brawler gets honest travelers buried before sundown, says Old Ronny. Shift your martial footing between Vanguard, Onslaught, and Bulwark, raise your guard right as a foe strikes, and turn their blow aside in a shower of sparks.",
+      "title": "Steel & Timing: The Art of the Parry",
+      "subtitle": "Unleash a Charged Heavy Strike and deflect an incoming blow with a Perfect Parry.",
+      "description": "Swinging wild like a tavern brawler gets honest travelers buried before sundown, says Old Ronny. Hold your attack to unleash a devastating Charged Heavy Strike, then raise your guard right as a foe strikes to turn their blow aside in a shower of sparks with a Perfect Parry.",
       "difficulty": "UNCOMMON",
       "source": "PROLOGUE",
       "repeatType": "NONE",
@@ -6701,7 +6707,7 @@
         "gen_05"
       ],
       "taskSummaries": [
-        "Shift Martial Weapon Stance (Vanguard / Onslaught / Bulwark)",
+        "Land 1x Charged Heavy Strike (Hold Attack)",
         "Execute 1x Perfect Parry against an Incoming Strike"
       ],
       "rewardSummaries": [
@@ -6748,13 +6754,13 @@
       "unlockedRecipes": []
     },
     {
-      "id": "gen_10_familiar_grimoire",
+      "id": "gen_05b_starter_familiar",
       "categoryId": "chapter_1_genesis",
       "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
-      "title": "A Companion at Your Shoulder",
-      "subtitle": "Acquire a Familiar Grimoire and bind your first Elemental Familiar.",
-      "description": "The wilds are lonely and twice as toothy after nightfall. Craft or obtain a Familiar Grimoire, then coax a wild elemental spirit, forge a clockwork owl, or claim a summon token to bind your very first shoulder-borne companion.",
-      "difficulty": "UNCOMMON",
+      "title": "First Bond: The Hearthpaw Spark",
+      "subtitle": "Reach Level 5 and Awaken Your First Shoulder Familiar",
+      "description": "By Combat Level 5, a wanderer's aura burns bright enough to call a kindred spirit out of the hearth-embers. Prove your resolve against the creatures of the wilds, and Old Ronny will entrust you with a Hearthpaw Foxlet Token alongside your own Familiar Grimoire. Right-click the token to bind the loyal foxlet to your shoulder, press [.] to open the Familiar Grimoire, nourish your companion with treats every 3 minutes to deepen its bond, and guide it across 3 stages of evolution!",
+      "difficulty": "COMMON",
       "source": "PROLOGUE",
       "repeatType": "NONE",
       "hidden": false,
@@ -6767,6 +6773,40 @@
       "turnInNpcName": null,
       "dependencies": [
         "gen_04"
+      ],
+      "taskSummaries": [
+        "Reach Combat Level 5",
+        "Slay 6x Hostile Monsters to prove your resolve"
+      ],
+      "rewardSummaries": [
+        "1x Hearthpaw Foxlet Token (Starter Familiar)",
+        "1x Familiar Grimoire",
+        "4x Cooked Beef (Familiar Treats)",
+        "+1 Stat Point",
+        "+250 Combat XP"
+      ],
+      "unlockedRecipes": []
+    },
+    {
+      "id": "gen_10_familiar_grimoire",
+      "categoryId": "chapter_1_genesis",
+      "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
+      "title": "A Companion at Your Shoulder",
+      "subtitle": "Acquire a Familiar Grimoire and bind your first Elemental Familiar.",
+      "description": "The wilds are lonely and twice as toothy after nightfall. Craft or obtain a Familiar Grimoire, then coax a wild elemental spirit, forge a clockwork owl, or claim a summon token to bind your very first shoulder-borne companion.",
+      "difficulty": "UNCOMMON",
+      "source": "PROLOGUE",
+      "repeatType": "NONE",
+      "hidden": false,
+      "sortOrder": 12,
+      "requiredCombatLevel": 1,
+      "requiredVisitedDimension": null,
+      "giverNpcId": null,
+      "giverNpcName": null,
+      "turnInNpcId": null,
+      "turnInNpcName": null,
+      "dependencies": [
+        "gen_05b_starter_familiar"
       ],
       "taskSummaries": [
         "Obtain 1x Familiar Grimoire",
@@ -6818,13 +6858,13 @@
       "categoryId": "chapter_1_genesis",
       "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
       "title": "The Turning of the Wheel",
-      "subtitle": "Witness the realm's living seasons and reap four seasonal harvests.",
-      "description": "Spring bloom, summer blaze, autumn bounty, and winter frost each tilt the balance of crops and elemental craft. Stand beneath the shifting skies of the mortal realm and reap four mature crops or wild herbs to feel the land's rhythm firsthand.",
+      "subtitle": "Reap four seasonal harvests and learn how weekly seasons empower the realm.",
+      "description": "Spring bloom, summer blaze, autumn bounty, and winter frost turn weekly across the mortal realm — check the current season anytime in the Royal Codex Hub header! Each turning season boosts matching elemental affinities and crop yields. Reap four mature crops or wild flora to feel the land's living rhythm firsthand.",
       "difficulty": "COMMON",
       "source": "PROLOGUE",
       "repeatType": "NONE",
       "hidden": false,
-      "sortOrder": 12,
+      "sortOrder": 13,
       "requiredCombatLevel": 1,
       "requiredVisitedDimension": null,
       "giverNpcId": null,
@@ -6835,13 +6875,136 @@
         "gen_03"
       ],
       "taskSummaries": [
-        "Witness the Turning of the Realm's Season",
         "Harvest 4x Crops or Wild Flora in a Seasonal Realm"
       ],
       "rewardSummaries": [
         "8x Bone Meal",
         "+350 Farming XP",
         "+300 Combat XP"
+      ],
+      "unlockedRecipes": []
+    },
+    {
+      "id": "gen_12_minigame_mining",
+      "categoryId": "chapter_1_genesis",
+      "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
+      "title": "The Vein's Pulse: Mining Minigame",
+      "subtitle": "Right-click natural ore blocks with a Pickaxe to strike glowing 3D Weakspots.",
+      "description": "Any fool can swing blindly at stone, but seasoned delvers read the vein's pulse. Right-click any natural ore block with a Pickaxe to trigger the 3D Weakspot Minigame, then strike the glowing fracture cracks as they appear for bonus ore yield and Mining XP!",
+      "difficulty": "COMMON",
+      "source": "PROLOGUE",
+      "repeatType": "NONE",
+      "hidden": false,
+      "sortOrder": 14,
+      "requiredCombatLevel": 1,
+      "requiredVisitedDimension": null,
+      "giverNpcId": null,
+      "giverNpcName": null,
+      "turnInNpcId": null,
+      "turnInNpcName": null,
+      "dependencies": [
+        "gen_01"
+      ],
+      "taskSummaries": [
+        "Strike 3x Ore Weakspots (Right-Click Natural Ores with a Pickaxe)"
+      ],
+      "rewardSummaries": [
+        "4x Raw Iron",
+        "+250 Mining XP",
+        "+150 Combat XP"
+      ],
+      "unlockedRecipes": []
+    },
+    {
+      "id": "gen_13_minigame_herbalism",
+      "categoryId": "chapter_1_genesis",
+      "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
+      "title": "Rhythm of the Sickle: Herbalism Minigame",
+      "subtitle": "Right-click wild flora or mature crops to master the Herbalism Timing Bar.",
+      "description": "Yanking herbs by the roots bruises their finest petals. Right-click wild flora or mature crops with Shears, a Sickle, or an empty hand to open the Herbalism Timing Bar, then click inside the glowing sweet spot for pristine herbs and Herbalism XP!",
+      "difficulty": "COMMON",
+      "source": "PROLOGUE",
+      "repeatType": "NONE",
+      "hidden": false,
+      "sortOrder": 15,
+      "requiredCombatLevel": 1,
+      "requiredVisitedDimension": null,
+      "giverNpcId": null,
+      "giverNpcName": null,
+      "turnInNpcId": null,
+      "turnInNpcName": null,
+      "dependencies": [
+        "gen_03"
+      ],
+      "taskSummaries": [
+        "Complete 3x Herbalism Timing-Bar Harvests (Right-Click Crops or Wild Flora)"
+      ],
+      "rewardSummaries": [
+        "1x Shears",
+        "+250 Herbalism XP",
+        "+150 Combat XP"
+      ],
+      "unlockedRecipes": []
+    },
+    {
+      "id": "gen_14_minigame_fishing",
+      "categoryId": "chapter_1_genesis",
+      "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
+      "title": "Tension & Tide: Fishing Minigame",
+      "subtitle": "Cast into water or shimmering Fishing Pools and reel within the green capture zone.",
+      "description": "Patience alone will not haul a trophy catch onto the riverbank. Cast a Fishing Rod into water or shimmering Fishing Pools, then hold and release Right-Click to keep the tension needle steady inside the green capture zone until the reel fills for fresh catches and Fishing XP!",
+      "difficulty": "COMMON",
+      "source": "PROLOGUE",
+      "repeatType": "NONE",
+      "hidden": false,
+      "sortOrder": 16,
+      "requiredCombatLevel": 1,
+      "requiredVisitedDimension": null,
+      "giverNpcId": null,
+      "giverNpcName": null,
+      "turnInNpcId": null,
+      "turnInNpcName": null,
+      "dependencies": [
+        "gen_02"
+      ],
+      "taskSummaries": [
+        "Land 2x Catches using the Fishing Tension-Reel Minigame"
+      ],
+      "rewardSummaries": [
+        "2x Cooked Salmon",
+        "+250 Fishing XP",
+        "+150 Combat XP"
+      ],
+      "unlockedRecipes": []
+    },
+    {
+      "id": "gen_15_minigame_skinning",
+      "categoryId": "chapter_1_genesis",
+      "categoryTitle": "Chapter I: First Footfall & Hearthcraft",
+      "title": "The Flenser's Blade: Skinning Minigame",
+      "subtitle": "Right-click a slain beast's corpse with a Skinning Knife to trace the hide seams.",
+      "description": "Leaving a fallen beast unskinned wastes fine leather and sinew. Right-click a slain beast's fallen corpse with a Skinning Knife to open the Precision Flensing Minigame, and trace the glowing cut seams cleanly without nicking the hide for pristine pelts and Skinning XP!",
+      "difficulty": "COMMON",
+      "source": "PROLOGUE",
+      "repeatType": "NONE",
+      "hidden": false,
+      "sortOrder": 17,
+      "requiredCombatLevel": 1,
+      "requiredVisitedDimension": null,
+      "giverNpcId": null,
+      "giverNpcName": null,
+      "turnInNpcId": null,
+      "turnInNpcName": null,
+      "dependencies": [
+        "gen_05"
+      ],
+      "taskSummaries": [
+        "Skin 1x Fallen Beast Corpse (Right-Click Corpse with a Skinning Knife)"
+      ],
+      "rewardSummaries": [
+        "4x Leather",
+        "+250 Skinning XP",
+        "+150 Combat XP"
       ],
       "unlockedRecipes": []
     },
@@ -6856,7 +7019,7 @@
       "source": "PROLOGUE",
       "repeatType": "NONE",
       "hidden": false,
-      "sortOrder": 13,
+      "sortOrder": 18,
       "requiredCombatLevel": 1,
       "requiredVisitedDimension": null,
       "giverNpcId": null,
@@ -12836,8 +12999,8 @@
       "categoryId": "karsheim_frontier_school",
       "categoryTitle": "Frontier Fieldcraft & City Lore",
       "title": "Discipline of the Full Swing",
-      "subtitle": "Learn Full-Charge Swing Guard, Combat Dodge, Stances, and Resource pools from Master Astrid.",
-      "description": "Master Astrid blocks a recruit's frantic flurry with one gauntleted forearm at Vanguard Barracks. 'Stop hammering your sword like a panicked blacksmith! Our Full-Charge Swing Guard only unleashes strikes at 100% swing charge — deliberate rhythm hits harder, breaks shields, and stops spam-clicking cold. Weave Combat Dodges between blows, balance your Mana, Rage, and Energy bars, shift your Martial Stance once, and land three Charged Heavy Strikes against foes to earn all-weapon mastery training.'",
+      "subtitle": "Learn Full-Charge Swing Guard, Perfect Parries, Combat Dodge, and Resource pools from Master Astrid.",
+      "description": "Master Astrid blocks a recruit's frantic flurry with one gauntleted forearm at Vanguard Barracks. 'Stop hammering your sword like a panicked blacksmith! Our Full-Charge Swing Guard only unleashes strikes at 100% swing charge — deliberate rhythm hits harder, breaks shields, and stops spam-clicking cold. Weave Combat Dodges between blows, balance your Mana, Rage, and Energy bars, execute two Perfect Parries, and land three Charged Heavy Strikes against foes to earn all-weapon mastery training.'",
       "difficulty": "COMMON",
       "source": "NPC",
       "repeatType": "NONE",
@@ -12853,7 +13016,7 @@
         "city_01_gates_of_karsheim"
       ],
       "taskSummaries": [
-        "Shift Martial Weapon Stance (1x)",
+        "Execute 2x Perfect Parries",
         "Land 3x Charged Heavy Strikes on foes"
       ],
       "rewardSummaries": [
@@ -13021,18 +13184,18 @@
   ],
   "stats": {
     "totalCategories": 37,
-    "totalQuests": 380,
+    "totalQuests": 385,
     "repeatableQuests": 52,
     "hiddenQuests": 23,
     "byDifficulty": {
-      "COMMON": 50,
+      "COMMON": 55,
       "UNCOMMON": 80,
       "RARE": 101,
       "EPIC": 87,
       "LEGENDARY": 62
     },
     "bySource": {
-      "PROLOGUE": 22,
+      "PROLOGUE": 27,
       "NPC": 358
     }
   }

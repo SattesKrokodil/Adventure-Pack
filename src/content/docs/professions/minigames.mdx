@@ -1,6 +1,6 @@
 ---
 title: Gathering Minigames
-description: Master all 4 interactive Gathering Minigames in AdventurePack v2.0.2 — Mining Weakspots (5 archetypes), Herbalism Timing Bar, Dimensional Fishing Reel & 7 Crates, and Precision Flensing (Skinning) & Mob Corpses.
+description: Master all 4 interactive Gathering Minigames in AdventurePack v3.0.0 — Mining Weakspots (5 archetypes), Herbalism Timing Bar, Dimensional Fishing Reel & 7 Crates, and Precision Flensing (Skinning) & Mob Corpses.
 ---
 
 import { Aside, Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -26,7 +26,7 @@ import StatPill from '../../../components/StatPill.astro';
   <StatPill label="Skinning" value="220×136 Hide Canvas" tone="crimson" />
 </div>
 
-Gathering in AdventurePack v2.0.2 rewards active focus rather than mindless holding down of left-click. Each of the four physical harvesting trades features its own responsive **Gathering Minigame** that multiplies material yield, awards bonus Profession XP, and unlocks rare [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/) and geodes.
+Gathering in AdventurePack v3.0.0 rewards active focus rather than mindless holding down of left-click. Each of the four physical harvesting trades features its own responsive **Gathering Minigame** that multiplies material yield, awards bonus Profession XP, and unlocks rare [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/) and geodes.
 
 <Tabs>
   <TabItem label="1. Mining Weakspots">
@@ -82,19 +82,21 @@ Gathering in AdventurePack v2.0.2 rewards active focus rather than mindless hold
     Perfect reel-ins can haul up **7 progressive Fishing Crates** — from Wooden Drift Crates and Ironbound Sea Chests all the way to Gilded Sovereign, Abyssal, and Wyrd-Forged Relic Crates. Opening Fishing Crates awards Silver, gemstones, unique gear rolls, and a **12%–20% drop chance** for [Discoverable Blueprints](/Adventure-Pack/professions/discoverable-blueprints/)!
   </TabItem>
 
-  <TabItem label="4. Precision Flensing (Skinning)">
-    ## Precision Flensing (Skinning) & Mob Corpses
+  <TabItem label="4. Corpse Looting & Skinning">
+    ## True RPG Corpse Looting & Precision Flensing (Skinning)
 
-    Slaying beasts, drakes, armored arthropods, and apex monsters across **AdventurePack, Vanilla Minecraft, and all 10 external mob mods** (*Wildlife, MobZ, AdventureZ, Mine Cells, Mutant Monsters, Mobs of Mythology, Better End, Better Nether, and Mythic Mounts* — **198 skinnable creatures** across Tiers 1–5!) leaves behind an interactive **Mob Corpse** ready to be skinned with a Skinning Knife. Exact underscore word-boundary classification ensures only genuine hide-, fur-, scale-, and chitin-bearing creatures are skinnable — check exact per-mob skinning tiers and yields in the [Mob Bestiary &amp; Drop Tables](/Adventure-Pack/realms/mob-drops/).
+    Slaying foes across all **RPG & Combat dimensions** (*RPG Overworld, Nether, End, The Wyrd, Biome Dungeons, Ancient Realm*) leaves behind an interactive **Mob Corpse** after vanilla's 20-tick death animation finishes — holding **all vanilla and RPG loot drops** neatly inside the corpse rather than scattering clutter on the ground. *(All 4 profession minigames and all RPG XP gains are disabled in the peaceful vanilla Overworld.)*
 
-    ### Corpse Ownership & Decay Rules
+    ### Corpse Looting, Quick-Loot & Decay Rules
 
-    - **Killer Protection Lock**: Normal mob corpses are locked exclusively to the killer for **15 seconds**, while Boss corpses are protected for **30 seconds**, preventing loot-sniping in party runs.
-    - **Corpse Decay**: Unskinned corpses naturally decay after their timer expires, keeping battlefields tidy.
+    - **Right-Click to Inspect & Loot**: Opens the medieval **18-slot Corpse Loot GUI** with a one-click **`[✦ Loot All]`** button.
+    - **Shift + Right-Click Quick-Loot**: Instantly transfers every eligible personal and shared item from the corpse straight into your inventory in a single click!
+    - **Multiplayer Priority & Boss Personal Loot**: Normal corpses reserve loot & skinning for the slayer and `/party` for **15 seconds**, while Boss/Elite corpses grant **30-second** contributor protection plus independent **personal loot views**.
+    - **Smart Corpse Cleanup**: Emptied non-skinnable corpses dissolve in **`0.75s` (`15` ticks)**; skinned corpses fade in **`2s` (`40` ticks)**; untouched corpses decay after **`75s` (`1,500` ticks)** — and corpses are never evicted while anyone is actively looting or skinning them.
 
-    ### The 220×136 Hide Canvas Minigame
+    ### Precision Flensing (Skinning — 220×136 Hide Canvas)
 
-    Right-clicking a corpse with a Skinning Knife opens the **Precision Flensing** screen — a **`220×136` stretched hide canvas** marked with **2 to 3 curved seam lines**:
+    Once a skinnable beast, drake, arthropod, or apex monster (**198 skinnable creatures** across AdventurePack, Vanilla, and external mob mods — check [Mob Bestiary &amp; Drop Tables](/Adventure-Pack/realms/mob-drops/)) has been looted, right-clicking the corpse with a **Skinning Knife** opens the **Precision Flensing** screen — a **`220×136` stretched hide canvas** marked with **2 to 3 curved seam lines**:
 
     1. Click and trace cleanly along each seam line from start pin to end pin while keeping your blade inside the highlighted tolerance corridor.
     2. **Corridor Width Scaling**: Upgrading your **Skinning Knife tier** and raising your **Skinning Profession level** noticeably widens the safe cutting corridor, making Masterwork cuts reliable even on tough endgame hides.

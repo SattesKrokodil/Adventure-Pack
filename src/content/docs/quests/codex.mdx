@@ -1,6 +1,6 @@
 ---
 title: Quest Codex v10
-description: Complete searchable Quest Codex v10 for AdventurePack v2.0.2 — 37 Chapters & Categories, all 380 Quests, Prologue & NPC chains, Daily/Weekly/Repeatable Bounties, 5 Reward Chest Tiers, and full task & reward lookups.
+description: Complete searchable Quest Codex v12 for AdventurePack v3.0.0 — 37 Chapters & Categories, all 385 Quests, Prologue & NPC chains, Lv. 5 Starter Familiar, Lv. 10 Mount Saga, Minigame Tutorials, Daily/Weekly Bounties & 5 Reward Chest Tiers.
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -62,8 +62,8 @@ export const sortedCategories = [...questsData.categories].sort(
 
 <BannerHeader
   banner="images/banner_02_karsheim_quests.png"
-  title="Quest Codex v10"
-  subtitle="37 Chapters & 380 Handcrafted Quests Guiding Every Step from Awakening to The Wyrd"
+  title="Quest Codex v12"
+  subtitle="37 Chapters & 385 Handcrafted Quests Guiding Every Step from Awakening to The Wyrd"
   stats={[
     { label: 'Total Quests', value: String(questsData.stats.totalQuests) },
     { label: 'Categories', value: String(questsData.stats.totalCategories) },
@@ -79,7 +79,7 @@ export const sortedCategories = [...questsData.categories].sort(
   <StatPill label="Reward Chests" value="5 Progressive Tiers" tone="emerald" />
 </div>
 
-The **Quest Codex v10** (`[J]`) is your living royal chronicle across all of AdventurePack v2.0.2. Covering **37 structured categories** and **380 quests**, it pairs narrative worldbuilding with clear mechanical signposts — leading you from your first waking breath in the Astral Keep through Karsheim's guild halls, all 12 professions, mounts, familiars, Biome Dungeons, and the endgame fractures of [The Wyrd](/Adventure-Pack/realms/the-wyrd/).
+The **Quest Codex v12** (`[J]`) is your living royal chronicle across all of AdventurePack v3.0.0. Covering **37 structured categories** and **{questsData.stats.totalQuests} quests**, it pairs narrative worldbuilding with clear mechanical signposts — leading you from your first waking breath in the Astral Keep (including the **Lv. 5 Starter Familiar quest** and **4 Profession Minigame tutorials**) through Karsheim's guild halls, all 12 professions, mounts, familiars, Biome Dungeons, and the endgame fractures of [The Wyrd](/Adventure-Pack/realms/the-wyrd/). Completed quest chapters auto-collapse and remember their state across sessions, with crisp Gold/Silver coin icons and light-blue XP rewards.
 
 <ShowcaseGallery
   cols={2}
@@ -95,14 +95,14 @@ The **Quest Codex v10** (`[J]`) is your living royal chronicle across all of Adv
   ]}
 />
 
-## How Quest Codex v10 Works
+## How Quest Codex v12 Works
 
 <CardGrid>
   <Card title="Codex [J] & Pinned Tracker [K]" icon="open-book">
     Press **`[J]`** anywhere to browse unlocked chapters, claim completed rewards, and pin active objectives to your HUD. Toggle the compact on-screen **Pinned Quest Tracker** at any time with **`[K]`**.
   </Card>
-  <Card title="Prologue (22) vs. NPC Quests (358)" icon="star">
-    The **22 Prologue Quests** guide you seamlessly through Chapter 0 and early survival automatically, while **358 NPC Quests** are accepted from and turned in to [Karsheim's 31 named citizens & guild masters](/Adventure-Pack/karsheim/npcs-and-merchants/).
+  <Card title={`Prologue (${questsData.stats.bySource.PROLOGUE}) vs. NPC Quests (${questsData.stats.bySource.NPC})`} icon="star">
+    The **{questsData.stats.bySource.PROLOGUE} Prologue Quests** guide you seamlessly through early survival, your **Lv. 5 Starter Familiar**, and all **4 Gathering Minigames**, while **{questsData.stats.bySource.NPC} NPC Quests** are accepted from and turned in to [Karsheim's 31 named citizens & guild masters](/Adventure-Pack/karsheim/npcs-and-merchants/) (marked with glowing WoW-style `!` / `?` icons).
   </Card>
   <Card title="Bounties & Item-Sink Requisitions" icon="rocket">
     **{questsData.stats.repeatableQuests} Daily, Weekly, and Repeatable Quests** offer steady Silver payouts, profession XP, and **Item-Sink Requisitions** that turn surplus dungeon drops and artisan goods into endgame currencies.
@@ -113,10 +113,10 @@ The **Quest Codex v10** (`[J]`) is your living royal chronicle across all of Adv
 </CardGrid>
 
 <Aside type="tip" title="23 Hidden Secret Quests">
-  The Codex contains **{questsData.stats.hiddenQuests} hidden quests** that remain veiled in-game until you discover specific relics, visit secret sanctums, or reach advanced mastery thresholds — all 380 entries are searchable below if you want a spoiler-ready reference!
+  The Codex contains **{questsData.stats.hiddenQuests} hidden quests** that remain veiled in-game until you discover specific relics, visit secret sanctums, or reach advanced mastery thresholds — all {questsData.stats.totalQuests} entries are searchable below if you want a spoiler-ready reference!
 </Aside>
 
-## Complete Quest Codex Database (380 Quests)
+## Complete Quest Codex Database ({questsData.stats.totalQuests} Quests)
 
 Filter by **Category**, **Difficulty**, **Repeat Type**, **Quest Source**, or **Required Dimension**, search by NPC name, reward, or keyword, and **click any row** to expand the full lore description, NPC giver/turn-in, prerequisites, task list, and rewards!
 

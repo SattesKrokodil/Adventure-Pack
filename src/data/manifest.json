@@ -1,9 +1,9 @@
 {
-  "version": "2.0.2",
-  "generatedAt": "2026-12-22T12:50:27Z",
+  "version": "3.0.0",
+  "generatedAt": "2026-12-23T09:36:23Z",
   "counts": {
     "questCategories": 37,
-    "quests": 380,
+    "quests": 385,
     "karsheimNpcs": 31,
     "karsheimMerchants": 10,
     "karsheimOffers": 260,
@@ -35,7 +35,7 @@
     "hybrids": 6,
     "mounts": 17,
     "mountDimRules": 17,
-    "familiars": 15,
+    "familiars": 31,
     "backpacks": 6,
     "backpackUpgrades": 5,
     "cards": 361,
@@ -43,8 +43,8 @@
     "mobs": 517,
     "skinnableMobs": 198
   },
-  "verifiedIconCount": 1847,
-  "verifiedIconReferences": 1867,
+  "verifiedIconCount": 1863,
+  "verifiedIconReferences": 1883,
   "screenshotCount": 25,
-  "totalPublicSizeMB": 12.98
+  "totalPublicSizeMB": 13.01
 }

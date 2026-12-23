@@ -736,6 +736,348 @@
       ],
       "tameItems": [],
       "icon": "icons/familiars/primordial_eclipse_drake_token.png"
+    },
+    {
+      "id": "hearthpaw_foxlet",
+      "displayName": "Hearthpaw Foxlet",
+      "bracket": 1,
+      "acquisition": "QUEST_STARTER",
+      "archetype": "DRAKELING",
+      "primaryElement": "FIRE",
+      "primaryColor": "#D96B27",
+      "secondaryColor": "#FFF0D4",
+      "glowColor": "#FFAA3B",
+      "baseStrikeDamage": 4.5,
+      "passiveSummary": "+Fire & Healing Power, +Bonus XP",
+      "acquisitionHint": "Awarded by the Level 5 Prologue Quest: First Bond: The Hearthpaw Spark.",
+      "favoriteFoods": [
+        "Cooked Beef",
+        "Firefin Snapper",
+        "Sweet Berries"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/hearthpaw_foxlet_token.png"
+    },
+    {
+      "id": "mossback_hatchling",
+      "displayName": "Mossback Beetle-Sprite",
+      "bracket": 1,
+      "acquisition": "WILD_TAMED",
+      "archetype": "FEY_MOTH",
+      "primaryElement": "EARTH",
+      "primaryColor": "#2D8A4E",
+      "secondaryColor": "#E0B843",
+      "glowColor": "#8CE854",
+      "baseStrikeDamage": 5.0,
+      "passiveSummary": "+Nature Spell Power & Elemental Resistance",
+      "acquisitionHint": "Wild-tamed in Overworld & RPG Overworld with Glow Berries, Sweet Berries, or Honeycomb.",
+      "favoriteFoods": [
+        "Glow Berries",
+        "Honeycomb",
+        "Four-Leaf Clover"
+      ],
+      "tameItems": [
+        "Glow Berries",
+        "Sweet Berries",
+        "Honeycomb"
+      ],
+      "icon": "icons/familiars/mossback_hatchling_token.png"
+    },
+    {
+      "id": "amber_honeybee_automaton",
+      "displayName": "Gilded Honey-Golem",
+      "bracket": 1,
+      "acquisition": "CRAFTED",
+      "archetype": "CLOCKWORK_OWL",
+      "primaryElement": "LIFE",
+      "primaryColor": "#D99226",
+      "secondaryColor": "#FFE066",
+      "glowColor": "#FFCC33",
+      "baseStrikeDamage": 5.2,
+      "passiveSummary": "+Healing Spell Power & Health Regen",
+      "acquisitionHint": "Crafted via Alchemy (Lv. 10).",
+      "favoriteFoods": [
+        "Honey Bottle",
+        "Honeycomb",
+        "Sun-Drop Orchid"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/amber_honeybee_automaton_token.png"
+    },
+    {
+      "id": "stormfin_seahorse",
+      "displayName": "Tempest Fin-Drakeling",
+      "bracket": 1,
+      "acquisition": "SUMMONED",
+      "archetype": "DRAKELING",
+      "primaryElement": "LIGHTNING",
+      "primaryColor": "#1B6CA8",
+      "secondaryColor": "#6EEBFF",
+      "glowColor": "#42D4FF",
+      "baseStrikeDamage": 5.6,
+      "passiveSummary": "+Lightning Spell Power & Mana Regen",
+      "acquisitionHint": "Summon token dropped by Aquatic & Storm Elites or Titan of the Deep.",
+      "favoriteFoods": [
+        "Thunderfin Tuna",
+        "Lustrous River Pearl"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/stormfin_seahorse_token.png"
+    },
+    {
+      "id": "cinder_salamander",
+      "displayName": "Cinder-Scale Salamander",
+      "bracket": 2,
+      "acquisition": "WILD_TAMED",
+      "archetype": "DRAKELING",
+      "primaryElement": "FIRE",
+      "primaryColor": "#3B2322",
+      "secondaryColor": "#FF7B1C",
+      "glowColor": "#FF5E1A",
+      "baseStrikeDamage": 6.8,
+      "passiveSummary": "+Fire Spell Power & Critical Chance",
+      "acquisitionHint": "Wild-tamed in the Nether with Magma Cream or Crimson Fungus.",
+      "favoriteFoods": [
+        "Magma Guppy",
+        "Magma Cream"
+      ],
+      "tameItems": [
+        "Magma Cream",
+        "Crimson Fungus"
+      ],
+      "icon": "icons/familiars/cinder_salamander_token.png"
+    },
+    {
+      "id": "ashen_censer_construct",
+      "displayName": "Ashen Thurible-Wisp",
+      "bracket": 2,
+      "acquisition": "CRAFTED",
+      "archetype": "WISP_SERAPH",
+      "primaryElement": "SOUL",
+      "primaryColor": "#7A5C38",
+      "secondaryColor": "#B56BFF",
+      "glowColor": "#C77DFF",
+      "baseStrikeDamage": 7.0,
+      "passiveSummary": "+Soul Spell Power & Elemental Resistance",
+      "acquisitionHint": "Crafted via Blacksmithing (Lv. 28).",
+      "favoriteFoods": [
+        "Soul Fragment",
+        "Obsidian Snapper"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/ashen_censer_construct_token.png"
+    },
+    {
+      "id": "pyre_valkyrie_cherub",
+      "displayName": "Pyre-Forged Cherub",
+      "bracket": 2,
+      "acquisition": "SUMMONED",
+      "archetype": "WISP_SERAPH",
+      "primaryElement": "MAGMA",
+      "primaryColor": "#362C30",
+      "secondaryColor": "#F5A623",
+      "glowColor": "#FF6E24",
+      "baseStrikeDamage": 7.6,
+      "passiveSummary": "+Fire Spell Power & Cooldown Reduction",
+      "acquisitionHint": "Summon token dropped by Nether Bosses, Pyre Drake & Brimstone Golem.",
+      "favoriteFoods": [
+        "Blaze Powder",
+        "Bloodthorn Briar"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/pyre_valkyrie_cherub_token.png"
+    },
+    {
+      "id": "shulker_prism_sprite",
+      "displayName": "Ametrine Prism-Sprite",
+      "bracket": 3,
+      "acquisition": "WILD_TAMED",
+      "archetype": "VOID_JELLY",
+      "primaryElement": "VOID",
+      "primaryColor": "#7B3BA8",
+      "secondaryColor": "#E8B8FF",
+      "glowColor": "#D68CFF",
+      "baseStrikeDamage": 8.4,
+      "passiveSummary": "+Arcane Spell Power & Elemental Resistance",
+      "acquisitionHint": "Wild-tamed in The End with Popped Chorus Fruit or Ender Pearl.",
+      "favoriteFoods": [
+        "Popped Chorus Fruit",
+        "Voidblossom Bulb"
+      ],
+      "tameItems": [
+        "Popped Chorus Fruit",
+        "Ender Pearl"
+      ],
+      "icon": "icons/familiars/shulker_prism_sprite_token.png"
+    },
+    {
+      "id": "spectral_quill_familiar",
+      "displayName": "Lich-Scribe's Lantern-Skull",
+      "bracket": 3,
+      "acquisition": "CRAFTED",
+      "archetype": "WISP_SERAPH",
+      "primaryElement": "SOUL",
+      "primaryColor": "#4B3066",
+      "secondaryColor": "#52E5D8",
+      "glowColor": "#48F5E6",
+      "baseStrikeDamage": 8.6,
+      "passiveSummary": "+Soul Spell Power & Mana Regen",
+      "acquisitionHint": "Crafted via Inscribing (Lv. 42).",
+      "favoriteFoods": [
+        "Moonfin Snapper",
+        "Soul Fragment"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/spectral_quill_familiar_token.png"
+    },
+    {
+      "id": "obsidian_wraith_bat",
+      "displayName": "Umbral Star-Bat",
+      "bracket": 3,
+      "acquisition": "SUMMONED",
+      "archetype": "FEY_MOTH",
+      "primaryElement": "VOID",
+      "primaryColor": "#1F1833",
+      "secondaryColor": "#4EE6FF",
+      "glowColor": "#7A66FF",
+      "baseStrikeDamage": 9.2,
+      "passiveSummary": "+Arcane Spell Power & Critical Chance",
+      "acquisitionHint": "Summon token dropped by End/Graveyard Elites, Void Arbiter & Frost Revenant.",
+      "favoriteFoods": [
+        "Voidtail Minnow",
+        "Chorus Fruit"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/obsidian_wraith_bat_token.png"
+    },
+    {
+      "id": "sunpetal_hummingbird",
+      "displayName": "Sunpetal Hummingbird",
+      "bracket": 4,
+      "acquisition": "WILD_TAMED",
+      "archetype": "FEY_MOTH",
+      "primaryElement": "HOLY",
+      "primaryColor": "#1D9963",
+      "secondaryColor": "#FFD24C",
+      "glowColor": "#FFE466",
+      "baseStrikeDamage": 10.0,
+      "passiveSummary": "+Healing Spell Power & Cooldown Reduction",
+      "acquisitionHint": "Wild-tamed in the Ancient Realm with Golden Carrot, Glistering Melon, or Sundrop Orchid.",
+      "favoriteFoods": [
+        "Golden Carrot",
+        "Sun-Drop Orchid",
+        "Gilded Ambrosia"
+      ],
+      "tameItems": [
+        "Golden Carrot",
+        "Glistering Melon Slice",
+        "Sun-Drop Orchid"
+      ],
+      "icon": "icons/familiars/sunpetal_hummingbird_token.png"
+    },
+    {
+      "id": "jade_carapace_sentinel",
+      "displayName": "Jade Lotus-Automaton",
+      "bracket": 4,
+      "acquisition": "CRAFTED",
+      "archetype": "CLOCKWORK_OWL",
+      "primaryElement": "EARTH",
+      "primaryColor": "#1F8F67",
+      "secondaryColor": "#E8C15A",
+      "glowColor": "#54FFAC",
+      "baseStrikeDamage": 10.5,
+      "passiveSummary": "+Nature Spell Power & Health Regen",
+      "acquisitionHint": "Crafted via Blacksmithing (Lv. 62).",
+      "favoriteFoods": [
+        "Sunbaked Fossil",
+        "Four-Leaf Clover"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/jade_carapace_sentinel_token.png"
+    },
+    {
+      "id": "verdant_stag_wisp",
+      "displayName": "Sylvan Antler-Spirit",
+      "bracket": 4,
+      "acquisition": "SUMMONED",
+      "archetype": "WISP_SERAPH",
+      "primaryElement": "LIFE",
+      "primaryColor": "#28995C",
+      "secondaryColor": "#F2D479",
+      "glowColor": "#6BFF9E",
+      "baseStrikeDamage": 11.2,
+      "passiveSummary": "+Nature Spell Power & Mana Regen",
+      "acquisitionHint": "Summon token dropped by Ancient Realm Bosses, Rune Colossus & Celestial Archon.",
+      "favoriteFoods": [
+        "Sylvan Dew",
+        "Gilded Ambrosia"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/verdant_stag_wisp_token.png"
+    },
+    {
+      "id": "nebula_manta_ray",
+      "displayName": "Starlight Manta-Ray",
+      "bracket": 5,
+      "acquisition": "WILD_TAMED",
+      "archetype": "VOID_JELLY",
+      "primaryElement": "ARCANE",
+      "primaryColor": "#232B78",
+      "secondaryColor": "#5CF2FF",
+      "glowColor": "#6BE5FF",
+      "baseStrikeDamage": 12.0,
+      "passiveSummary": "+Arcane Spell Power & Cooldown Reduction",
+      "acquisitionHint": "Wild-tamed in The Wyrd with Amethyst Cluster, Echo Shard, or Astral Nightshade.",
+      "favoriteFoods": [
+        "Abyssal Angler",
+        "Astral Nightshade"
+      ],
+      "tameItems": [
+        "Amethyst Cluster",
+        "Echo Shard",
+        "Astral Nightshade"
+      ],
+      "icon": "icons/familiars/nebula_manta_ray_token.png"
+    },
+    {
+      "id": "singularity_orrery",
+      "displayName": "Fracture Singularity-Eye",
+      "bracket": 5,
+      "acquisition": "CRAFTED",
+      "archetype": "CLOCKWORK_OWL",
+      "primaryElement": "ECLIPSE",
+      "primaryColor": "#1C142B",
+      "secondaryColor": "#E8B448",
+      "glowColor": "#B35CFF",
+      "baseStrikeDamage": 12.8,
+      "passiveSummary": "+Arcane & Soul Power, +Critical Chance",
+      "acquisitionHint": "Crafted via Engineering (Lv. 82).",
+      "favoriteFoods": [
+        "Darkvoid Shell",
+        "Echo Shard"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/singularity_orrery_token.png"
+    },
+    {
+      "id": "celestial_wyrd_kirin",
+      "displayName": "Astral Wyrd-Kirin",
+      "bracket": 5,
+      "acquisition": "SUMMONED",
+      "archetype": "DRAKELING",
+      "primaryElement": "TIME",
+      "primaryColor": "#E8ECEF",
+      "secondaryColor": "#F0C95A",
+      "glowColor": "#66FFE8",
+      "baseStrikeDamage": 13.5,
+      "passiveSummary": "+Lightning & Healing Power, +Luck & Mana Regen",
+      "acquisitionHint": "Summon token dropped by Wyrd Bosses, Primordial Dragon, Chrono Weaver & Astral Seraph.",
+      "favoriteFoods": [
+        "Enchanted Golden Apple",
+        "Astral Nightshade"
+      ],
+      "tameItems": [],
+      "icon": "icons/familiars/celestial_wyrd_kirin_token.png"
     }
   ],
   "backpacks": [

@@ -1,6 +1,6 @@
 ---
 title: Stats & Formulas
-description: Complete breakdown of AdventurePack v2.0.2's 6 primary RPG attributes, stat pipeline, asymptotic defense caps, the Relic Age (no vanilla enchanting), BrokenState durability, Smithing Hammers, and Salvage Station.
+description: Complete breakdown of AdventurePack v3.0.0's 6 primary RPG attributes, stat pipeline, asymptotic defense caps, the Relic Age (no vanilla enchanting), BrokenState durability, Smithing Hammers, and Salvage Station.
 ---
 
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
@@ -65,7 +65,7 @@ Final Stat = (Base + Flat) × (1 + Σ Increased) × Π (1 + More) × Π (1 - Les
 1. **`Base + Flat`**: Weapon base damage (or spell base damage) plus flat bonuses from Item Quality, socketed gems, flat affixes, and offhand Quiver ranged power.
 2. **`1 + Σ Increased`**: All additive percentage modifiers (e.g. generic `+Spell Damage`, additive passive nodes) sum together into one pool.
 3. **`Π (1 + More)`**: Separate multiplicative buckets — including **Weapon Scaling Stars** (asymptotic up to `2.60×`), **Weapon Mastery** (capped at `2.5×`), **Support Gems**, **Charged Heavy (`1.65×`)**, **Riposte (`1.20×`)**, **Stagger (`1.25×`)**, and **Critical Strike** (`up to 3.5×`).
-4. **`Π (1 - Less)`**: Soft penalties such as wielding an underleveled weapon (`0.65×`), **Unique Base Stat trade-off (`0.82×`)**, or **Bulwark stance melee trade-off (`0.96×`)**.
+4. **`Π (1 - Less)`**: Soft penalties such as wielding an underleveled weapon (`0.65×`) or **Unique Base Stat trade-off (`0.82×`)**.
 
 A thread-local **Single-Pass Pipeline Guard** ensures pre-calculated spells, Unique Passive AoEs, elemental reactions, and damage reflection hits are never double-scaled or double-critted.
 
@@ -87,6 +87,7 @@ Every defensive and offensive ceiling is enforced strictly on the server:
 | **Lifesteal** | `heal = min(maxHP × 0.08, actualDmg × min(rawLS, 0.60) × 0.35)` | **`≤ 8%` Max HP / hit · `5-tick` ICD** | Triggered from post-mitigation damage with a `0.25s` per-attacker cooldown |
 | **Cooldown Reduction** | `effCDR = clamp(rawCDR, 0.0, 0.65)` | **`65%` max** | Guarantees skills retain at least `35%` of their base cooldown |
 | **Wisdom Mana Efficiency** | `eff = min(0.50, 0.50 × WIS / (WIS + 150))` | **`≤ 50%` mana cost reduction** | Smoothly reduces spell & art mana cost as Wisdom scales |
+| **HP/5s & Mana/5s Regen** | Pulses every `100 ticks` (`5.0s`) strictly **out of combat** (`7s` combat timer) | **0 natural regen in combat** | Vanilla hidden food healing is disabled; sustain mid-fight via Potions, Lifesteal, Healing Spells, and 10m–60m Buff Foods (including 23 vanilla starter buff foods) |
 
 <Aside type="tip" title="How Unified Hit Negation Works">
   Instead of rolling Evasion, Block Chance, and Void/Cloth Phase separately (which could stack into near-invulnerability), AdventurePack combines all three probabilities into **one unified roll capped at `65%`**. Even downstream Unique phase passives obey conditional probability so your true combined avoidance never exceeds `65%`. Note that **Fall damage** only checks `25%` of Evasion (capped at `15%`), and **DoTs / environmental ticks** (fire, wither, lava, drowning) bypass hit negation completely.

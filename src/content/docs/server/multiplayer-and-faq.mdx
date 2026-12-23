@@ -13,7 +13,7 @@ import StatPill from '../../../components/StatPill.astro';
   <StatPill label="Corpse Priority" value="15s Mob / 30s Boss" tone="frost" />
 </div>
 
-AdventurePack v2.0.2 is engineered from the ground up for cooperative multiplayer—whether you are running a 2-player co-op LAN realm or a bustling dedicated server—with strict client/server safety, zero loot-stealing friction, and shared 5-player raid progression.
+AdventurePack v3.0.0 is engineered from the ground up for cooperative multiplayer—whether you are running a 2-player co-op LAN realm or a bustling dedicated server—with strict client/server safety, zero loot-stealing friction, and shared 5-player raid progression.
 
 ---
 
@@ -47,15 +47,15 @@ All **20 Enclosed Biome Dungeons** (including [Ptericlea](/Adventure-Pack/dungeo
 
 ---
 
-## Lootr Per-Player Chests & Skinning Corpse Priority
+## Lootr Per-Player Chests, True Corpse Looting & Priority Locks
 
 AdventurePack eliminates classic SMP loot-ninja frustrations through two complementary protection systems:
 
 - **Lootr Per-Player Chests**: Dungeon chests, Mega-Dungeon hoards, Wyrd Secret Caches, and structure vaults generate **independent per-player loot instances** via Lootr—including independent rolls for **Discoverable Blueprint Scrolls**! Opening a chest never deprives your teammates of their own full loot roll.
-- **Skinning Corpse Priority Locks (`SkinningCorpseHandler`)**: When a beast or monster leaves a skinnable corpse for the **Precision Flensing** minigame:
+- **True Corpse Looting & Skinning Priority Locks (`MobCorpseEntity` / `SkinningCorpseHandler`)**: Slain mobs in RPG dimensions hold their vanilla and RPG drops inside their fallen corpse (right-click for the 18-slot Loot GUI, or **Shift + Right-Click** to instant quick-loot everything):
   - **Normal Corpses**: Reserved exclusively for the **killer** (and party) for **15 seconds** (`300 ticks`).
-  - **Boss & Elite Corpses**: Reserved for **damage contributors** for **30 seconds** (`600 ticks`).
-  - Only one player can actively flense a corpse at a time; disconnecting cleanly releases the lock so corpses never soft-lock.
+  - **Boss & Elite Corpses**: Reserved for **damage contributors** for **30 seconds** (`600 ticks`), with independent **personal loot views** and per-contributor Precision Flensing.
+  - Corpses are never despawned or evicted while actively being looted or skinned, and disconnecting cleanly releases any lock.
 
 ---
 
